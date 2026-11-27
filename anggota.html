@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="id">
+  
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Akun & Anggota — Kalis UKMF LIMAS</title>
+  <link rel="icon" type="image/jpeg" href="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    :root {
+      --ink-navy: #162238;
+      --ink-navy-soft: #223352;
+      --ochre-gold: #c8963e;
+      --ochre-deep: #9a6b1f;
+      --paper-bg: #f7f5f0;
+      --paper-tint: #f1ede4;
+      --stone-border: #e2dcd0;
+      --text-ink: #18181b;
+      --text-muted: #52525b;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: var(--text-ink);
+      margin: 0;
+    }
+
+    body a {
+      text-decoration: none;
+    }
+
+    .members-page-shell {
+      max-width: 1060px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+    }
+
+    .members-hero-card {
+      background: linear-gradient(158deg, #111927 0%, #192740 65%, #223352 100%);
+      border: 1px solid #243656;
+      border-top: 3.5px solid var(--ochre-gold);
+      border-radius: 18px;
+      color: #ffffff;
+      padding: 20px 28px 26px;
+      box-shadow: 0 20px 44px -14px rgba(17, 25, 39, 0.26);
+      margin-bottom: 24px;
+    }
+
+    .members-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 20px;
+    }
+
+    .members-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .members-hamburger {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .members-hamburger:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--ochre-gold);
+    }
+
+    .members-hamburger .hamburger-line {
+      width: 18px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+    }
+
+    .btn-header-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-header-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .members-hero-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: #ffffff;
+    }
+
+    .members-hero-sub {
+      font-size: 0.9rem;
+      color: rgba(244, 241, 234, 0.82);
+      margin: 0;
+    }
+
+    /* === PANEL TAMBAH ADMIN BARU === */
+    .add-admin-panel {
+      background: #ffffff;
+      border: 1px solid var(--stone-border);
+      border-left: 4px solid var(--ochre-gold);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px -6px rgba(24, 24, 27, 0.06);
+    }
+
+    .add-admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .add-admin-form {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--stone-border);
+    }
+
+    .add-admin-form.hidden {
+      display: none;
+    }
+
+    .admin-field-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 12px;
+      border: 1px solid #c8bfae;
+      border-radius: 9px;
+      background: #fcfbf8;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--text-ink);
+    }
+
+    .admin-field-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--ink-navy);
+      box-shadow: 0 0 0 3px rgba(200, 150, 62, 0.22);
+    }
+
+    /* === RINGKASAN STATISTIK === */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--stone-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 14px -6px rgba(24, 24, 27, 0.06);
+    }
+
+    .stat-card-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-card-value {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      line-height: 1.1;
+    }
+
+    /* === PANEL TABEL & FILTER === */
+    .directory-panel {
+      background: #ffffff;
+      border: 1px solid var(--stone-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px -10px rgba(24, 24, 27, 0.08);
+    }
+
+    .directory-toolbar {
+      background: #fcfbf8;
+      border-bottom: 1px solid var(--stone-border);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box-wrap {
+      flex: 1;
+      min-width: 240px;
+      max-width: 420px;
+    }
+
+    .search-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 14px;
+      border: 1px solid #c8bfae;
+      border-radius: 10px;
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.87rem;
+      color: var(--text-ink);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--ink-navy);
+      box-shadow: 0 0 0 3px rgba(200, 150, 62, 0.22);
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab-btn {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--stone-border);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-tab-btn.active {
+      background: var(--ink-navy);
+      border-color: var(--ink-navy);
+      color: #ffffff;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .accounts-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.86rem;
+    }
+
+    .accounts-table th {
+      background: var(--paper-tint);
+      color: var(--ink-navy);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--stone-border);
+      white-space: nowrap;
+    }
+
+    .accounts-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid #eeeae1;
+      vertical-align: middle;
+    }
+
+    .accounts-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .accounts-table tbody tr:hover {
+      background: #fcfbf8;
+    }
+
+    .user-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-mini-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--ink-navy);
+      color: #f3d299;
+      border: 1.5px solid var(--ochre-gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .user-mini-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .role-badge.admin {
+      background: var(--ochre-gold);
+      color: #111927;
+    }
+
+    .role-badge.user {
+      background: rgba(200, 150, 62, 0.16);
+      color: var(--ochre-deep);
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .status-pill.active {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .status-pill.blocked {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .action-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-tbl {
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-tbl-promote {
+      background: #fef9c3;
+      color: #854d0e;
+      border-color: #fde047;
+    }
+
+    .btn-tbl-promote:hover {
+      background: var(--ochre-gold);
+      color: #111927;
+    }
+
+    .btn-tbl-block {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .btn-tbl-block:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .btn-tbl-unblock {
+      background: #f0fdf4;
+      color: #15803d;
+      border-color: #bbf7d0;
+    }
+
+    .btn-tbl-unblock:hover {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-tbl-del {
+      background: #ffffff;
+      color: #52525b;
+      border-color: #d4d4d8;
+    }
+
+    .btn-tbl-del:hover {
+      background: #18181b;
+      color: #ffffff;
+    }
+
+    .pwd-mask {
+      font-family: monospace;
+      background: #f4f1ea;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      color: #3f3f46;
+    }
+
+    .empty-state-box {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .restricted-notice {
+      background: #ffffff;
+      border: 1px solid var(--stone-border);
+      border-top: 4px solid #dc2626;
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      max-width: 520px;
+      margin: 40px auto;
+    }
+
+    @media (max-width: 820px) {
+      .stats-grid,
+      .add-admin-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stats-grid,
+      .add-admin-form {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Backdrop & Drawer Navigasi -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+
+  <aside id="navDrawer" class="nav-drawer" aria-label="Menu Navigasi Utama" aria-hidden="true">
+    <div class="drawer-header">
+      <a href="index.html" class="brand" style="text-decoration:none;">
+        <div class="brand-icon">
+          <img
+            src="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg"
+            alt="Logo UKM Limas FISIP Univ. Jember"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div>
+          <span class="brand-title" style="font-size:1.1rem; display:block;">Kalis</span>
+          <span class="brand-subtitle">Repositori Ilmiah Limas</span>
+        </div>
+      </a>
+      <button type="button" id="closeDrawerBtn" class="drawer-close-btn" aria-label="Tutup Menu">&times;</button>
+    </div>
+
+    <div class="side-profile-card">
+      <div class="side-profile-top">
+        <div id="drawerAvatar" class="side-avatar">TM</div>
+        <div class="side-profile-meta">
+          <strong id="drawerProfileName" class="side-profile-name">Pengunjung Tamu</strong>
+          <span id="drawerProfileRole" class="side-role-pill">Belum Masuk</span>
+        </div>
+      </div>
+      <p id="drawerProfileInst" class="side-profile-inst">
+        Masuk sebagai Admin untuk mengelola daftar akun portal.
+      </p>
+      <a href="login.html" id="drawerAuthBtn" class="btn btn-outline btn-xs" style="width:100%; text-decoration:none;">
+        Masuk / Daftar Akun
+      </a>
+    </div>
+
+    <nav class="side-menu-card">
+      <a href="index.html" class="side-nav-item" style="text-decoration:none;"><span>Tentang Limas</span></a>
+      <a href="publikasi.html" class="side-nav-item" style="text-decoration:none;"><span>Repositori Publikasi</span></a>
+      <a href="unggah.html" class="side-nav-item" style="text-decoration:none;"><span>Unggah Naskah</span></a>
+      <a href="diskusi.html" class="side-nav-item" style="text-decoration:none;"><span>Forum Diskusi</span></a>
+      <a href="anggota.html" class="side-nav-item active" style="text-decoration:none;"><span>Daftar Akun</span></a>
+    </nav>
+  </aside>
+
+  <main class="members-page-shell">
+    <!-- Header Utama -->
+    <section class="members-hero-card">
+      <div class="members-topbar">
+        <div class="members-topbar-left">
+          <button type="button" id="hamburgerBtn" class="members-hamburger" aria-label="Buka Menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+
+          <a href="index.html" class="brand" style="text-decoration:none;">
+            <div class="brand-icon">
+              <img
+                src="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg"
+                alt="Logo UKM Limas FISIP Univ. Jember"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div>
+              <span class="brand-title" style="color:#ffffff; display:block;">Kalis</span>
+              <span class="brand-subtitle" style="color:rgba(244,241,234,0.8);">Manajemen Akun & Anggota UKMF LIMAS</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="diskusi.html" class="btn-header-ghost">Forum Diskusi</a>
+          <a href="publikasi.html" class="btn-header-ghost">Publikasi</a>
+        </div>
+      </div>
+
+      <h1 class="members-hero-title">Daftar Akun & Hak Akses Admin</h1>
+      <p class="members-hero-sub">
+        Tambahkan akun Admin Limas baru, ubah peran anggota menjadi Admin, atau kelola status akses pengguna.
+      </p>
+    </section>
+
+    <!-- Kontainer Utama -->
+    <div id="adminDirectoryRoot"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 PPLHub — Portal Publikasi Karya Tulis Ilmiah Limas FISIP Univ. Jember.</p>
+    </div>
+  </footer>
+
+  <script src="akses-guard.js"></script>
+  <script>
+    const USER_KEY = "kalis_current_user_v1";
+    const USERS_LIST_KEY = "kalis_users_v1";
+    const PROFILES_CACHE_KEY = "kalis_member_profiles_v1";
+    const BLOCKED_USERS_KEY = "kalis_blocked_users_v1";
+    const LIMAS_LOGO_URL = "https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function getInitials(name) {
+      const parts = String(name || "U").trim().split(/\s+/);
+      return parts.length === 1
+        ? parts[0].slice(0, 2).toUpperCase()
+        : (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function getCurrentUser() {
+      try {
+        const raw = localStorage.getItem(USER_KEY) || sessionStorage.getItem(USER_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getBlockedList() {
+      if (window.KalisAccessGuard) {
+        return window.KalisAccessGuard.getBlockedUsers();
+      }
+      try {
+        const raw = localStorage.getItem(BLOCKED_USERS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function isEmailBlocked(email) {
+      if (!email) return false;
+      const lower = email.toLowerCase();
+      return getBlockedList().some((b) => (b.email || "").toLowerCase() === lower);
+    }
+
+    function loadAllStoredAccounts() {
+      const map = new Map();
+
+      try {
+        const rawUsers = localStorage.getItem(USERS_LIST_KEY);
+        const list = rawUsers ? JSON.parse(rawUsers) : [];
+        if (Array.isArray(list)) {
+          list.forEach((u) => {
+            if (!u || !u.email) return;
+            const em = u.email.trim().toLowerCase();
+            map.set(em, {
+              name: u.name || "Pengguna Kalis",
+              email: em,
+              role: u.role || "user",
+              institution: u.institution || "FISIP — Universitas Jember",
+              prodi: u.prodi || "",
+              nim: u.nim || "",
+              password: u.password || "",
+              avatar: u.avatar || u.photo || (u.role === "admin" ? LIMAS_LOGO_URL : ""),
+              source: "Terdaftar"
+            });
+          });
+        }
+      } catch (e) {}
+
+      try {
+        const rawProfiles = localStorage.getItem(PROFILES_CACHE_KEY);
+        const dir = rawProfiles ? JSON.parse(rawProfiles) : {};
+        Object.values(dir).forEach((p) => {
+          if (!p || !p.email) return;
+          const em = p.email.trim().toLowerCase();
+          if (!map.has(em)) {
+            map.set(em, {
+              name: p.name || "Anggota Forum",
+              email: em,
+              role: p.role || "user",
+              institution: p.institution || "FISIP — Universitas Jember",
+              prodi: p.prodi || "",
+              nim: p.nim || "",
+              password: "",
+              avatar: p.avatar || (p.role === "admin" ? LIMAS_LOGO_URL : ""),
+              source: "Profil Forum"
+            });
+          } else {
+            const existing = map.get(em);
+            existing.avatar = existing.avatar || p.avatar || "";
+            existing.prodi = existing.prodi || p.prodi || "";
+            existing.nim = existing.nim || p.nim || "";
+          }
+        });
+      } catch (e) {}
+
+      const cur = getCurrentUser();
+      if (cur && cur.email) {
+        const em = cur.email.trim().toLowerCase();
+        if (!map.has(em)) {
+          map.set(em, {
+            name: cur.name || "Pengguna Aktif",
+            email: em,
+            role: cur.role || "user",
+            institution: cur.institution || "FISIP — Universitas Jember",
+            prodi: cur.prodi || "",
+            nim: cur.nim || "",
+            password: cur.password || "",
+            avatar: cur.avatar || cur.photo || (cur.role === "admin" ? LIMAS_LOGO_URL : ""),
+            source: "Sesi Aktif"
+          });
+        }
+      }
+
+      return Array.from(map.values());
+    }
+
+    // Simpan atau perbarui akun admin baru di kalis_users_v1 & kalis_member_profiles_v1
+    function saveOrPromoteAdminAccount(adminData) {
+      const em = adminData.email.trim().toLowerCase();
+      let usersList = [];
+      try {
+        const raw = localStorage.getItem(USERS_LIST_KEY);
+        usersList = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(usersList)) usersList = [];
+      } catch (e) {
+        usersList = [];
+      }
+
+      const idx = usersList.findIndex((u) => (u.email || "").toLowerCase() === em);
+      if (idx >= 0) {
+        usersList[idx] = {
+          ...usersList[idx],
+          name: adminData.name || usersList[idx].name,
+          role: "admin",
+          institution: adminData.division || usersList[idx].institution || "Pengurus UKMF LIMAS — FISIP Univ. Jember",
+          password: adminData.password || usersList[idx].password || "adminlimas123",
+          avatar: usersList[idx].avatar || LIMAS_LOGO_URL
+        };
+      } else {
+        usersList.push({
+          id: "ADM-" + Date.now(),
+          name: adminData.name,
+          email: em,
+          password: adminData.password,
+          role: "admin",
+          institution: adminData.division || "Pengurus UKMF LIMAS — FISIP Univ. Jember",
+          avatar: LIMAS_LOGO_URL,
+          bio: "Pengurus & Admin pengelola portal publikasi karya tulis ilmiah UKMF LIMAS FISIP Universitas Jember."
+        });
+      }
+
+      localStorage.setItem(USERS_LIST_KEY, JSON.stringify(usersList));
+
+      try {
+        const rawDir = localStorage.getItem(PROFILES_CACHE_KEY);
+        const dir = rawDir ? JSON.parse(rawDir) : {};
+        dir[em] = {
+          ...(dir[em] || {}),
+          name: adminData.name || (dir[em] && dir[em].name) || "Admin Limas",
+          email: em,
+          role: "admin",
+          avatar: (dir[em] && dir[em].avatar) || LIMAS_LOGO_URL,
+          institution: adminData.division || (dir[em] && dir[em].institution) || "Pengurus UKMF LIMAS — FISIP Univ. Jember"
+        };
+        localStorage.setItem(PROFILES_CACHE_KEY, JSON.stringify(dir));
+      } catch (e) {}
+    }
+
+    function deleteStoredAccount(email) {
+      const lower = email.toLowerCase();
+      try {
+        const rawUsers = localStorage.getItem(USERS_LIST_KEY);
+        if (rawUsers) {
+          const list = JSON.parse(rawUsers);
+          if (Array.isArray(list)) {
+            localStorage.setItem(
+              USERS_LIST_KEY,
+              JSON.stringify(list.filter((u) => (u.email || "").toLowerCase() !== lower))
+            );
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const rawDir = localStorage.getItem(PROFILES_CACHE_KEY);
+        if (rawDir) {
+          const dir = JSON.parse(rawDir);
+          delete dir[lower];
+          localStorage.setItem(PROFILES_CACHE_KEY, JSON.stringify(dir));
+        }
+      } catch (e) {}
+    }
+
+    // Drawer Navigasi
+    const navDrawer = document.getElementById("navDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    document.getElementById("hamburgerBtn").addEventListener("click", () => {
+      navDrawer.classList.add("open");
+      drawerBackdrop.classList.remove("hidden");
+    });
+    function closeDrawer() {
+      navDrawer.classList.remove("open");
+      drawerBackdrop.classList.add("hidden");
+    }
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    const currentUser = getCurrentUser();
+    const isAdmin = currentUser && currentUser.role === "admin";
+
+    if (currentUser) {
+      const avatarEl = document.getElementById("drawerAvatar");
+      const photo = currentUser.avatar || currentUser.photo || (isAdmin ? LIMAS_LOGO_URL : "");
+      if (photo) {
+        avatarEl.innerHTML = `<img src="${escapeHtml(photo)}" alt="Foto" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
+      } else {
+        avatarEl.textContent = getInitials(currentUser.name);
+      }
+      document.getElementById("drawerProfileName").textContent = currentUser.name;
+      document.getElementById("drawerProfileRole").textContent = isAdmin ? "Admin Limas" : "Penulis Terdaftar";
+      document.getElementById("drawerProfileInst").textContent = `${currentUser.institution || "FISIP Univ. Jember"} • ${currentUser.email}`;
+      document.getElementById("drawerAuthBtn").textContent = "Edit Profil";
+      document.getElementById("drawerAuthBtn").href = "profil.html";
+    }
+
+    const rootEl = document.getElementById("adminDirectoryRoot");
+    let currentFilter = "all";
+    let currentSearch = "";
+    let showPasswords = false;
+    let isAddAdminFormOpen = false;
+    let feedbackBannerText = "";
+
+    function renderAdminDirectory() {
+      if (!isAdmin) {
+        rootEl.innerHTML = `
+          <div class="restricted-notice">
+            <h2 style="font-family:var(--font-serif); color:var(--ink-navy); margin:0 0 10px;">Akses Khusus Admin Limas</h2>
+            <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6; margin:0 0 18px;">
+              Halaman manajemen akun & penambahan Admin hanya dapat dibuka menggunakan akun dengan peran <strong>Admin Limas</strong>.
+            </p>
+            <a href="login.html" class="btn btn-primary btn-sm" style="text-decoration:none;">Masuk Sebagai Admin</a>
+          </div>
+        `;
+        return;
+      }
+
+      const allAccounts = loadAllStoredAccounts();
+      const totalCount = allAccounts.length;
+      const adminCount = allAccounts.filter((a) => a.role === "admin").length;
+      const blockedCount = allAccounts.filter((a) => isEmailBlocked(a.email)).length;
+      const activeUserCount = totalCount - blockedCount;
+
+      const filtered = allAccounts.filter((acc) => {
+        const blocked = isEmailBlocked(acc.email);
+        if (currentFilter === "admin" && acc.role !== "admin") return false;
+        if (currentFilter === "user" && acc.role === "admin") return false;
+        if (currentFilter === "blocked" && !blocked) return false;
+
+        if (currentSearch) {
+          const q = currentSearch.toLowerCase();
+          const hay = `${acc.name} ${acc.email} ${acc.prodi} ${acc.nim} ${acc.institution}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const rowsHtml =
+        filtered.length === 0
+          ? `<tr><td colspan="6"><div class="empty-state-box">Tidak ada data akun yang sesuai dengan filter pencarian.</div></td></tr>`
+          : filtered
+              .map((acc) => {
+                const blocked = isEmailBlocked(acc.email);
+                const isSelf = currentUser && acc.email === currentUser.email.toLowerCase();
+                const avatarHtml = acc.avatar
+                  ? `<img src="${escapeHtml(acc.avatar)}" alt="Foto" referrerpolicy="no-referrer" />`
+                  : `<span>${getInitials(acc.name)}</span>`;
+
+                const roleHtml =
+                  acc.role === "admin"
+                    ? `<span class="role-badge admin">Admin Limas</span>`
+                    : `<span class="role-badge user">Penulis</span>`;
+
+                const statusHtml = blocked
+                  ? `<span class="status-pill blocked">Diblokir</span>`
+                  : `<span class="status-pill active">Aktif</span>`;
+
+                const pwdDisplay = acc.password
+                  ? showPasswords
+                    ? `<span class="pwd-mask">${escapeHtml(acc.password)}</span>`
+                    : `<span class="pwd-mask">••••••••</span>`
+                  : `<span style="font-size:0.76rem; color:var(--text-muted);">-</span>`;
+
+                let actionButtons = "";
+                if (isSelf) {
+                  actionButtons = `<span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Akun Anda</span>`;
+                } else {
+                  const promoteBtn =
+                    acc.role !== "admin"
+                      ? `<button type="button" class="btn-tbl btn-tbl-promote" data-action="promote" data-email="${escapeHtml(acc.email)}" data-name="${escapeHtml(acc.name)}">Jadikan Admin</button>`
+                      : "";
+
+                  const blockBtn =
+                    acc.role !== "admin"
+                      ? blocked
+                        ? `<button type="button" class="btn-tbl btn-tbl-unblock" data-action="unblock" data-email="${escapeHtml(acc.email)}">Buka Blokir</button>`
+                        : `<button type="button" class="btn-tbl btn-tbl-block" data-action="block" data-email="${escapeHtml(acc.email)}" data-name="${escapeHtml(acc.name)}">Blokir</button>`
+                      : "";
+
+                  const delBtn = `<button type="button" class="btn-tbl btn-tbl-del" data-action="delete" data-email="${escapeHtml(acc.email)}" data-name="${escapeHtml(acc.name)}">Hapus</button>`;
+                  actionButtons = `<div class="action-btns">${promoteBtn}${blockBtn}${delBtn}</div>`;
+                }
+
+                return `
+                  <tr>
+                    <td>
+                      <div class="user-cell">
+                        <div class="user-mini-avatar">${avatarHtml}</div>
+                        <div>
+                          <strong style="color:var(--ink-navy); display:block;">${escapeHtml(acc.name)}</strong>
+                          <span style="font-size:0.77rem; color:var(--text-muted);">${escapeHtml(acc.email)}</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div style="font-weight:600; color:var(--text-ink);">${escapeHtml(acc.prodi || acc.institution)}</div>
+                      <div style="font-size:0.75rem; color:var(--text-muted);">${acc.nim ? "NIM: " + escapeHtml(acc.nim) : escapeHtml(acc.source)}</div>
+                    </td>
+                    <td>${roleHtml}</td>
+                    <td>${pwdDisplay}</td>
+                    <td>${statusHtml}</td>
+                    <td>${actionButtons}</td>
+                  </tr>
+                `;
+              })
+              .join("");
+
+      rootEl.innerHTML = `
+        <!-- Panel Tambah Akun Admin Baru -->
+        <section class="add-admin-panel">
+          <div class="add-admin-header">
+            <div>
+              <strong style="font-family:var(--font-serif); font-size:1.02rem; color:var(--ink-navy); display:block;">
+                Tambah Akun Admin Limas Baru
+              </strong>
+              <span style="font-size:0.82rem; color:var(--text-muted);">
+                Buat akun baru dengan hak akses Admin untuk pengurus divisi keilmuan atau redaksi.
+              </span>
+            </div>
+            <button type="button" id="toggleAddAdminFormBtn" class="btn btn-primary btn-sm">
+              ${isAddAdminFormOpen ? "Tutup Form" : "+ Tambah Admin Baru"}
+            </button>
+          </div>
+
+          ${
+            feedbackBannerText
+              ? `<div style="margin-top:12px; padding:9px 13px; border-radius:9px; background:#dcfce7; border:1px solid #86efac; color:#166534; font-size:0.83rem; font-weight:600;">${escapeHtml(feedbackBannerText)}</div>`
+              : ""
+          }
+
+          <form id="createAdminForm" class="add-admin-form ${isAddAdminFormOpen ? "" : "hidden"}">
+            <input
+              type="text"
+              id="newAdminName"
+              class="admin-field-input"
+              placeholder="Nama Lengkap Admin"
+              required
+            />
+            <input
+              type="email"
+              id="newAdminEmail"
+              class="admin-field-input"
+              placeholder="Email Admin (contoh: redaksi@limas.unej.ac.id)"
+              required
+            />
+            <input
+              type="text"
+              id="newAdminPassword"
+              class="admin-field-input"
+              placeholder="Kata Sandi Login"
+              required
+            />
+            <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">
+              Simpan Akun Admin
+            </button>
+          </form>
+        </section>
+
+        <!-- Ringkasan Statistik -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-card-label">Total Akun Tersimpan</span>
+            <div class="stat-card-value">${totalCount}</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-label">Akun Aktif</span>
+            <div class="stat-card-value" style="color:#15803d;">${activeUserCount}</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-label">Admin Limas</span>
+            <div class="stat-card-value" style="color:var(--ochre-deep);">${adminCount}</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-label">Akun Diblokir</span>
+            <div class="stat-card-value" style="color:#b91c1c;">${blockedCount}</div>
+          </div>
+        </div>
+
+        <!-- Tabel Daftar Akun -->
+        <section class="directory-panel">
+          <div class="directory-toolbar">
+            <div class="search-box-wrap">
+              <input
+                type="search"
+                id="accountSearchInput"
+                class="search-input"
+                placeholder="Cari nama, email, prodi, atau NIM..."
+                value="${escapeHtml(currentSearch)}"
+              />
+            </div>
+
+            <div class="filter-pills">
+              <button type="button" class="filter-tab-btn ${currentFilter === "all" ? "active" : ""}" data-filter="all">Semua (${totalCount})</button>
+              <button type="button" class="filter-tab-btn ${currentFilter === "user" ? "active" : ""}" data-filter="user">Penulis</button>
+              <button type="button" class="filter-tab-btn ${currentFilter === "admin" ? "active" : ""}" data-filter="admin">Admin (${adminCount})</button>
+              <button type="button" class="filter-tab-btn ${currentFilter === "blocked" ? "active" : ""}" data-filter="blocked">Diblokir (${blockedCount})</button>
+              <button type="button" id="togglePwdBtn" class="filter-tab-btn">${showPasswords ? "Sembunyikan Sandi" : "Lihat Sandi"}</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="accounts-table">
+              <thead>
+                <tr>
+                  <th>Pengguna & Email</th>
+                  <th>Prodi / Divisi</th>
+                  <th>Peran</th>
+                  <th>Kata Sandi</th>
+                  <th>Status</th>
+                  <th>Tindakan Admin</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+
+      document.getElementById("toggleAddAdminFormBtn").addEventListener("click", () => {
+        isAddAdminFormOpen = !isAddAdminFormOpen;
+        feedbackBannerText = "";
+        renderAdminDirectory();
+      });
+
+      document.getElementById("createAdminForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById("newAdminName").value.trim();
+        const emailVal = document.getElementById("newAdminEmail").value.trim().toLowerCase();
+        const passVal = document.getElementById("newAdminPassword").value.trim();
+        if (!nameVal || !emailVal || !passVal) return;
+
+        saveOrPromoteAdminAccount({
+          name: nameVal,
+          email: emailVal,
+          password: passVal,
+          division: "Pengurus UKMF LIMAS — FISIP Univ. Jember"
+        });
+
+        feedbackBannerText = `Akun Admin "${nameVal}" (${emailVal}) berhasil ditambahkan dan siap digunakan untuk login.`;
+        isAddAdminFormOpen = false;
+        renderAdminDirectory();
+      });
+
+      const searchInput = document.getElementById("accountSearchInput");
+      if (searchInput && document.activeElement === searchInput) {
+        searchInput.focus();
+      }
+      searchInput.addEventListener("input", (e) => {
+        currentSearch = e.target.value;
+        renderAdminDirectory();
+        const reInput = document.getElementById("accountSearchInput");
+        if (reInput) {
+          reInput.focus();
+          reInput.setSelectionRange(reInput.value.length, reInput.value.length);
+        }
+      });
+
+      document.getElementById("togglePwdBtn").addEventListener("click", () => {
+        showPasswords = !showPasswords;
+        renderAdminDirectory();
+      });
+
+      rootEl.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.filter;
+          renderAdminDirectory();
+        });
+      });
+
+      rootEl.querySelectorAll("[data-action]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const action = btn.dataset.action;
+          const email = btn.dataset.email;
+          const name = btn.dataset.name || email;
+
+          if (action === "promote") {
+            if (!confirm(`Jadikan akun ${name} (${email}) sebagai Admin Limas?`)) return;
+            saveOrPromoteAdminAccount({ name, email });
+            feedbackBannerText = `Akun ${name} sekarang memiliki peran Admin Limas.`;
+            renderAdminDirectory();
+          } else if (action === "block") {
+            const reason = prompt(`Masukkan alasan pemblokiran akun ${name}:`, "Melanggar tata tertib forum UKMF LIMAS.");
+            if (reason === null) return;
+            if (window.KalisAccessGuard) {
+              window.KalisAccessGuard.blockUser(email, name, reason, currentUser.name);
+            } else {
+              const list = getBlockedList().filter((b) => (b.email || "").toLowerCase() !== email);
+              list.unshift({
+                email,
+                name,
+                reason: reason.trim() || "Pelanggaran tata tertib forum UKMF LIMAS.",
+                blockedBy: currentUser.name,
+                blockedAt: new Date().toLocaleString("id-ID")
+              });
+              localStorage.setItem(BLOCKED_USERS_KEY, JSON.stringify(list));
+            }
+            renderAdminDirectory();
+          } else if (action === "unblock") {
+            if (window.KalisAccessGuard) {
+              window.KalisAccessGuard.unblockUser(email);
+            } else {
+              const updated = getBlockedList().filter((b) => (b.email || "").toLowerCase() !== email);
+              localStorage.setItem(BLOCKED_USERS_KEY, JSON.stringify(updated));
+            }
+            renderAdminDirectory();
+          } else if (action === "delete") {
+            if (!confirm(`Hapus permanen data akun ${name} (${email}) dari penyimpanan browser?`)) return;
+            deleteStoredAccount(email);
+            if (window.KalisAccessGuard) {
+              window.KalisAccessGuard.unblockUser(email);
+            }
+            renderAdminDirectory();
+          }
+        });
+      });
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (
+        e.key === USERS_LIST_KEY ||
+        e.key === PROFILES_CACHE_KEY ||
+        e.key === BLOCKED_USERS_KEY ||
+        e.key === USER_KEY
+      ) {
+        renderAdminDirectory();
+      }
+    });
+
+    renderAdminDirectory();
+  </script>
+  <script src="bantuan.js"></script>
+  <script src="cursor-effects.js"></script>
+</body>
+</html>

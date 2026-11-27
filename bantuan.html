@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pusat Bantuan & Layanan Redaksi — Kalis UKMF LIMAS</title>
+  <link rel="icon" type="image/jpeg" href="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    :root {
+      --ink-navy: #162238;
+      --ink-navy-soft: #223352;
+      --ochre-gold: #c8963e;
+      --ochre-deep: #9a6b1f;
+      --terracotta: #9a3412;
+      --paper-bg: #f7f5f0;
+      --stone-border: #e2dcd0;
+      --text-ink: #18181b;
+      --text-muted: #52525b;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: var(--text-ink);
+      margin: 0;
+    }
+
+    body a {
+      text-decoration: none;
+    }
+
+    .help-shell {
+      max-width: 1120px;
+      margin: 26px auto 64px;
+      padding: 0 20px;
+    }
+
+    .help-hero-card {
+      background: linear-gradient(160deg, #111927 0%, #192740 68%, #213252 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 3.5px solid var(--ochre-gold);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 26px;
+      box-shadow: 0 20px 42px -14px rgba(17, 25, 39, 0.28);
+      color: #ffffff;
+    }
+
+    .help-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 18px 30px;
+      background: rgba(10, 15, 24, 0.28);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .help-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .help-hamburger {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .help-hamburger .hamburger-line {
+      width: 18px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+    }
+
+    .btn-header-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-header-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #111927;
+      background: var(--ochre-gold);
+      border: 1px solid var(--ochre-gold);
+    }
+
+    .help-hero-body {
+      padding: 26px 30px 30px;
+    }
+
+    .help-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200, 150, 62, 0.18);
+      border: 1px solid rgba(200, 150, 62, 0.45);
+      color: #f3d299;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .help-hero-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      margin: 12px 0 8px;
+      color: #ffffff;
+    }
+
+    .help-hero-desc {
+      color: rgba(244, 241, 234, 0.85);
+      font-size: 0.94rem;
+      max-width: 740px;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .help-grid-user {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .help-card {
+      background: #ffffff;
+      border: 1px solid var(--stone-border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      box-shadow: 0 6px 22px -8px rgba(24, 24, 27, 0.07);
+    }
+
+    .help-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--ink-navy);
+      margin: 0 0 6px;
+    }
+
+    .help-card-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0 0 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--stone-border);
+    }
+
+    .quick-topics-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .quick-topic-pill {
+      background: #fcfbf8;
+      border: 1px solid #dfd7c7;
+      color: var(--ink-navy);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quick-topic-pill:hover {
+      background: #f1ede4;
+      border-color: var(--ochre-gold);
+    }
+
+    .help-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .help-form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-ink);
+    }
+
+    .help-input,
+    .help-select,
+    .help-textarea {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 13px;
+      border: 1px solid #c8bfae;
+      border-radius: 9px;
+      background-color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--text-ink);
+    }
+
+    .help-textarea {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.6;
+    }
+
+    .help-submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 18px;
+      margin-top: 4px;
+      border: none;
+      border-radius: 10px;
+      background: var(--ink-navy);
+      color: #fcfbf8;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ticket-box {
+      background: #fcfbf8;
+      border: 1px solid var(--stone-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .ticket-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge-bot {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .ticket-subject {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      color: var(--text-ink);
+      margin: 0 0 6px;
+    }
+
+    .ticket-sender-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .ticket-question-body {
+      background: #ffffff;
+      border: 1px solid var(--stone-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .reply-thread-item {
+      background: #f4f1ea;
+      border: 1px solid #dfd7c7;
+      border-left: 4px solid var(--ochre-gold);
+      border-radius: 9px;
+      padding: 12px 15px;
+      margin-top: 10px;
+    }
+
+    .reply-thread-item.is-bot {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      border-left-color: #2563eb;
+    }
+
+    .reply-thread-item.is-user {
+      background: #ffffff;
+      border-left-color: var(--ink-navy);
+    }
+
+    .reply-thread-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      margin-bottom: 5px;
+    }
+
+    .reply-thread-text {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-ink);
+    }
+
+    .escalate-admin-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px dashed var(--ochre-gold);
+      background: #fefce8;
+      color: var(--ochre-deep);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .escalate-admin-btn:hover {
+      background: #fef9c3;
+    }
+
+    .followup-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .followup-row .help-input {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .admin-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .admin-stat-pill {
+      background: #ffffff;
+      border: 1px solid var(--stone-border);
+      border-left: 3.5px solid var(--ochre-gold);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+
+    .admin-stat-pill span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .admin-stat-pill strong {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--ink-navy);
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink-navy);
+      color: #fcfbf8;
+      border-left: 4px solid var(--ochre-gold);
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(17, 25, 39, 0.28);
+      z-index: 400;
+    }
+
+    @media (max-width: 860px) {
+      .help-grid-user {
+        grid-template-columns: 1fr;
+      }
+      .admin-stats-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+
+  <aside id="navDrawer" class="nav-drawer" aria-label="Menu Navigasi Utama" aria-hidden="true">
+    <div class="drawer-header">
+      <a href="index.html" class="brand" style="text-decoration:none;">
+        <div class="brand-icon">
+          <img
+            src="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg"
+            alt="Logo UKM Limas FISIP Univ. Jember"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div>
+          <span class="brand-title" style="font-size:1.1rem; display:block;">Portal Publikasi LIMAS</span>
+          <span class="brand-subtitle">Repositori Ilmiah Limas</span>
+        </div>
+      </a>
+      <button type="button" id="closeDrawerBtn" class="drawer-close-btn" aria-label="Tutup Menu">&times;</button>
+    </div>
+
+    <div class="side-profile-card">
+      <div class="side-profile-top">
+        <div id="drawerAvatar" class="side-avatar">TM</div>
+        <div class="side-profile-meta">
+          <strong id="drawerProfileName" class="side-profile-name">Pengunjung Tamu</strong>
+          <span id="drawerProfileRole" class="side-role-pill">Belum Masuk</span>
+        </div>
+      </div>
+      <p id="drawerProfileInst" class="side-profile-inst">
+        Masuk untuk mengelola karya tulis dan layanan bantuan redaksi.
+      </p>
+      <a href="login.html" id="drawerAuthBtn" class="btn btn-outline btn-xs" style="width:100%; text-decoration:none;">
+        Masuk / Daftar Akun
+      </a>
+    </div>
+
+    <nav class="side-menu-card">
+      <a href="index.html" class="side-nav-item" style="text-decoration:none;"><span>Tentang Limas</span></a>
+      <a href="publikasi.html" class="side-nav-item" style="text-decoration:none;"><span>Repositori Publikasi</span></a>
+      <a href="unggah.html" class="side-nav-item" style="text-decoration:none;"><span>Unggah Naskah</span></a>
+    </nav>
+  </aside>
+
+  <main class="help-shell">
+    <section class="help-hero-card">
+      <div class="help-topbar">
+        <div class="help-topbar-left">
+          <button type="button" id="hamburgerBtn" class="help-hamburger" aria-label="Buka Menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+
+          <a href="index.html" class="brand" style="text-decoration:none;">
+            <div class="brand-icon">
+              <img
+                src="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg"
+                alt="Logo UKM Limas FISIP Univ. Jember"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div>
+              <span class="brand-title" style="color:#ffffff; display:block;">Pusat Layanan dan Bantuan</span>
+              <span class="brand-subtitle" style="color:rgba(244,241,234,0.8);">Asisten Otomatis & Layanan Redaksi</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="publikasi.html" class="btn-header-ghost">&larr; Repositori</a>
+          <a href="unggah.html" class="btn-header-gold">+ Unggah Naskah</a>
+        </div>
+      </div>
+
+      <div class="help-hero-body">
+        <span id="heroRoleBadge" class="help-badge">Bot Asisten & Layanan Redaksi</span>
+        <h1 id="heroMainHeading" class="help-hero-title">Pusat Bantuan & Pengaduan Redaksi Limas</h1>
+        <p id="heroMainDesc" class="help-hero-desc">
+          Pertanyaan umum akan langsung dijawab oleh Bot Asisten Portal Publikasi LIMAS dalam hitungan detik. Jika pertanyaan tidak dapat dijawab bot atau memerlukan penanganan khusus, tiket otomatis dihubungkan ke Admin Redaksi.
+        </p>
+      </div>
+    </section>
+
+    <div id="helpWorkspace"></div>
+  </main>
+
+  <div id="toastBanner" class="toast-banner hidden"></div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 PPLHub — Portal Publikasi Karya Tulis Ilmiah Limas FISIP Univ. Jember.</p>
+    </div>
+  </footer>
+
+  <script>
+    const TICKETS_KEY = "kalis_support_tickets_v1";
+    const GUEST_IDS_KEY = "kalis_guest_ticket_ids_v1";
+    const USER_KEY = "kalis_current_user_v1";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatMultiline(str) {
+      return escapeHtml(str).replace(/\n/g, "<br>");
+    }
+
+    function formatNow() {
+      return new Date().toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function getCurrentUser() {
+      try {
+        const raw = localStorage.getItem(USER_KEY) || sessionStorage.getItem(USER_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // === BASIS PENGETAHUAN BOT ASISTEN KALIS (12 TOPIK + PENCOCOKAN BERBOBOT) ===
+    function getBotResponse(subject, message, category) {
+      const text = `${subject} ${message}`.toLowerCase();
+
+      if (
+        category === "Keluhan & Kendala Teknis" ||
+        /\b(komplain|keluhan|error|bug|rusak|gagal terus|tidak bisa dibuka|bicara admin|hubungkan admin|operator|cs asli)\b/.test(text)
+      ) {
+        return null;
+      }
+
+      const knowledgeBase = [
+        {
+          keywords: ["lama", "berapa hari", "kapan tayang", "kurasi", "review", "tinjau", "verifikasi", "menunggu", "proses seleksi"],
+          answer:
+            "Proses kurasi kelengkapan metadata dan dokumen naskah oleh tim redaksi UKMF LIMAS membutuhkan waktu 1–2 hari kerja. Status peninjauan dapat Anda pantau langsung pada halaman Repositori Publikasi."
+        },
+        {
+          keywords: ["revisi", "salah unggah", "salah upload", "ganti file", "edit naskah", "perbarui naskah", "hapus naskah", "perbaikan"],
+          answer:
+            "Jika Anda salah mengunggah file atau perlu memperbarui dokumen yang sudah terkirim, silakan cantumkan ID/Judul Naskah beserta detail perbaikannya di pesan lanjutan agar Admin Redaksi dapat membuka akses revisi atau mengganti file Anda."
+        },
+        {
+          keywords: ["plagiarisme", "plagiat", "turnitin", "similarity", "kemiripan", "orisinalitas", "asli", "hak cipta", "pernah terbit"],
+          answer:
+            "Setiap naskah wajib merupakan karya asli penulis dengan tingkat kemiripan (similarity/Turnitin) maksimal 20%. Hak cipta tetap melekat pada penulis, sedangkan Kalis berhak mempublikasikannya secara terbuka untuk kepentingan akademik."
+        },
+        {
+          keywords: ["jenis karya", "tulisan apa saja", "esai", "kti", "karya tulis", "artikel", "opini", "resensi", "skripsi", "tugas kuliah", "lomba"],
+          answer:
+            "Portal Kalis menerima beragam karya tulis ilmiah seperti Karya Tulis Ilmiah (KTI), Esai Ilmiah, Artikel Penelitian, Kajian Kebijakan Publik, hingga naskah tugas kuliah atau lomba yang telah dirapikan sesuai kaidah penulisan akademik."
+        },
+        {
+          keywords: ["format", "template", "pdf", "docx", "word", "ukuran file", "maksimal", "struktur", "abstrak", "sitasi", "daftar pustaka", "apa", "chicago"],
+          answer:
+            "Naskah wajib berformat PDF atau DOCX (ukuran maksimal 10 MB) dengan struktur standar: Judul, Nama Penulis & Afiliasi, Abstrak, Kata Kunci, Pendahuluan, Metode, Pembahasan, Kesimpulan, serta Daftar Pustaka (gaya APA edisi ke-7 atau Chicago)."
+        },
+        {
+          keywords: ["cara unggah", "cara upload", "mengunggah", "kirim naskah", "submit", "tim", "kelompok", "anggota", "penulis kedua", "co-author"],
+          answer:
+            "Langkah unggah naskah: (1) Masuk ke akun penulis, (2) Pilih menu 'Unggah Naskah' di sidebar atau tombol '+ Unggah Naskah', (3) Isi metadata dan lampirkan dokumen. Untuk karya tim/kelompok, cantumkan seluruh nama anggota pada kolom penulis sesuai urutan kontribusi."
+        },
+        {
+          keywords: ["unduh", "download", "baca naskah", "akses gratis", "tanpa login", "mengutip", "sitasi karya"],
+          answer:
+            "Seluruh naskah yang telah terbit di Repositori Publikasi Kalis dapat dibaca dan diunduh secara terbuka (open access) oleh pengunjung maupun mahasiswa tanpa harus login. Cantumkan nama penulis, tahun, judul naskah, dan nama portal Kalis UKMF LIMAS saat mengutip."
+        },
+        {
+          keywords: ["sertifikat", "loa", "surat keterangan", "bukti publikasi", "bukti terbit", "skpi", "portofolio"],
+          answer:
+            "Setiap naskah yang lolos kurasi akan memperoleh halaman publikasi permanen di portal Kalis yang dapat dilampirkan sebagai bukti karya ilmiah untuk SKPI maupun portofolio akademik. Jika memerlukan surat keterangan terbit resmi dari UKMF LIMAS, silakan ajukan melalui tiket ini agar diteruskan ke Admin."
+        },
+        {
+          keywords: ["forum", "diskusi", "chat", "obrolan", "mengobrol", "tanya penulis"],
+          answer:
+            "Untuk berdiskusi atau mengobrol secara terbuka dengan sesama penulis dan anggota UKMF LIMAS, buka menu garis tiga (sidebar) di pojok kiri atas lalu pilih 'Forum Diskusi Umum'."
+        },
+        {
+          keywords: ["login", "masuk", "daftar", "registrasi", "password", "sandi", "lupa sandi", "buat akun", "edit profil", "ganti nama", "nim"],
+          answer:
+            "Klik tombol 'Masuk / Daftar Akun' di menu sidebar untuk masuk atau mendaftarkan akun baru menggunakan email aktif. Setelah masuk, Anda dapat memperbarui nama, NIM, dan program studi melalui tombol 'Edit Profil' di panel akun."
+        },
+        {
+          keywords: ["biaya", "bayar", "gratis", "tarif", "berbayar", "pungutan"],
+          answer:
+            "Seluruh proses pengunggahan, kurasi redaksi, hingga publikasi karya tulis ilmiah di portal Kalis UKMF LIMAS FISIP Universitas Jember sepenuhnya gratis (tidak dipungut biaya apa pun)."
+        },
+        {
+          keywords: ["limas", "profil", "tentang", "sekretariat", "fisip", "unej", "universitas jember", "jam kerja", "operasional", "redaksi"],
+          answer:
+            "Kalis adalah portal repositori ilmiah resmi yang dikelola oleh UKMF LIMAS (Lingkar Mahasiswa Studi Sosial dan Politik) FISIP Universitas Jember. Layanan kurasi dan respons Admin aktif pada hari kerja (Senin–Jumat, pukul 08.00–16.00 WIB)."
+        }
+      ];
+
+      let bestMatch = null;
+      let highestScore = 0;
+
+      for (const item of knowledgeBase) {
+        let score = 0;
+        for (const kw of item.keywords) {
+          if (text.includes(kw)) {
+            score += kw.includes(" ") ? 2 : 1;
+          }
+        }
+        if (score > highestScore) {
+          highestScore = score;
+          bestMatch = item.answer;
+        }
+      }
+
+      return highestScore > 0 ? bestMatch : null;
+    }
+
+    function loadTickets() {
+      try {
+        const raw = localStorage.getItem(TICKETS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveTickets(list) {
+      try {
+        localStorage.setItem(TICKETS_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function getGuestTicketIds() {
+      try {
+        const raw = localStorage.getItem(GUEST_IDS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveGuestTicketId(id) {
+      const ids = getGuestTicketIds();
+      if (!ids.includes(id)) {
+        ids.push(id);
+        localStorage.setItem(GUEST_IDS_KEY, JSON.stringify(ids));
+      }
+    }
+
+    const navDrawer = document.getElementById("navDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    document.getElementById("hamburgerBtn").addEventListener("click", () => {
+      navDrawer.classList.add("open");
+      drawerBackdrop.classList.remove("hidden");
+    });
+    const closeDrawer = () => {
+      navDrawer.classList.remove("open");
+      drawerBackdrop.classList.add("hidden");
+    };
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    const currentUser = getCurrentUser();
+    const isAdmin = currentUser && currentUser.role === "admin";
+
+    if (currentUser) {
+      const parts = currentUser.name.trim().split(/\s+/);
+      const initials = parts.length === 1
+        ? parts[0].slice(0, 2).toUpperCase()
+        : (parts[0][0] + parts[1][0]).toUpperCase();
+      document.getElementById("drawerAvatar").textContent = initials;
+      document.getElementById("drawerProfileName").textContent = currentUser.name;
+      document.getElementById("drawerProfileRole").textContent = isAdmin ? "Admin Limas" : "Penulis Terdaftar";
+      document.getElementById("drawerProfileInst").textContent = `${currentUser.institution || "FISIP Univ. Jember"} • ${currentUser.email}`;
+      document.getElementById("drawerAuthBtn").textContent = "Edit Profil";
+      document.getElementById("drawerAuthBtn").href = "profil.html";
+    }
+
+    let currentFilter = isAdmin ? "open" : "all";
+
+    function getStatusBadgeHtml(status) {
+      if (status === "answered") {
+        return `<span class="badge status-published">Sudah Dijawab Admin</span>`;
+      }
+      if (status === "bot_answered") {
+        return `<span class="badge badge-bot">Dijawab Bot Asisten</span>`;
+      }
+      return `<span class="badge status-pending">Diteruskan ke Admin</span>`;
+    }
+
+    function renderWorkspace() {
+      const workspace = document.getElementById("helpWorkspace");
+      const allTickets = loadTickets();
+
+      if (isAdmin) {
+        document.getElementById("heroRoleBadge").textContent = "Panel Jawaban Admin Redaksi";
+        document.getElementById("heroMainHeading").textContent = "Kotak Masuk Tiket Eskalasi Admin";
+        document.getElementById("heroMainDesc").textContent =
+          "Menampilkan pertanyaan dan keluhan yang tidak dapat dijawab bot atau diminta langsung oleh pengguna untuk ditangani Admin Redaksi.";
+
+        const openCount = allTickets.filter((t) => t.status === "open").length;
+        const botCount = allTickets.filter((t) => t.status === "bot_answered").length;
+        const answeredCount = allTickets.filter((t) => t.status === "answered").length;
+
+        const filtered = allTickets.filter((t) => {
+          if (currentFilter === "open") return t.status === "open";
+          if (currentFilter === "bot_answered") return t.status === "bot_answered";
+          if (currentFilter === "answered") return t.status === "answered";
+          return true;
+        });
+
+        const clearAllAdminBtn =
+          allTickets.length > 0
+            ? `<button type="button" id="adminClearAllTicketsBtn" class="btn btn-danger btn-xs">Bersihkan Riwayat Tiket</button>`
+            : "";
+
+        const cardsHtml =
+          filtered.length === 0
+            ? `<div style="text-align:center; padding:36px 20px; color:var(--text-muted);">Belum ada tiket pada filter ini.</div>`
+            : filtered
+                .map((t) => {
+                  const repliesHtml = (t.replies || [])
+                    .map((r) => {
+                      const cls =
+                        r.senderRole === "bot"
+                          ? "is-bot"
+                          : r.senderRole === "admin"
+                          ? ""
+                          : "is-user";
+                      return `
+                        <div class="reply-thread-item ${cls}">
+                          <div class="reply-thread-top">
+                            <span>${escapeHtml(r.senderName)}</span>
+                            <span style="font-weight:400; color:var(--text-muted);">${escapeHtml(r.createdAt)}</span>
+                          </div>
+                          <div class="reply-thread-text">${formatMultiline(r.text)}</div>
+                        </div>
+                      `;
+                    })
+                    .join("");
+
+                  return `
+                    <article class="ticket-box">
+                      <div class="ticket-box-header">
+                        <span class="badge">${escapeHtml(t.category)}</span>
+                        ${getStatusBadgeHtml(t.status)}
+                      </div>
+                      <h3 class="ticket-subject">${escapeHtml(t.subject)}</h3>
+                      <div class="ticket-sender-meta">
+                        Pengirim: <strong>${escapeHtml(t.senderName)}</strong> (${escapeHtml(t.senderEmail)}) • ID: ${escapeHtml(t.id)} • ${escapeHtml(t.createdAt)}
+                      </div>
+                      <div class="ticket-question-body">${formatMultiline(t.message)}</div>
+
+                      ${repliesHtml}
+
+                      <form class="admin-reply-form" data-id="${escapeHtml(t.id)}" style="margin-top:14px;">
+                        <div class="help-form-group" style="margin-bottom:10px;">
+                          <label>Tulis Jawaban Resmi Admin:</label>
+                          <textarea class="help-textarea" rows="3" required placeholder="Ketik jawaban atau solusi untuk pengirim di sini..."></textarea>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                          <button type="button" class="btn btn-danger btn-xs delete-ticket-btn" data-id="${escapeHtml(t.id)}">
+                            Hapus Tiket
+                          </button>
+                          <button type="submit" class="btn btn-primary btn-sm">
+                            Kirim Jawaban Admin
+                          </button>
+                        </div>
+                      </form>
+                    </article>
+                  `;
+                })
+                .join("");
+
+        workspace.innerHTML = `
+          <div class="admin-stats-bar">
+            <div class="admin-stat-pill">
+              <span>Perlu Jawaban Admin</span>
+              <strong>${openCount}</strong>
+            </div>
+            <div class="admin-stat-pill">
+              <span>Dijawab Otomatis Bot</span>
+              <strong>${botCount}</strong>
+            </div>
+            <div class="admin-stat-pill">
+              <span>Selesai Dijawab Admin</span>
+              <strong>${answeredCount}</strong>
+            </div>
+          </div>
+
+          <section class="help-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+              <div>
+                <h2 class="help-card-title" style="margin:0;">Daftar Tiket Layanan</h2>
+                <p style="font-size:0.83rem; color:var(--text-muted); margin:4px 0 0;">Tiket yang tidak terjawab bot otomatis masuk ke tab Perlu Jawaban Admin.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="filter-chip ${currentFilter === "open" ? "active" : ""}" data-filter="open">Perlu Admin (${openCount})</button>
+                <button type="button" class="filter-chip ${currentFilter === "bot_answered" ? "active" : ""}" data-filter="bot_answered">Dijawab Bot (${botCount})</button>
+                <button type="button" class="filter-chip ${currentFilter === "answered" ? "active" : ""}" data-filter="answered">Selesai (${answeredCount})</button>
+                <button type="button" class="filter-chip ${currentFilter === "all" ? "active" : ""}" data-filter="all">Semua</button>
+                ${clearAllAdminBtn}
+              </div>
+            </div>
+
+            ${cardsHtml}
+          </section>
+        `;
+
+        document.getElementById("adminClearAllTicketsBtn")?.addEventListener("click", () => {
+          if (!confirm("Hapus seluruh riwayat tiket bantuan dari semua pengguna?")) return;
+          saveTickets([]);
+          showToast("Seluruh riwayat tiket berhasil dibersihkan.");
+          renderWorkspace();
+        });
+
+        workspace.querySelectorAll("[data-filter]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentFilter = btn.dataset.filter;
+            renderWorkspace();
+          });
+        });
+
+        workspace.querySelectorAll(".admin-reply-form").forEach((form) => {
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const id = form.dataset.id;
+            const text = form.querySelector("textarea").value.trim();
+            if (!text) return;
+
+            const list = loadTickets();
+            const item = list.find((t) => t.id === id);
+            if (item) {
+              item.replies = item.replies || [];
+              item.replies.push({
+                id: "REP-" + Date.now(),
+                senderName: `${currentUser.name} (Admin Limas)`,
+                senderRole: "admin",
+                text,
+                createdAt: formatNow()
+              });
+              item.status = "answered";
+              item.unreadByUser = true;
+              item.unreadByAdmin = false;
+              saveTickets(list);
+              showToast("Jawaban Admin berhasil dikirim!");
+              renderWorkspace();
+            }
+          });
+        });
+
+        workspace.querySelectorAll(".delete-ticket-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            saveTickets(loadTickets().filter((t) => t.id !== id));
+            showToast("Tiket berhasil dihapus.");
+            renderWorkspace();
+          });
+        });
+
+        return;
+      }
+
+      // === MODE PENGGUNA BIASA ===
+      const myTickets = currentUser && currentUser.email
+        ? allTickets.filter((t) => (t.senderEmail || "").toLowerCase() === currentUser.email.toLowerCase())
+        : allTickets.filter((t) => getGuestTicketIds().includes(t.id));
+
+      let marked = false;
+      myTickets.forEach((t) => {
+        if (t.unreadByUser) {
+          t.unreadByUser = false;
+          marked = true;
+        }
+      });
+      if (marked) saveTickets(allTickets);
+
+      const clearUserTicketsBtn =
+        myTickets.length > 0
+          ? `<button type="button" id="userClearTicketsBtn" class="btn btn-danger btn-xs">Bersihkan Riwayat Tiket</button>`
+          : "";
+
+      const historyHtml =
+        myTickets.length === 0
+          ? `<div style="text-align:center; padding:36px 16px; color:var(--text-muted); font-size:0.88rem; line-height:1.6;">
+              Anda belum memiliki riwayat pertanyaan atau keluhan.<br>Silakan kirim melalui formulir di samping.
+            </div>`
+          : myTickets
+              .map((t) => {
+                const repliesHtml = (t.replies || [])
+                  .map((r) => {
+                    const cls =
+                      r.senderRole === "bot"
+                        ? "is-bot"
+                        : r.senderRole === "admin"
+                        ? ""
+                        : "is-user";
+                    return `
+                      <div class="reply-thread-item ${cls}">
+                        <div class="reply-thread-top">
+                          <span>${escapeHtml(r.senderName)}</span>
+                          <span style="font-weight:400; color:var(--text-muted);">${escapeHtml(r.createdAt)}</span>
+                        </div>
+                        <div class="reply-thread-text">${formatMultiline(r.text)}</div>
+                      </div>
+                    `;
+                  })
+                  .join("");
+
+                const escalateBtn =
+                  t.status === "bot_answered"
+                    ? `<button type="button" class="escalate-admin-btn" data-escalate-id="${escapeHtml(t.id)}">
+                        Jawaban bot belum membantu? Hubungkan langsung ke Admin Redaksi
+                      </button>`
+                    : "";
+
+                return `
+                  <article class="ticket-box">
+                    <div class="ticket-box-header">
+                      <span class="badge">${escapeHtml(t.category)}</span>
+                      ${getStatusBadgeHtml(t.status)}
+                    </div>
+                    <h3 class="ticket-subject">${escapeHtml(t.subject)}</h3>
+                    <div class="ticket-sender-meta">ID: ${escapeHtml(t.id)} • ${escapeHtml(t.createdAt)}</div>
+                    <div class="ticket-question-body">${formatMultiline(t.message)}</div>
+                    ${repliesHtml}
+                    ${escalateBtn}
+
+                    <form class="user-followup-form" data-id="${escapeHtml(t.id)}">
+                      <div class="followup-row">
+                        <input type="text" class="help-input" placeholder="Tulis pesan lanjutan kepada Admin..." required />
+                        <button type="submit" class="btn btn-outline btn-sm">Kirim</button>
+                      </div>
+                    </form>
+                  </article>
+                `;
+              })
+              .join("");
+
+      workspace.innerHTML = `
+        <div class="help-grid-user">
+          <section class="help-card">
+            <h2 class="help-card-title">Kirim Pertanyaan atau Keluhan</h2>
+            <p class="help-card-sub">Pilih topik cepat di bawah ini atau tulis pertanyaan Anda sendiri.</p>
+
+            <div class="quick-topics-wrap">
+              <button type="button" class="quick-topic-pill" data-qsubj="Estimasi waktu kurasi naskah" data-qmsg="Berapa lama proses kurasi hingga naskah tayang di repositori?">Durasi Kurasi</button>
+              <button type="button" class="quick-topic-pill" data-qsubj="Ketentuan format & batas plagiarisme" data-qmsg="Apa saja syarat format file, gaya sitasi, dan batas maksimal plagiarisme?">Format & Plagiarisme</button>
+              <button type="button" class="quick-topic-pill" data-qsubj="Jenis karya tulis yang diterima" data-qmsg="Jenis karya tulis atau artikel apa saja yang bisa diunggah ke portal Kalis?">Jenis Karya</button>
+              <button type="button" class="quick-topic-pill" data-qsubj="Bukti publikasi / sertifikat SKPI" data-qmsg="Apakah penulis mendapatkan bukti terbit atau sertifikat untuk SKPI?">Bukti Terbit & SKPI</button>
+              <button type="button" class="quick-topic-pill" data-qsubj="Unggah karya tim / co-author" data-qmsg="Bagaimana aturan mengunggah naskah yang ditulis secara berkelompok?">Naskah Tim</button>
+            </div>
+
+            <form id="fullHelpForm">
+              <div class="help-form-group">
+                <label for="fName">Nama Lengkap *</label>
+                <input type="text" id="fName" class="help-input" required value="${currentUser ? escapeHtml(currentUser.name) : ""}" placeholder="Nama lengkap Anda" />
+              </div>
+
+              <div class="help-form-group">
+                <label for="fEmail">Email Aktif *</label>
+                <input type="email" id="fEmail" class="help-input" required value="${currentUser ? escapeHtml(currentUser.email) : ""}" placeholder="nama@email.com" />
+              </div>
+
+              <div class="help-form-group">
+                <label for="fCategory">Kategori Kendala / Pertanyaan *</label>
+                <select id="fCategory" class="help-select" required>
+                  <option value="Unggah & Kurasi Naskah">Unggah & Kurasi Naskah</option>
+                  <option value="Format, Plagiarisme & Sitasi">Format, Plagiarisme & Sitasi</option>
+                  <option value="Bukti Publikasi & SKPI">Bukti Publikasi & SKPI</option>
+                  <option value="Akun & Akses Login">Akun & Akses Login</option>
+                  <option value="Keluhan & Kendala Teknis">Keluhan & Kendala Teknis</option>
+                  <option value="Pertanyaan Umum">Pertanyaan Umum</option>
+                </select>
+              </div>
+
+              <div class="help-form-group">
+                <label for="fSubject">Subjek *</label>
+                <input type="text" id="fSubject" class="help-input" required placeholder="Contoh: Berapa lama waktu kurasi naskah?" />
+              </div>
+
+              <div class="help-form-group">
+                <label for="fMessage">Uraian Pertanyaan / Keluhan *</label>
+                <textarea id="fMessage" class="help-textarea" rows="5" required placeholder="Tuliskan detail pertanyaan atau keluhan Anda..."></textarea>
+              </div>
+
+              <button type="submit" class="help-submit-btn">
+                Kirim Pertanyaan
+              </button>
+            </form>
+          </section>
+
+          <section class="help-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+              <h2 class="help-card-title" style="margin:0;">Riwayat Tiket & Jawaban (${myTickets.length})</h2>
+              ${clearUserTicketsBtn}
+            </div>
+            <p class="help-card-sub">Lihat jawaban otomatis Bot Asisten maupun balasan resmi Admin Limas.</p>
+            ${historyHtml}
+          </section>
+        </div>
+      `;
+
+      document.getElementById("userClearTicketsBtn")?.addEventListener("click", () => {
+        if (!confirm("Hapus semua riwayat tiket bantuan Anda?")) return;
+        const myIds = new Set(myTickets.map((t) => t.id));
+        const remaining = loadTickets().filter((t) => !myIds.has(t.id));
+        saveTickets(remaining);
+        if (!currentUser || !currentUser.email) {
+          try {
+            localStorage.removeItem(GUEST_IDS_KEY);
+          } catch (e) {}
+        }
+        showToast("Riwayat tiket Anda berhasil dibersihkan.");
+        renderWorkspace();
+      });
+
+      workspace.querySelectorAll(".quick-topic-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.getElementById("fSubject").value = pill.dataset.qsubj;
+          document.getElementById("fMessage").value = pill.dataset.qmsg;
+        });
+      });
+
+      document.getElementById("fullHelpForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const senderName = document.getElementById("fName").value.trim();
+        const senderEmail = document.getElementById("fEmail").value.trim();
+        const category = document.getElementById("fCategory").value;
+        const subject = document.getElementById("fSubject").value.trim();
+        const message = document.getElementById("fMessage").value.trim();
+
+        if (!senderName || !senderEmail || !subject || !message) return;
+
+        const botReplyText = getBotResponse(subject, message, category);
+        const now = formatNow();
+
+        const ticket = {
+          id: "TKT-" + Date.now(),
+          senderName,
+          senderEmail,
+          senderRole: currentUser ? "Penulis Terdaftar" : "Pengunjung Tamu",
+          category,
+          subject,
+          message,
+          createdAt: now,
+          status: botReplyText ? "bot_answered" : "open",
+          unreadByUser: false,
+          unreadByAdmin: !botReplyText,
+          replies: [
+            {
+              id: "REP-" + Date.now(),
+              senderName: "Bot Asisten Portal publikasi LIMAS",
+              senderRole: "bot",
+              text: botReplyText
+                ? botReplyText
+                : "Pertanyaan/keluhan Anda memerlukan penanganan langsung dari tim redaksi. Tiket ini telah otomatis diteruskan ke Admin UKMF LIMAS. Mohon tunggu tanggapan Admin.",
+              createdAt: now
+            }
+          ]
+        };
+
+        const list = loadTickets();
+        list.unshift(ticket);
+        saveTickets(list);
+        saveGuestTicketId(ticket.id);
+
+        showToast(
+          botReplyText
+            ? "Bot Asisten Portal publikasi LIMAS telah menjawab pertanyaan Anda!"
+            : "Pertanyaan tidak dapat dijawab bot dan telah diteruskan ke Admin."
+        );
+        renderWorkspace();
+      });
+
+      workspace.querySelectorAll("[data-escalate-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const list = loadTickets();
+          const target = list.find((t) => t.id === btn.dataset.escalateId);
+          if (target) {
+            target.status = "open";
+            target.unreadByAdmin = true;
+            target.replies = target.replies || [];
+            target.replies.push({
+              id: "REP-" + Date.now(),
+              senderName: "Bot Asisten Portal publikasi LIMAS",
+              senderRole: "bot",
+              text: "Baik, percakapan ini telah diteruskan ke Admin Redaksi UKMF LIMAS. Mohon tunggu balasan Admin.",
+              createdAt: formatNow()
+            });
+            saveTickets(list);
+            showToast("Tiket berhasil dihubungkan ke Admin!");
+            renderWorkspace();
+          }
+        });
+      });
+
+      workspace.querySelectorAll(".user-followup-form").forEach((form) => {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const id = form.dataset.id;
+          const text = form.querySelector("input").value.trim();
+          if (!text) return;
+
+          const list = loadTickets();
+          const target = list.find((t) => t.id === id);
+          if (target) {
+            target.replies = target.replies || [];
+            target.replies.push({
+              id: "REP-" + Date.now(),
+              senderName: target.senderName,
+              senderRole: "user",
+              text,
+              createdAt: formatNow()
+            });
+            target.status = "open";
+            target.unreadByAdmin = true;
+            saveTickets(list);
+            showToast("Pesan lanjutan diteruskan ke Admin.");
+            renderWorkspace();
+          }
+        });
+      });
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === TICKETS_KEY) {
+        renderWorkspace();
+      }
+    });
+
+    renderWorkspace();
+  </script>
+  
+  <script src="bantuan.js"></script>
+  <script src="cursor-effects.js"></script>
+</body>
+</html>

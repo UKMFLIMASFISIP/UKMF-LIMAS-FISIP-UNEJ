@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Program Kerja & Pengurus Bidang — UKMF LIMAS</title>
+  <link rel="icon" type="image/jpeg" href="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ink-navy: #162238;
+      --ochre-gold: #c8963e;
+      --ochre-deep: #9a6b1f;
+      --terracotta: #9a3412;
+      --paper-bg: #f7f5f0;
+      --paper-tint: #f1ede4;
+      --stone-border: #e2dcd0;
+      --text-ink: #18181b;
+      --text-muted: #52525b;
+    }
+
+    body.bidang-page-body {
+      background-color: var(--paper-bg);
+      background-image: none;
+      color: var(--text-ink);
+      overflow-x: hidden;
+    }
+
+    .bidang-shell {
+      max-width: 960px;
+      margin: 26px auto 56px;
+      padding: 0 16px;
+    }
+
+    /* === Kotak Header Terpadu Oxford Ink & Aksen Emas === */
+    .bidang-hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #111927 0%, #192740 68%, #213252 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 3px solid var(--ochre-gold);
+      border-radius: 18px;
+      padding: 24px 32px 34px;
+      color: #ffffff;
+      margin-bottom: 20px;
+      box-shadow: 0 20px 44px -16px rgba(17, 25, 39, 0.34);
+      animation: cardSlideUp 0.6s var(--ease-out-expo) forwards;
+    }
+
+    .bidang-hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    /* Topbar di dalam Kotak Utama */
+    .bidang-hero-topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .bidang-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .bidang-brand .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .bidang-brand:hover .brand-icon {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    .bidang-brand .brand-title {
+      color: #ffffff;
+      font-size: 1.15rem;
+      display: block;
+      margin: 0;
+    }
+
+    .bidang-brand .brand-subtitle {
+      color: rgba(244, 241, 234, 0.8);
+      font-size: 0.78rem;
+      display: block;
+      margin: 2px 0 0;
+    }
+
+    .bidang-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      text-decoration: none;
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    .btn-hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-hero-white {
+      background: #fcfbf8;
+      color: var(--ink-navy);
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(10, 15, 25, 0.22);
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    .btn-hero-white:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(10, 15, 25, 0.3);
+    }
+
+    .bidang-hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .bidang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(200, 150, 62, 0.14);
+      border: 1px solid rgba(200, 150, 62, 0.38);
+      color: #f3d299;
+      margin-bottom: 12px;
+    }
+
+    .bidang-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      line-height: 1.28;
+      margin: 0 0 10px;
+      color: #ffffff;
+      background: none;
+      -webkit-text-fill-color: #ffffff;
+    }
+
+    .bidang-subtitle-desc {
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: rgba(244, 241, 234, 0.88);
+      margin: 0;
+      max-width: 760px;
+    }
+
+    /* === Tab Nama-Nama Bidang di Bagian Bawah Kotak Utama === */
+    .bidang-switcher {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .bidang-switch-btn {
+      border: 1px solid var(--stone-border);
+      background: #ffffff;
+      color: #3f3f46;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px -2px rgba(24, 24, 27, 0.05);
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    .bidang-switch-btn:hover {
+      border-color: var(--ink-navy);
+      color: var(--ink-navy);
+      background: #fcfbf8;
+      transform: translateY(-2px);
+    }
+
+    .bidang-switch-btn.active {
+      background: var(--ink-navy);
+      color: #fcfbf8;
+      border-color: var(--ink-navy);
+      border-bottom: 3px solid var(--ochre-gold);
+      box-shadow: 0 8px 18px -6px rgba(22, 34, 56, 0.32);
+    }
+
+    /* === Skeleton Loading Shimmer (Warm Paper Tone) === */
+    @keyframes skeletonShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skeleton-pulse {
+      background: linear-gradient(90deg, #eae5db 25%, #f5f2eb 50%, #eae5db 75%);
+      background-size: 200% 100%;
+      animation: skeletonShimmer 1.45s ease-in-out infinite;
+      border-radius: 6px;
+    }
+
+    .skeleton-pill {
+      width: 130px;
+      height: 22px;
+      margin-bottom: 8px;
+    }
+
+    .skeleton-heading {
+      width: 280px;
+      max-width: 75%;
+      height: 26px;
+    }
+
+    .skeleton-tag-right {
+      width: 135px;
+      height: 28px;
+    }
+
+    .skeleton-group-photo {
+      width: 100%;
+      height: 300px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+
+    .skeleton-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+    }
+
+    .skeleton-line {
+      height: 14px;
+      margin-bottom: 8px;
+    }
+
+    .skeleton-line.short { width: 45%; }
+    .skeleton-line.medium { width: 72%; }
+    .skeleton-line.long { width: 95%; }
+    .skeleton-line.center { margin-left: auto; margin-right: auto; }
+
+    /* Section Card Umum */
+    .bidang-section-card {
+      background: #ffffff;
+      border: 1px solid var(--stone-border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px -6px rgba(24, 24, 27, 0.06);
+      animation: cardSlideUp 0.55s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes cardSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--stone-border);
+    }
+
+    .section-header-inline .badge {
+      background: var(--paper-tint);
+      color: var(--ochre-deep);
+      border: 1px solid #dfd7c7;
+      border-radius: 6px;
+    }
+
+    .section-header-inline .theme-tag {
+      background: #fcfbf8;
+      color: var(--ink-navy);
+      border: 1px solid var(--stone-border);
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .section-header-inline h2 {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      color: var(--text-ink);
+      margin: 6px 0 0;
+    }
+
+    /* === Bagian Foto Pengurus Bidang === */
+    .group-photo-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--stone-border);
+      background: #18181b;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 24px -10px rgba(24, 24, 27, 0.16);
+    }
+
+    .group-photo-frame img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    .group-photo-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    .group-photo-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 20px 14px;
+      background: linear-gradient(180deg, transparent 0%, rgba(17, 25, 39, 0.9) 100%);
+      color: #fcfbf8;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pengurus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .pengurus-member-card {
+      background: #fcfbf8;
+      border: 1px solid var(--stone-border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease, border-color 0.25s ease;
+    }
+
+    .pengurus-member-card:hover {
+      transform: translateY(-4px);
+      background: #ffffff;
+      border-color: #c8bfae;
+      box-shadow: 0 12px 24px -8px rgba(24, 24, 27, 0.1);
+    }
+
+    .member-photo-box {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: var(--ink-navy);
+      border: 2px solid var(--ochre-gold);
+      box-shadow: 0 4px 12px rgba(22, 34, 56, 0.14);
+    }
+
+    .member-photo-box img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      display: block;
+    }
+
+    .member-role-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      background: #fdf6f2;
+      border: 1px solid #eed6c8;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .member-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      margin: 0 0 3px;
+    }
+
+    .member-prodi {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* === Bagian Daftar Program Kerja & Penjelasan === */
+    .proker-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .proker-item-card {
+      position: relative;
+      overflow: hidden;
+      background: #fcfbf8;
+      border: 1px solid var(--stone-border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      transition: transform 0.32s var(--ease-out-expo), background 0.25s ease, border-color 0.25s ease, box-shadow 0.32s ease;
+    }
+
+    .proker-item-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3.5px;
+      background: var(--ochre-gold);
+      transform: scaleY(0.4);
+      transition: transform 0.32s var(--ease-out-expo), background 0.25s ease;
+    }
+
+    .proker-item-card:hover {
+      background: #ffffff;
+      border-color: #c8bfae;
+      transform: translateX(4px);
+      box-shadow: 0 10px 24px -10px rgba(24, 24, 27, 0.09);
+    }
+
+    .proker-item-card:hover::before {
+      transform: scaleY(1);
+      background: var(--ink-navy);
+    }
+
+    .proker-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .proker-number-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fcfbf8;
+      background: var(--ink-navy);
+      padding: 4px 11px;
+      border-radius: 6px;
+    }
+
+    .proker-timeline-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ochre-deep);
+      background: var(--paper-tint);
+      border: 1px solid #dfd7c7;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .proker-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--text-ink);
+      margin: 4px 0 8px;
+    }
+
+    .proker-desc {
+      font-size: 0.91rem;
+      line-height: 1.7;
+      color: #3f3f46;
+      margin: 0 0 12px;
+    }
+
+    .proker-meta-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px dashed #d6cfc2;
+    }
+
+    .footer {
+      background: var(--paper-tint);
+      border-top: 1px solid var(--stone-border);
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .bidang-hero-card {
+        padding: 20px 18px 26px;
+      }
+      .bidang-title {
+        font-size: 1.5rem;
+      }
+      .bidang-section-card {
+        padding: 20px 18px;
+      }
+      .skeleton-group-photo {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body class="bidang-page-body">
+
+  <div class="bidang-shell">
+
+    <!-- 1. Kotak Utama Terpadu (Logo + Tombol Navigasi + Info Bidang Aktif) -->
+    <section class="bidang-hero-card">
+      <header class="bidang-hero-topbar">
+        <a href="index.html" class="bidang-brand">
+          <div class="brand-icon">
+            <img
+              src="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg"
+              alt="Logo UKM Limas FISIP Univ. Jember"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div>
+            <span class="brand-title">UKMF LIMAS</span>
+            <span class="brand-subtitle">Profil Pengurus & Program Kerja Bidang</span>
+          </div>
+        </a>
+
+        <div class="bidang-topbar-actions">
+          <button type="button" id="backToTentangBtn" class="btn btn-hero-ghost btn-sm">
+            &larr; Kembali ke Tentang Limas
+          </button>
+          <a href="publikasi.html" class="btn btn-hero-white btn-sm">
+            Repositori Publikasi &rarr;
+          </a>
+        </div>
+      </header>
+
+      <div class="bidang-hero-inner">
+        <span id="bidangHeroPill" class="bidang-pill">01 • Bidang Organisasi</span>
+        <h1 id="bidangHeroTitle" class="bidang-title">Bidang Pengembangan Organisasi</h1>
+        <p id="bidangHeroDesc" class="bidang-subtitle-desc"></p>
+      </div>
+    </section>
+
+    <!-- 2. Nama-Nama Bidang di Bagian Bawah Kotak Utama -->
+    <nav class="bidang-switcher" aria-label="Pilih Bidang UKMF LIMAS">
+      <button type="button" class="bidang-switch-btn" data-bidang="organisasi">01 • Pengembangan Organisasi</button>
+      <button type="button" class="bidang-switch-btn" data-bidang="penelitian">02 • Penelitian</button>
+      <button type="button" class="bidang-switch-btn" data-bidang="wacana">03 • Pengembangan Wacana</button>
+      <button type="button" class="bidang-switch-btn" data-bidang="publikasi">04 • Publikasi</button>
+    </nav>
+
+    <!-- 3. Kontainer Dinamis Foto Pengurus & Program Kerja (Dengan Skeleton Loading) -->
+    <main id="bidangContentContainer" aria-live="polite"></main>
+
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 PPLHub — Portal Publikasi Karya Tulis Ilmiah Limas FISIP Univ. Jember.</p>
+    </div>
+  </footer>
+
+  <script>
+    // === DATA PENGURUS & PROGRAM KERJA TIAP BIDANG UKMF LIMAS ===
+    const DATA_BIDANG = {
+      organisasi: {
+        kode: "01 • Bidang Organisasi",
+        nama: "Bidang Pengembangan Organisasi",
+        deskripsi:
+          "Berfokus pada penguatan tata kelola internal, kaderisasi anggota baru, peningkatan kapasitas kepemimpinan, serta menjaga soliditas sumber daya mahasiswa di lingkungan UKMF LIMAS FISIP Universitas Jember.",
+        fotoKelompok:
+          "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80",
+        keteranganFoto: "Jajaran Pengurus Bidang Pengembangan Organisasi UKMF LIMAS",
+        pengurus: [
+          {
+            jabatan: "Ketua Bidang",
+            nama: "Koordinator Pengembangan Organisasi",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Ketua+PO&background=162238&color=fff&size=200"
+          },
+          {
+            jabatan: "Sekretaris Bidang",
+            nama: "Sekretaris Pengembangan Organisasi",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Sekretaris+PO&background=9a3412&color=fff&size=200"
+          },
+          {
+            jabatan: "Staf Bidang",
+            nama: "Staf Kaderisasi & Keanggotaan",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Staf+PO1&background=273859&color=fff&size=200"
+          },
+          {
+            jabatan: "Staf Bidang",
+            nama: "Staf Pengembangan SDM",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Staf+PO2&background=9a6b1f&color=fff&size=200"
+          }
+        ],
+        proker: [
+          {
+            judul: "Open Recruitment & Diklat Anggota Baru LIMAS",
+            waktu: "Awal Periode Kepengurusan",
+            sasaran: "Mahasiswa Baru FISIP Univ. Jember",
+            penjelasan:
+              "Rangkaian seleksi dan pendidikan dasar keorganisasian serta kepenulisan ilmiah untuk menyambut anggota baru, menanamkan nilai-nilai keilmiahan LIMAS, dan membekali dasar berpikir kritis."
+          },
+          {
+            judul: "Upgrading & Rapat Kerja Pengurus",
+            waktu: "Triwulan I",
+            sasaran: "Seluruh Pengurus UKMF LIMAS",
+            penjelasan:
+              "Kegiatan penyelarasan visi kepengurusan, perumusan kalender kerja tahunan antarbidang, serta pelatihan manajemen organisasi guna meningkatkan kinerja kolektif pengurus."
+          },
+          {
+            judul: "Evaluasi Tengah & Akhir Periode (Monitoring Internal)",
+            waktu: "Pertengahan & Akhir Periode",
+            sasaran: "Internal Pengurus & Anggota",
+            penjelasan:
+              "Forum evaluasi berkala terhadap ketercapaian program kerja setiap bidang, pemetaan kendala keanggotaan, serta penguatan ikatan kekeluargaan di internal UKMF LIMAS."
+          }
+        ]
+      },
+
+      penelitian: {
+        kode: "02 • Bidang Riset & Kajian",
+        nama: "Bidang Penelitian",
+        deskripsi:
+          "Mengelola kegiatan riset lapangan, pengkajian fenomena sosial berbasis data empiris, serta pendampingan intensif penyusunan Karya Tulis Ilmiah (KTI) dan delegasi lomba keilmiahan.",
+        fotoKelompok:
+          "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80",
+        keteranganFoto: "Jajaran Pengurus Bidang Penelitian UKMF LIMAS",
+        pengurus: [
+          {
+            jabatan: "Ketua Bidang",
+            nama: "Koordinator Bidang Penelitian",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Ketua+Lit&background=162238&color=fff&size=200"
+          },
+          {
+            jabatan: "Sekretaris Bidang",
+            nama: "Sekretaris Bidang Penelitian",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Sekretaris+Lit&background=9a3412&color=fff&size=200"
+          },
+          {
+            jabatan: "Staf Bidang",
+            nama: "Staf Metodologi & Riset Lapangan",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Staf+Lit1&background=273859&color=fff&size=200"
+          },
+          {
+            jabatan: "Staf Bidang",
+            nama: "Staf Pendampingan KTI & Lomba",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Staf+Lit2&background=9a6b1f&color=fff&size=200"
+          }
+        ],
+        proker: [
+          {
+            judul: "Sekolah Riset & Metodologi Ilmiah",
+            waktu: "Semester Ganjil",
+            sasaran: "Anggota UKMF LIMAS & Mahasiswa FISIP",
+            penjelasan:
+              "Pelatihan terstruktur mengenai perumusan masalah sosial, teknik pengumpulan data kualitatif maupun kuantitatif, pengolahan data lapangan, hingga penyusunan kerangka karya tulis ilmiah."
+          },
+          {
+            judul: "Riset Kolektif Fenomena Sosial Masyarakat",
+            waktu: "Berkala / Per Semester",
+            sasaran: "Tim Peneliti Anggota LIMAS",
+            penjelasan:
+              "Proyek penelitian lapangan kolaboratif yang mengkaji isu-isu sosial, kebijakan daerah, dan pemberdayaan masyarakat di wilayah Jember dan sekitarnya untuk menghasilkan laporan riset terpublikasi."
+          },
+          {
+            judul: "Klinik KTI & Inkubasi Delegasi Kompetisi",
+            waktu: "Sepanjang Tahun Akademik",
+            sasaran: "Delegasi Lomba KTI & PKM",
+            penjelasan:
+              "Pendampingan penulisan, bedah draf naskah, dan simulasi presentasi bagi tim mahasiswa yang mengikuti kompetisi karya tulis ilmiah tingkat regional maupun nasional."
+          }
+        ]
+      },
+
+      wacana: {
+        kode: "03 • Bidang Diskursus & Nalar",
+        nama: "Bidang Pengembangan Wacana",
+        deskripsi:
+          "Menjadi ruang dialektika intelektual, bedah fenomena sosial-politik aktual, serta pengasahan nalar kritis mahasiswa melalui forum kajian ilmiah terbuka.",
+        fotoKelompok:
+          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
+        keteranganFoto: "Jajaran Pengurus Bidang Pengembangan Wacana UKMF LIMAS",
+        pengurus: [
+          {
+            jabatan: "Ketua Bidang",
+            nama: "Koordinator Pengembangan Wacana",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Ketua+PW&background=162238&color=fff&size=200"
+          },
+          {
+            jabatan: "Sekretaris Bidang",
+            nama: "Sekretaris Pengembangan Wacana",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Sekretaris+PW&background=9a3412&color=fff&size=200"
+          },
+          {
+            jabatan: "Staf Bidang",
+            nama: "Staf Kajian Isu Strategis",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Staf+PW1&background=273859&color=fff&size=200"
+          },
+          {
+            jabatan: "Staf Bidang",
+            nama: "Staf Forum Diskusi & Dialektika",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Staf+PW2&background=9a6b1f&color=fff&size=200"
+          }
+        ],
+        proker: [
+          {
+            judul: "Diskusi Rutin & Bedah Isu Sosial-Politik",
+            waktu: "Dua Pekan Sekali",
+            sasaran: "Anggota LIMAS & Umum",
+            penjelasan:
+              "Forum diskusi terbuka yang membedah dinamika kebijakan publik, isu sosial kontemporer, serta pemikiran tokoh ilmu sosial untuk melatih ketajaman analisis dan budaya berdialog secara ilmiah."
+          },
+          {
+            judul: "Bedah Buku & Jurnal Ilmiah",
+            waktu: "Bulanan",
+            sasaran: "Mahasiswa FISIP Univ. Jember",
+            penjelasan:
+              "Kegiatan mengulas buku-buku referensi ilmu sosial dan politik serta artikel jurnal terkini guna memperkaya landasan teoretis mahasiswa dalam menyusun esai maupun penelitian."
+          },
+          {
+            judul: "Seminar / Simposium Wacana Publik",
+            waktu: "Semester Genap",
+            sasaran: "Civitas Akademika & Masyarakat",
+            penjelasan:
+              "Forum akademik berskala luas yang menghadirkan akademisi, praktisi, dan mahasiswa untuk mendiskusikan gagasan solutif atas persoalan strategis di tingkat daerah maupun nasional."
+          }
+        ]
+      },
+
+      publikasi: {
+        kode: "04 • Bidang Media & Diseminasi",
+        nama: "Bidang Publikasi",
+        deskripsi:
+          "Bertanggung jawab atas kurasi naskah, penerbitan karya ilmiah ke dalam repositori digital Portal Publikasi LIMAS, pengelolaan kanal media informasi, serta diseminasi gagasan ilmiah kepada publik.",
+        fotoKelompok:
+          "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
+        keteranganFoto: "Jajaran Pengurus Bidang Publikasi UKMF LIMAS",
+        pengurus: [
+          {
+            jabatan: "Ketua Bidang",
+            nama: "Koordinator Bidang Publikasi",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Ketua+Pub&background=162238&color=fff&size=200"
+          },
+          {
+            jabatan: "Sekretaris Bidang",
+            nama: "Sekretaris Bidang Publikasi",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Sekretaris+Pub&background=9a3412&color=fff&size=200"
+          },
+          {
+            jabatan: "Staf Bidang",
+            nama: "Staf Kurasi & Repositori Kalis",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Staf+Pub1&background=273859&color=fff&size=200"
+          },
+          {
+            jabatan: "Staf Bidang",
+            nama: "Staf Media Kreatif & Diseminasi",
+            prodi: "FISIP Universitas Jember",
+            foto: "https://ui-avatars.com/api/?name=Staf+Pub2&background=9a6b1f&color=fff&size=200"
+          }
+        ],
+        proker: [
+          {
+            judul: "Pengelolaan Portal Repositori Ilmiah Kalis",
+            waktu: "Berkelanjutan",
+            sasaran: "Penulis & Pembaca Publik",
+            penjelasan:
+              "Melakukan kurasi kelayakan naskah esai, artikel, dan karya tulis ilmiah yang masuk, mengelola metadata publikasi, serta memastikan arsip karya anggota terdokumentasi secara terbuka."
+          },
+          {
+            judul: "Penerbitan Antologi Esai & Buletin Ilmiah",
+            waktu: "Akhir Semester",
+            sasaran: "Anggota UKMF LIMAS",
+            penjelasan:
+              "Menghimpun dan menyunting tulisan terbaik hasil kajian maupun riset anggota menjadi buku antologi esai atau buletin berkala sebagai rekam jejak intelektual organisasi."
+          },
+          {
+            judul: "Diseminasi Infografis & Publikasi Digital",
+            waktu: "Mingguan",
+            sasaran: "Publik & Media Sosial",
+            penjelasan:
+              "Mengemas ringkasan temuan penelitian dan hasil kajian diskusi ke dalam sajian visual infografis yang komunikatif agar mudah dipahami oleh masyarakat luas."
+          }
+        ]
+      }
+    };
+
+    const bidangHeroPill = document.getElementById("bidangHeroPill");
+    const bidangHeroTitle = document.getElementById("bidangHeroTitle");
+    const bidangHeroDesc = document.getElementById("bidangHeroDesc");
+    const container = document.getElementById("bidangContentContainer");
+    const switchButtons = document.querySelectorAll(".bidang-switch-btn");
+
+    let activeRenderTimer = null;
+
+    document.getElementById("backToTentangBtn").addEventListener("click", () => {
+      if (window.opener && !window.opener.closed) {
+        window.close();
+      } else {
+        window.location.href = "index.html#bidang-limas";
+      }
+    });
+
+    function getBidangSkeletonHTML() {
+      const skeletonMembers = Array.from({ length: 4 })
+        .map(
+          () => `
+          <div class="pengurus-member-card">
+            <div class="skeleton-pulse skeleton-avatar"></div>
+            <div class="skeleton-pulse skeleton-line short center" style="height: 20px;"></div>
+            <div class="skeleton-pulse skeleton-line medium center" style="height: 16px;"></div>
+            <div class="skeleton-pulse skeleton-line short center" style="margin-bottom: 0;"></div>
+          </div>
+        `
+        )
+        .join("");
+
+      const skeletonProkers = Array.from({ length: 3 })
+        .map(
+          () => `
+          <div class="proker-item-card">
+            <div class="proker-top-row">
+              <div class="skeleton-pulse" style="width: 130px; height: 24px;"></div>
+              <div class="skeleton-pulse" style="width: 165px; height: 22px;"></div>
+            </div>
+            <div class="skeleton-pulse skeleton-line medium" style="height: 20px; margin: 10px 0 12px;"></div>
+            <div class="skeleton-pulse skeleton-line long"></div>
+            <div class="skeleton-pulse skeleton-line" style="width: 82%; margin-bottom: 14px;"></div>
+            <div class="proker-meta-footer">
+              <div class="skeleton-pulse" style="width: 210px; height: 14px;"></div>
+              <div class="skeleton-pulse" style="width: 220px; height: 14px;"></div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      return `
+        <section class="bidang-section-card" aria-hidden="true">
+          <div class="section-header-inline">
+            <div>
+              <div class="skeleton-pulse skeleton-pill"></div>
+              <div class="skeleton-pulse skeleton-heading"></div>
+            </div>
+            <div class="skeleton-pulse skeleton-tag-right"></div>
+          </div>
+          <div class="skeleton-pulse skeleton-group-photo"></div>
+          <div class="pengurus-grid">
+            ${skeletonMembers}
+          </div>
+        </section>
+
+        <section class="bidang-section-card" aria-hidden="true">
+          <div class="section-header-inline">
+            <div>
+              <div class="skeleton-pulse skeleton-pill"></div>
+              <div class="skeleton-pulse skeleton-heading"></div>
+            </div>
+            <div class="skeleton-pulse skeleton-tag-right"></div>
+          </div>
+          <div class="proker-list">
+            ${skeletonProkers}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderBidang(key) {
+      const data = DATA_BIDANG[key] || DATA_BIDANG.organisasi;
+      const activeKey = DATA_BIDANG[key] ? key : "organisasi";
+
+      document.title = `${data.nama} — Program Kerja & Pengurus UKMF LIMAS`;
+
+      bidangHeroPill.textContent = data.kode;
+      bidangHeroTitle.textContent = data.nama;
+      bidangHeroDesc.textContent = data.deskripsi;
+
+      switchButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.bidang === activeKey);
+      });
+
+      if (activeRenderTimer) {
+        clearTimeout(activeRenderTimer);
+      }
+
+      container.setAttribute("aria-busy", "true");
+      container.innerHTML = getBidangSkeletonHTML();
+
+      activeRenderTimer = setTimeout(() => {
+        const pengurusHtml = data.pengurus
+          .map(
+            (person) => `
+            <div class="pengurus-member-card">
+              <div class="member-photo-box">
+                <img src="${person.foto}" alt="${person.nama}" referrerpolicy="no-referrer" />
+              </div>
+              <span class="member-role-tag">${person.jabatan}</span>
+              <h4 class="member-name">${person.nama}</h4>
+              <p class="member-prodi">${person.prodi}</p>
+            </div>
+          `
+          )
+          .join("");
+
+        const prokerHtml = data.proker
+          .map(
+            (item, index) => `
+            <article class="proker-item-card">
+              <div class="proker-top-row">
+                <span class="proker-number-badge">Program Kerja 0${index + 1}</span>
+                <span class="proker-timeline-tag">Pelaksanaan: ${item.waktu}</span>
+              </div>
+              <h3 class="proker-title">${item.judul}</h3>
+              <p class="proker-desc">${item.penjelasan}</p>
+              <div class="proker-meta-footer">
+                <span><strong>Sasaran:</strong> ${item.sasaran}</span>
+                <span><strong>Penanggung Jawab:</strong> ${data.nama}</span>
+              </div>
+            </article>
+          `
+          )
+          .join("");
+
+        container.innerHTML = `
+          <!-- 1. Foto & Struktur Pengurus Bidang -->
+          <section class="bidang-section-card">
+            <div class="section-header-inline">
+              <div>
+                <span class="badge">Susunan Personalia</span>
+                <h2>Foto & Pengurus ${data.nama}</h2>
+              </div>
+              <span class="theme-tag">${data.pengurus.length} Pengurus Bidang</span>
+            </div>
+
+            <div class="group-photo-frame">
+              <img src="${data.fotoKelompok}" alt="${data.keteranganFoto}" referrerpolicy="no-referrer" />
+              <div class="group-photo-caption">
+                <strong>${data.keteranganFoto}</strong>
+                <span>UKMF LIMAS FISIP Universitas Jember</span>
+              </div>
+            </div>
+
+            <div class="pengurus-grid">
+              ${pengurusHtml}
+            </div>
+          </section>
+
+          <!-- 2. Program Kerja & Penjelasan -->
+          <section class="bidang-section-card">
+            <div class="section-header-inline">
+              <div>
+                <span class="badge">Agenda & Rencana Aksi</span>
+                <h2>Program Kerja ${data.nama}</h2>
+              </div>
+              <span class="theme-tag">${data.proker.length} Program Kerja Utama</span>
+            </div>
+
+            <div class="proker-list">
+              ${prokerHtml}
+            </div>
+          </section>
+        `;
+        container.setAttribute("aria-busy", "false");
+      }, 480);
+    }
+
+    switchButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selected = btn.dataset.bidang;
+        const nextUrl = `bidang.html?bidang=${selected}`;
+        window.history.replaceState({}, "", nextUrl);
+        renderBidang(selected);
+      });
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialBidang = (urlParams.get("bidang") || "organisasi").toLowerCase();
+    renderBidang(initialBidang);
+  </script>
+  <script src="cursor-effects.js"></script>
+  <script src="bantuan.js"></script>
+</body>
+</html>

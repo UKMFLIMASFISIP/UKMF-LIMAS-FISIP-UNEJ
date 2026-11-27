@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <script type="module" src="firebase-sync.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk & Daftar Akun — Portal Publikasi Limas</title>
+  <link rel="icon" type="image/jpeg" href="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body.auth-page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #eef3fa;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(30, 58, 138, 0.08) 0px, transparent 52%),
+        radial-gradient(at 90% 85%, rgba(15, 118, 110, 0.08) 0px, transparent 52%),
+        linear-gradient(180deg, #f5f8fd 0%, #eaf0f8 100%);
+      overflow-x: hidden;
+    }
+
+    .auth-main-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 470px;
+    }
+
+    /* === Kartu Utama Terpadu (Header + Form Menyatu Tanpa Gap) === */
+    .auth-card {
+      background: #ffffff;
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow:
+        0 24px 50px -14px rgba(15, 23, 42, 0.16),
+        0 4px 16px -4px rgba(30, 58, 138, 0.08);
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      animation: cardEntrance 0.75s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes cardEntrance {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Header Terintegrasi di Bagian Atas Kartu */
+    .auth-card-header {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 24px 28px;
+      background: linear-gradient(135deg, #091124 0%, #152b69 56%, #0f4c5c 100%);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .auth-card-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .auth-header-orb {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -45px;
+      top: -65px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
+      filter: blur(12px);
+      animation: pulseOrb 7s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes pulseOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-18px, 14px) scale(1.15); }
+    }
+
+    .auth-brand {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .auth-brand .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 3px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      transition: transform 0.35s var(--ease-spring);
+      flex-shrink: 0;
+    }
+
+    .auth-brand:hover .brand-icon {
+      transform: scale(1.07) rotate(-3deg);
+    }
+
+    .auth-brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .auth-brand-subtitle {
+      font-size: 0.78rem;
+      color: rgba(219, 234, 254, 0.85);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .auth-back-btn {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    .auth-back-btn:hover {
+      background: #ffffff;
+      color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Area Isi Form (Langsung Menyambung di Bawah Header) */
+    .auth-card-body {
+      padding: 26px 28px 30px;
+      background: #ffffff;
+    }
+
+    .active-session-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+      animation: stepFadeSlide 0.4s var(--ease-out-expo);
+    }
+
+    /* Tab dengan Indikator Latar Bergeser Mulus */
+    .auth-tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .auth-tab-glider {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: calc(50% - 5px);
+      height: calc(100% - 10px);
+      background: #ffffff;
+      border-radius: 9px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+      transition: transform 0.35s var(--ease-out-expo);
+      z-index: 1;
+    }
+
+    .auth-tabs.is-register .auth-tab-glider {
+      transform: translateX(100%);
+    }
+
+    .auth-tab-btn {
+      position: relative;
+      z-index: 2;
+      border: none;
+      background: transparent;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.25s ease;
+    }
+
+    .auth-tab-btn.active {
+      color: var(--primary);
+    }
+
+    /* Animasi Transisi Antar Form / Langkah */
+    .form-step-animate {
+      animation: stepFadeSlide 0.38s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes stepFadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: #0f172a;
+      background: #f8fafc;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .form-group input:hover {
+      border-color: #94a3b8;
+      background: #ffffff;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3.5px rgba(30, 58, 138, 0.12);
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .password-toggle-btn:hover {
+      color: var(--primary);
+      background: #e2e8f0;
+    }
+
+    /* Tombol Submit dengan Efek Shimmer */
+    .btn-auth-submit {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 11px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      box-shadow: 0 8px 20px -6px rgba(30, 58, 138, 0.45);
+      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
+    }
+
+    .btn-auth-submit::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+    }
+
+    .btn-auth-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -6px rgba(30, 58, 138, 0.55);
+    }
+
+    .btn-auth-submit:hover::after {
+      left: 140%;
+    }
+
+    .btn-auth-submit:active {
+      transform: scale(0.98);
+    }
+
+    /* Pesan Error dengan Animasi Shake */
+    .auth-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      animation: shakeError 0.36s ease;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    /* Kotak Status Pengiriman OTP V2L */
+    .otp-display-box {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #091124 0%, #1e3a8a 65%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin: 14px 0 18px;
+      box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.3);
+    }
+
+    .otp-input {
+      text-align: center;
+      font-size: 1.35rem !important;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+    }
+
+    @media (max-width: 480px) {
+      .auth-card-header {
+        padding: 20px 20px;
+      }
+      .auth-card-body {
+        padding: 22px 20px 26px;
+      }
+    }
+  </style>
+</head>
+<body class="auth-page-shell">
+
+  <main class="auth-main-wrap">
+    <div class="auth-container">
+      <div class="auth-card">
+
+        <!-- Header Terintegrasi Tanpa Gap -->
+        <div class="auth-card-header">
+          <div class="auth-header-orb" aria-hidden="true"></div>
+
+          <a href="index.html" class="auth-brand">
+            <div class="brand-icon">
+              <img
+                src="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg"
+                alt="Logo UKM Limas FISIP Univ. Jember"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div>
+              <span class="auth-brand-title">Sign In</span>
+              <span class="auth-brand-subtitle">Portal Publikasi Limas</span>
+            </div>
+          </a>
+
+          <a href="publikasi.html" class="auth-back-btn">
+            &larr; Publikasi
+          </a>
+        </div>
+
+        <!-- Isi Kartu Login & Daftar -->
+        <div class="auth-card-body">
+          <!-- Peringatan Jika Sesi Sebelumnya Masih Aktif di Browser Ini -->
+          <div id="activeSessionBanner" class="active-session-box hidden">
+            <p style="margin: 0 0 10px;">
+              Anda sedang masuk sebagai <strong id="activeSessionName">-</strong> (<span id="activeSessionRole">-</span>).
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a href="publikasi.html" class="btn btn-primary btn-xs" style="text-decoration: none;">
+                Buka Repositori
+              </a>
+              <button type="button" id="switchAccountBtn" class="btn btn-outline btn-xs">
+                Keluar & Ganti Akun
+              </button>
+            </div>
+          </div>
+
+          <!-- Area Form Masuk & Daftar -->
+          <div id="authFormSection">
+            <div id="authTabsWrap" class="auth-tabs" role="tablist">
+              <div class="auth-tab-glider" aria-hidden="true"></div>
+              <button type="button" id="tabLoginBtn" class="auth-tab-btn active" role="tab" aria-selected="true">
+                Masuk Akun
+              </button>
+              <button type="button" id="tabRegisterBtn" class="auth-tab-btn" role="tab" aria-selected="false">
+                Daftar Penulis
+              </button>
+            </div>
+
+            <div id="authErrorBox" class="auth-error hidden"></div>
+
+            <!-- Form Login -->
+            <form id="loginForm" class="form-step-animate">
+              <div class="form-group">
+                <label for="loginEmail">Alamat Email</label>
+                <input type="email" id="loginEmail" name="loginEmail" placeholder="nama@email.com" required autocomplete="email" />
+              </div>
+
+              <div class="form-group">
+                <label for="loginPassword">Kata Sandi</label>
+                <div class="input-wrap">
+                  <input type="password" id="loginPassword" name="loginPassword" placeholder="Masukkan kata sandi" required autocomplete="current-password" style="padding-right: 40px;" />
+                  <button type="button" class="password-toggle-btn" data-target="loginPassword" aria-label="Tampilkan atau sembunyikan kata sandi">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-auth-submit" style="margin-top: 6px;">
+                Lanjut ke Verifikasi 2 Langkah &rarr;
+              </button>
+            </form>
+
+            <!-- Form Daftar Penulis Baru (Peran Otomatis Dikunci Sebagai Penulis) -->
+            <form id="registerForm" class="hidden form-step-animate">
+              <div class="form-group">
+                <label for="regName">Nama Lengkap & Gelar (Opsional)</label>
+                <input type="text" id="regName" name="regName" placeholder="Contoh: Budi Santoso, S.IP." required />
+              </div>
+
+              <div class="form-group">
+                <label for="regEmail">Alamat Email Aktif</label>
+                <input type="email" id="regEmail" name="regEmail" placeholder="budi@gmail.com" required autocomplete="email" />
+              </div>
+
+              <div class="form-group">
+                <label for="regInstitution">Institusi / Fakultas</label>
+                <input type="text" id="regInstitution" name="regInstitution" value="UKMF LIMAS FISIP Univ. Jember" required />
+              </div>
+
+              <div class="form-group">
+                <label for="regPassword">Buat Kata Sandi</label>
+                <div class="input-wrap">
+                  <input type="password" id="regPassword" name="regPassword" placeholder="Minimal 6 karakter" minlength="6" required autocomplete="new-password" style="padding-right: 40px;" />
+                  <button type="button" class="password-toggle-btn" data-target="regPassword" aria-label="Tampilkan atau sembunyikan kata sandi">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-auth-submit" style="margin-top: 6px;">
+                Daftar & Kirim Kode V2L &rarr;
+              </button>
+            </form>
+          </div>
+
+          <!-- Area Verifikasi 2 Langkah (V2L / OTP 6 Digit) -->
+          <div id="v2lSection" class="hidden form-step-animate">
+            <span class="badge">Keamanan Akun • V2L</span>
+            <h3 style="font-family: var(--font-serif); margin: 10px 0 6px; font-size: 1.25rem; color: #0f172a;">
+              Verifikasi 2 Langkah
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px;">
+              Masukkan 6 digit kode verifikasi untuk mengonfirmasi identitas akun <strong id="v2lTargetEmail">-</strong>:
+            </p>
+
+            <div class="otp-display-box">
+              <span id="otpStatusText" style="font-size: 0.85rem; line-height: 1.55; display: block;">
+                Mengirim kode verifikasi 6 digit ke kotak masuk email Anda...
+              </span>
+            </div>
+
+            <div id="v2lErrorBox" class="auth-error hidden"></div>
+
+            <form id="v2lForm">
+              <div class="form-group">
+                <label for="otpInput">Masukkan Kode 6 Digit</label>
+                <input
+                  type="text"
+                  id="otpInput"
+                  name="otpInput"
+                  class="otp-input"
+                  maxlength="6"
+                  inputmode="numeric"
+                  pattern="[0-9]{6}"
+                  placeholder="••••••"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-auth-submit" style="margin-bottom: 10px;">
+                Verifikasi & Masuk ke Portal
+              </button>
+              <button type="button" id="resendOtpBtn" class="btn btn-outline" style="width: 100%; border-radius: 11px; margin-bottom: 8px;" disabled>
+                Kirim Ulang Kode (60d)
+              </button>
+              <button type="button" id="cancelV2lBtn" class="btn btn-outline" style="width: 100%; border-radius: 11px;">
+                Batal / Ganti Email
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Notifikasi Toast -->
+  <div id="toastNotification" class="toast hidden"></div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 PPLHub — Portal Publikasi Karya Tulis Ilmiah Limas FISIP Univ. Jember.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="akses-guard.js"></script>
+  <script>
+    const STORAGE_KEYS = {
+      USERS: "kalis_users_v1",
+      CURRENT_USER: "kalis_current_user_v1"
+    };
+
+    // === KONFIGURASI EMAILJS ===
+    const EMAILJS_PUBLIC_KEY = "wccp-_oZVDCekjzes";
+    const EMAILJS_SERVICE_ID = "service_zf68vm8";
+    const EMAILJS_TEMPLATE_ID = "template_2nvbroh";
+
+    if (window.emailjs && EMAILJS_PUBLIC_KEY) {
+      emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    }
+
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key) || sessionStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      const serialized = JSON.stringify(value);
+      try { localStorage.setItem(key, serialized); } catch (e) {}
+      try { sessionStorage.setItem(key, serialized); } catch (e) {}
+    }
+
+    // Daftar akun Admin resmi bawaan sistem
+    const defaultUsers = [
+      {
+        name: "Admin Utama UKMF LIMAS",
+        email: "ukmflimas0@gmail.com",
+        password: "akuadminkalianmember",
+        institution: "UKMF LIMAS FISIP Univ. Jember",
+        role: "admin",
+        bio: "Pengurus & Admin Resmi UKMF LIMAS FISIP Universitas Jember"
+      }
+    ];
+
+    let users = readStorage(STORAGE_KEYS.USERS, null);
+    if (!Array.isArray(users) || users.length === 0) {
+      users = [...defaultUsers];
+    } else {
+      defaultUsers.forEach((defAdmin) => {
+        const existingIdx = users.findIndex(
+          (u) => (u.email || "").trim().toLowerCase() === defAdmin.email.toLowerCase()
+        );
+        if (existingIdx === -1) {
+          users.push(defAdmin);
+        } else {
+          users[existingIdx].role = "admin";
+          users[existingIdx].password = defAdmin.password;
+        }
+      });
+    }
+    writeStorage(STORAGE_KEYS.USERS, users);
+
+    let currentUser = readStorage(STORAGE_KEYS.CURRENT_USER, null);
+    let pendingAuthUser = null;
+    let activeOtpCode = "";
+    let resendCooldownTimer = null;
+
+    const activeSessionBanner = document.getElementById("activeSessionBanner");
+    const activeSessionName = document.getElementById("activeSessionName");
+    const activeSessionRole = document.getElementById("activeSessionRole");
+    const switchAccountBtn = document.getElementById("switchAccountBtn");
+
+    const authFormSection = document.getElementById("authFormSection");
+    const authTabsWrap = document.getElementById("authTabsWrap");
+    const tabLoginBtn = document.getElementById("tabLoginBtn");
+    const tabRegisterBtn = document.getElementById("tabRegisterBtn");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const authErrorBox = document.getElementById("authErrorBox");
+
+    const v2lSection = document.getElementById("v2lSection");
+    const v2lTargetEmail = document.getElementById("v2lTargetEmail");
+    const otpStatusText = document.getElementById("otpStatusText");
+    const v2lForm = document.getElementById("v2lForm");
+    const otpInput = document.getElementById("otpInput");
+    const v2lErrorBox = document.getElementById("v2lErrorBox");
+    const resendOtpBtn = document.getElementById("resendOtpBtn");
+    const cancelV2lBtn = document.getElementById("cancelV2lBtn");
+    const toastNotification = document.getElementById("toastNotification");
+
+    function showToast(message) {
+      if (!toastNotification) return;
+      toastNotification.textContent = message;
+      toastNotification.classList.remove("hidden");
+      setTimeout(() => toastNotification.classList.add("hidden"), 3000);
+    }
+
+    function showAuthError(msg) {
+      if (!authErrorBox) return;
+      authErrorBox.textContent = msg;
+      authErrorBox.classList.remove("hidden");
+      authErrorBox.style.animation = "none";
+      authErrorBox.offsetHeight;
+      authErrorBox.style.animation = "";
+    }
+
+    function hideAuthError() {
+      if (authErrorBox) authErrorBox.classList.add("hidden");
+    }
+
+    // Tombol Intip / Sembunyikan Kata Sandi
+    document.querySelectorAll(".password-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetInput = document.getElementById(btn.dataset.target);
+        if (!targetInput) return;
+        const isPassword = targetInput.type === "password";
+        targetInput.type = isPassword ? "text" : "password";
+        btn.style.color = isPassword ? "var(--primary)" : "#64748b";
+      });
+    });
+
+    function renderActiveSessionBanner() {
+      if (!activeSessionBanner) return;
+      if (currentUser && currentUser.email) {
+        if (activeSessionName) activeSessionName.textContent = currentUser.name;
+        if (activeSessionRole) {
+          activeSessionRole.textContent = currentUser.role === "admin" ? "Admin Limas" : "Penulis";
+        }
+        activeSessionBanner.classList.remove("hidden");
+      } else {
+        activeSessionBanner.classList.add("hidden");
+      }
+    }
+
+    if (switchAccountBtn) {
+      switchAccountBtn.addEventListener("click", () => {
+        currentUser = null;
+        writeStorage(STORAGE_KEYS.CURRENT_USER, null);
+        renderActiveSessionBanner();
+        showToast("Sesi akun sebelumnya telah dikeluarkan.");
+      });
+    }
+
+    if (tabLoginBtn && tabRegisterBtn) {
+      tabLoginBtn.addEventListener("click", () => {
+        hideAuthError();
+        if (authTabsWrap) authTabsWrap.classList.remove("is-register");
+        tabLoginBtn.classList.add("active");
+        tabLoginBtn.setAttribute("aria-selected", "true");
+        tabRegisterBtn.classList.remove("active");
+        tabRegisterBtn.setAttribute("aria-selected", "false");
+
+        if (registerForm) registerForm.classList.add("hidden");
+        if (loginForm) loginForm.classList.remove("hidden");
+      });
+
+      tabRegisterBtn.addEventListener("click", () => {
+        hideAuthError();
+        if (authTabsWrap) authTabsWrap.classList.add("is-register");
+        tabRegisterBtn.classList.add("active");
+        tabRegisterBtn.setAttribute("aria-selected", "true");
+        tabLoginBtn.classList.remove("active");
+        tabLoginBtn.setAttribute("aria-selected", "false");
+
+        if (loginForm) loginForm.classList.add("hidden");
+        if (registerForm) registerForm.classList.remove("hidden");
+      });
+    }
+
+    function startResendCooldown(seconds) {
+      clearInterval(resendCooldownTimer);
+      if (!resendOtpBtn) return;
+
+      let remaining = seconds;
+      resendOtpBtn.disabled = true;
+      resendOtpBtn.textContent = `Kirim Ulang Kode (${remaining}d)`;
+
+      resendCooldownTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(resendCooldownTimer);
+          resendOtpBtn.disabled = false;
+          resendOtpBtn.textContent = "Kirim Ulang Kode OTP";
+        } else {
+          resendOtpBtn.textContent = `Kirim Ulang Kode (${remaining}d)`;
+        }
+      }, 1000);
+    }
+
+    function sendOtpEmail(targetUser, code) {
+      if (otpStatusText) {
+        otpStatusText.textContent = "Sedang mengirim kode verifikasi 6 digit ke " + targetUser.email + "...";
+      }
+
+      if (!window.emailjs || !EMAILJS_PUBLIC_KEY || !EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID) {
+        if (otpStatusText) {
+          otpStatusText.textContent = "SDK EmailJS belum termuat. Periksa koneksi internet Anda.";
+        }
+        return;
+      }
+
+      emailjs
+        .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_email: targetUser.email,
+          to_name: targetUser.name,
+          otp_code: code
+        })
+        .then(() => {
+          if (otpStatusText) {
+            otpStatusText.innerHTML =
+              "&#9989; Kode OTP 6 digit telah dikirim ke <strong>" +
+              targetUser.email +
+              "</strong>.<br><span style='font-size:0.78rem; opacity:0.85;'>Silakan periksa Kotak Masuk atau folder Spam.</span>";
+          }
+        })
+        .catch((err) => {
+          console.error("EmailJS Error:", err);
+          const errDetail = (err && (err.text || err.message)) ? ` (${err.text || err.message})` : "";
+          if (otpStatusText) {
+            otpStatusText.innerHTML =
+              "&#9888;&#65039; Gagal mengirim email" + errDetail + ". Periksa pengaturan Template & Service di EmailJS.";
+          }
+        });
+    }
+
+    function startV2LStep(userObj) {
+      pendingAuthUser = {
+        name: userObj.name,
+        email: userObj.email,
+        institution: userObj.institution,
+        role: userObj.role === "admin" ? "admin" : "penulis",
+        bio: userObj.bio || "",
+        avatar: userObj.avatar || ""
+      };
+
+      activeOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+
+      if (v2lTargetEmail) v2lTargetEmail.textContent = pendingAuthUser.email;
+      if (otpInput) otpInput.value = "";
+      if (v2lErrorBox) v2lErrorBox.classList.add("hidden");
+
+      if (authFormSection) authFormSection.classList.add("hidden");
+      if (v2lSection) v2lSection.classList.remove("hidden");
+      if (otpInput) otpInput.focus();
+
+      sendOtpEmail(pendingAuthUser, activeOtpCode);
+      startResendCooldown(60);
+    }
+
+    if (resendOtpBtn) {
+      resendOtpBtn.addEventListener("click", () => {
+        if (!pendingAuthUser) return;
+        activeOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+        sendOtpEmail(pendingAuthUser, activeOtpCode);
+        startResendCooldown(60);
+      });
+    }
+
+    if (loginForm) {
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        hideAuthError();
+
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        const password = document.getElementById("loginPassword").value;
+
+        const matchedUser = users.find(
+          (u) => u.email.trim().toLowerCase() === email && u.password === password
+        );
+
+        if (!matchedUser) {
+          showAuthError("Email atau kata sandi tidak cocok. Silakan periksa kembali atau daftar akun baru.");
+          return;
+        }
+
+        startV2LStep(matchedUser);
+      });
+    }
+
+    if (registerForm) {
+      registerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        hideAuthError();
+
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim().toLowerCase();
+        const institution = document.getElementById("regInstitution").value.trim();
+        const password = document.getElementById("regPassword").value;
+
+        if (!name || !email || !institution || password.length < 6) {
+          showAuthError("Harap lengkapi seluruh data dan pastikan sandi minimal 6 karakter.");
+          return;
+        }
+
+        const alreadyExists = users.some((u) => u.email.trim().toLowerCase() === email);
+        if (alreadyExists) {
+          showAuthError("Email ini sudah terdaftar. Silakan masuk melalui tab Masuk Akun.");
+          return;
+        }
+
+        const newUser = {
+          name,
+          email,
+          password,
+          institution,
+          role: "penulis",
+          bio: "Penulis Karya Tulis Ilmiah Limas"
+        };
+
+        users.push(newUser);
+        writeStorage(STORAGE_KEYS.USERS, users);
+        startV2LStep(newUser);
+      });
+    }
+
+    if (v2lForm) {
+      v2lForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (v2lErrorBox) v2lErrorBox.classList.add("hidden");
+
+        const enteredOtp = otpInput ? otpInput.value.trim() : "";
+        if (!pendingAuthUser) {
+          if (v2lSection) v2lSection.classList.add("hidden");
+          if (authFormSection) authFormSection.classList.remove("hidden");
+          return;
+        }
+
+        if (enteredOtp !== activeOtpCode) {
+          if (v2lErrorBox) {
+            v2lErrorBox.textContent = "Kode OTP 6 digit tidak sesuai. Periksa kembali kode verifikasi Anda.";
+            v2lErrorBox.classList.remove("hidden");
+            v2lErrorBox.style.animation = "none";
+            v2lErrorBox.offsetHeight;
+            v2lErrorBox.style.animation = "";
+          }
+          return;
+        }
+
+        clearInterval(resendCooldownTimer);
+        writeStorage(STORAGE_KEYS.CURRENT_USER, pendingAuthUser);
+        showToast(`Selamat datang, ${pendingAuthUser.name}!`);
+
+        setTimeout(() => {
+          window.location.href = "publikasi.html";
+        }, 650);
+      });
+    }
+
+    if (cancelV2lBtn) {
+      cancelV2lBtn.addEventListener("click", () => {
+        pendingAuthUser = null;
+        activeOtpCode = "";
+        clearInterval(resendCooldownTimer);
+        if (v2lSection) v2lSection.classList.add("hidden");
+        if (authFormSection) authFormSection.classList.remove("hidden");
+      });
+    }
+
+    renderActiveSessionBanner();
+  </script>
+  <script src="cursor-effects.js"></script>
+  <script src="bantuan.js"></script>
+</body>
+</html>

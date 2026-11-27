@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <script type="module" src="firebase-sync.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Profil — Portal Publikasi Limas</title>
+  <link rel="icon" type="image/jpeg" href="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --teal-glow: #14b8a6;
+    }
+
+    body.profile-page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #eef3fa;
+      background-image:
+        radial-gradient(at 8% 8%, rgba(30, 58, 138, 0.07) 0px, transparent 52%),
+        radial-gradient(at 92% 88%, rgba(15, 118, 110, 0.07) 0px, transparent 52%),
+        linear-gradient(180deg, #f5f8fd 0%, #eaf0f8 100%);
+      overflow-x: hidden;
+    }
+
+    .profile-main-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px 48px;
+    }
+
+    .profile-container {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    /* === Kartu Utama Terpadu === */
+    .profile-card {
+      background: #ffffff;
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow:
+        0 24px 50px -14px rgba(15, 23, 42, 0.15),
+        0 4px 16px -4px rgba(30, 58, 138, 0.08);
+      opacity: 0;
+      transform: translateY(20px) scale(0.985);
+      animation: profileCardIn 0.72s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes profileCardIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Header Gradien Atas */
+    .profile-banner-header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #091124 0%, #152b69 54%, #0f4c5c 100%);
+      padding: 24px 30px 30px;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .profile-banner-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+    }
+
+    .profile-orb {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -50px;
+      top: -70px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.26) 0%, transparent 70%);
+      filter: blur(14px);
+      animation: floatProfileOrb 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes floatProfileOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-20px, 16px) scale(1.12); }
+    }
+
+    .profile-topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .profile-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .profile-brand .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #ffffff;
+      padding: 3px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .profile-brand:hover .brand-icon {
+      transform: scale(1.07) rotate(-2deg);
+    }
+
+    .profile-brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .profile-brand-sub {
+      font-size: 0.78rem;
+      color: rgba(219, 234, 254, 0.85);
+      display: block;
+    }
+
+    .profile-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      text-decoration: none;
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    .profile-back-btn:hover {
+      background: #ffffff;
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Pratinjau Identitas Profil di dalam Header */
+    .profile-hero-preview {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-preview-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #3b82f6 0%, #14b8a6 100%);
+      padding: 3px;
+      box-shadow: 0 12px 26px rgba(9, 17, 36, 0.35);
+      flex-shrink: 0;
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .avatar-preview-wrap:hover {
+      transform: scale(1.04);
+    }
+
+    .avatar-preview-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 17px;
+      background: #0f172a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      font-weight: 700;
+      overflow: hidden;
+    }
+
+    .avatar-preview-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-preview-info {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .profile-role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #7dd3fc;
+      margin-bottom: 6px;
+    }
+
+    .profile-preview-name {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+
+    .profile-preview-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.84rem;
+      color: rgba(226, 232, 240, 0.9);
+    }
+
+    .profile-preview-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* === Area Form Edit Profil === */
+    .profile-form-body {
+      padding: 28px 30px 32px;
+      background: #ffffff;
+    }
+
+    .photo-control-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+    }
+
+    .photo-control-text strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #0f172a;
+    }
+
+    .photo-control-text span {
+      font-size: 0.79rem;
+      color: #64748b;
+    }
+
+    .photo-control-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    .label-hint {
+      font-weight: 400;
+      color: #64748b;
+      font-size: 0.78rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: #0f172a;
+      background: #f8fafc;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .form-group input:hover:not([readonly]),
+    .form-group textarea:hover {
+      border-color: #94a3b8;
+      background: #ffffff;
+    }
+
+    .form-group input:focus:not([readonly]),
+    .form-group textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3.5px rgba(30, 58, 138, 0.12);
+    }
+
+    .form-group input[readonly] {
+      background: #f1f5f9;
+      color: #64748b;
+      cursor: not-allowed;
+      border-color: #e2e8f0;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 84px;
+      line-height: 1.55;
+    }
+
+    .security-divider {
+      border-top: 1px solid #e2e8f0;
+      margin: 20px 0 18px;
+      padding-top: 18px;
+    }
+
+    .security-heading {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .profile-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .btn-save-profile {
+      position: relative;
+      overflow: hidden;
+      padding: 11px 22px;
+      border-radius: 11px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      box-shadow: 0 8px 20px -6px rgba(30, 58, 138, 0.45);
+      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
+    }
+
+    .btn-save-profile::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+    }
+
+    .btn-save-profile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -6px rgba(30, 58, 138, 0.55);
+    }
+
+    .btn-save-profile:hover::after {
+      left: 140%;
+    }
+
+    .profile-alert {
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+      animation: fadeSlideAlert 0.35s var(--ease-out-expo);
+    }
+
+    .profile-alert.error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    .profile-alert.success {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #15803d;
+    }
+
+    @keyframes fadeSlideAlert {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .profile-banner-header,
+      .profile-form-body {
+        padding: 20px 18px;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .profile-preview-name {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body class="profile-page-shell">
+
+  <main class="profile-main-wrap">
+    <div class="profile-container">
+      <div class="profile-card">
+
+        <!-- Header & Pratinjau Profil -->
+        <div class="profile-banner-header">
+          <div class="profile-orb" aria-hidden="true"></div>
+
+          <div class="profile-topbar">
+            <a href="index.html" class="profile-brand">
+              <div class="brand-icon">
+                <img
+                  src="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg"
+                  alt="Logo UKM Limas FISIP Univ. Jember"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div>
+                <span class="profile-brand-title">Portal Publikasi LIMAS</span>
+                <span class="profile-brand-sub">Pengaturan Profil Kontributor</span>
+              </div>
+            </a>
+
+            <a href="publikasi.html" class="profile-back-btn">
+              &larr; Kembali ke Publikasi
+            </a>
+          </div>
+
+          <!-- Pratinjau Identitas Langsung -->
+          <div class="profile-hero-preview">
+            <div class="avatar-preview-wrap">
+              <div id="previewAvatarBox" class="avatar-preview-inner">TM</div>
+            </div>
+
+            <div class="profile-preview-info">
+              <span id="previewRoleBadge" class="profile-role-badge">Penulis Terdaftar</span>
+              <h1 id="previewName" class="profile-preview-name">Memuat Profil...</h1>
+              <div class="profile-preview-meta">
+                <span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                  </svg>
+                  <span id="previewInstitution">UKMF LIMAS FISIP Univ. Jember</span>
+                </span>
+                <span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span id="previewOrigin">Asal belum diisi</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Isi Formulir Edit Profil -->
+        <div class="profile-form-body">
+          <!-- Tampilan Jika Belum Login -->
+          <div id="notLoggedInState" class="hidden" style="text-align: center; padding: 28px 12px;">
+            <h3 style="font-family: var(--font-serif); margin-bottom: 8px; color: #0f172a;">
+              Anda Belum Masuk ke Akun
+            </h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px;">
+              Silakan masuk terlebih dahulu untuk mengelola informasi profil, institusi/fakultas, dan asal Anda.
+            </p>
+            <a href="login.html" class="btn btn-primary" style="text-decoration: none;">
+              Masuk / Daftar Akun &rarr;
+            </a>
+          </div>
+
+          <!-- Formulir Aktif -->
+          <form id="editProfileForm" class="hidden">
+            <div id="profileAlertBox" class="profile-alert hidden"></div>
+
+            <!-- Kontrol Unggah Foto Profil -->
+            <div class="photo-control-bar">
+              <div class="photo-control-text">
+                <strong>Foto Profil Akun</strong>
+                <span>Format JPG, PNG, atau WEBP (otomatis disesuaikan ukurannya).</span>
+              </div>
+              <div class="photo-control-actions">
+                <input type="file" id="avatarFileInput" accept="image/jpeg,image/png,image/webp" class="hidden" />
+                <button type="button" id="chooseAvatarBtn" class="btn btn-outline btn-xs">
+                  Pilih Foto
+                </button>
+                <button type="button" id="removeAvatarBtn" class="btn btn-danger btn-xs hidden">
+                  Hapus Foto
+                </button>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="profName">Nama Lengkap & Gelar <span class="label-hint">(Wajib)</span></label>
+                <input type="text" id="profName" placeholder="Contoh: Nadia Rahmawati, S.IP." required />
+              </div>
+
+              <div class="form-group">
+                <label for="profEmail">Alamat Email <span class="label-hint">(Identitas Akun)</span></label>
+                <input type="email" id="profEmail" readonly />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="profInstitution">Institusi / Fakultas <span class="label-hint">(Wajib)</span></label>
+                <input
+                  type="text"
+                  id="profInstitution"
+                  placeholder="Contoh: FISIP Universitas Jember"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="profOrigin">Asal <span class="label-hint">(Kota / Daerah Asal)</span></label>
+                <input
+                  type="text"
+                  id="profOrigin"
+                  placeholder="Contoh: Jember, Jawa Timur"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profBio">Bio / Bidang Minat Kajian <span class="label-hint">(Opsional)</span></label>
+              <textarea
+                id="profBio"
+                placeholder="Tuliskan deskripsi singkat atau bidang kajian yang Anda minati (misal: Kebijakan Publik, Sosiologi Pedesaan, Hubungan Internasional)..."
+              ></textarea>
+            </div>
+
+            <!-- Bagian Opsional Ubah Kata Sandi -->
+            <div class="security-divider">
+              <h4 class="security-heading">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                Keamanan Kata Sandi <span class="label-hint">(Kosongkan jika tidak ingin mengubah)</span>
+              </h4>
+
+              <div class="form-grid-2">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="profNewPassword">Kata Sandi Baru</label>
+                  <input type="password" id="profNewPassword" placeholder="Minimal 6 karakter" autocomplete="new-password" />
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="profConfirmPassword">Konfirmasi Kata Sandi Baru</label>
+                  <input type="password" id="profConfirmPassword" placeholder="Ulangi kata sandi baru" autocomplete="new-password" />
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-action-row">
+              <a href="publikasi.html" class="btn btn-outline" style="text-decoration: none; border-radius: 11px;">
+                Batal
+              </a>
+              <button type="submit" class="btn btn-primary btn-save-profile">
+                Simpan Perubahan Profil
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Notifikasi Toast -->
+  <div id="toastNotification" class="toast hidden"></div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 PPLHub — Portal Publikasi Karya Tulis Ilmiah Limas FISIP Univ. Jember.</p>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEYS = {
+      USERS: "kalis_users_v1",
+      CURRENT_USER: "kalis_current_user_v1"
+    };
+
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key) || sessionStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      const serialized = JSON.stringify(value);
+      try { localStorage.setItem(key, serialized); } catch (e) {}
+      try { sessionStorage.setItem(key, serialized); } catch (e) {}
+    }
+
+    function getInitials(name) {
+      if (!name) return "TM";
+      const parts = name.trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    const toastNotification = document.getElementById("toastNotification");
+    function showToast(message) {
+      if (!toastNotification) return;
+      toastNotification.textContent = message;
+      toastNotification.classList.remove("hidden");
+      setTimeout(() => toastNotification.classList.add("hidden"), 3200);
+    }
+
+    const notLoggedInState = document.getElementById("notLoggedInState");
+    const editProfileForm = document.getElementById("editProfileForm");
+    const profileAlertBox = document.getElementById("profileAlertBox");
+
+    const previewAvatarBox = document.getElementById("previewAvatarBox");
+    const previewRoleBadge = document.getElementById("previewRoleBadge");
+    const previewName = document.getElementById("previewName");
+    const previewInstitution = document.getElementById("previewInstitution");
+    const previewOrigin = document.getElementById("previewOrigin");
+
+    const avatarFileInput = document.getElementById("avatarFileInput");
+    const chooseAvatarBtn = document.getElementById("chooseAvatarBtn");
+    const removeAvatarBtn = document.getElementById("removeAvatarBtn");
+
+    const profName = document.getElementById("profName");
+    const profEmail = document.getElementById("profEmail");
+    const profInstitution = document.getElementById("profInstitution");
+    const profOrigin = document.getElementById("profOrigin");
+    const profBio = document.getElementById("profBio");
+    const profNewPassword = document.getElementById("profNewPassword");
+    const profConfirmPassword = document.getElementById("profConfirmPassword");
+
+    let currentUser = readStorage(STORAGE_KEYS.CURRENT_USER, null);
+    let pendingAvatarDataUrl = currentUser && currentUser.avatar ? currentUser.avatar : "";
+
+    function showProfileAlert(type, message) {
+      profileAlertBox.className = `profile-alert ${type}`;
+      profileAlertBox.textContent = message;
+      profileAlertBox.classList.remove("hidden");
+    }
+
+    function renderLivePreview() {
+      const nameVal = profName.value.trim() || (currentUser ? currentUser.name : "Pengguna");
+      const instVal = profInstitution.value.trim() || "Institusi / Fakultas belum diisi";
+      const originVal = profOrigin.value.trim() || "Asal belum diisi";
+
+      previewName.textContent = nameVal;
+      previewInstitution.textContent = instVal;
+      previewOrigin.textContent = originVal;
+
+      if (pendingAvatarDataUrl) {
+        previewAvatarBox.innerHTML = `<img src="${pendingAvatarDataUrl}" alt="Foto Profil ${nameVal}" />`;
+        removeAvatarBtn.classList.remove("hidden");
+      } else {
+        previewAvatarBox.textContent = getInitials(nameVal);
+        removeAvatarBtn.classList.add("hidden");
+      }
+    }
+
+    // Kompresi & ubah ukuran gambar profil otomatis agar aman untuk localStorage
+    function compressAvatarImage(file, maxSize = 280) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height) {
+              if (width > maxSize) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              }
+            } else if (height > maxSize) {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", 0.85));
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (!currentUser || !currentUser.email) {
+      previewName.textContent = "Pengunjung Tamu";
+      previewRoleBadge.textContent = "Belum Masuk";
+      notLoggedInState.classList.remove("hidden");
+    } else {
+      editProfileForm.classList.remove("hidden");
+      previewRoleBadge.textContent = currentUser.role === "admin" ? "Admin Limas" : "Penulis Terdaftar";
+
+      profName.value = currentUser.name || "";
+      profEmail.value = currentUser.email || "";
+      profInstitution.value = currentUser.institution || "";
+      profOrigin.value = currentUser.origin || currentUser.asal || "";
+      profBio.value = currentUser.bio || "";
+
+      renderLivePreview();
+    }
+
+    // Pembaruan pratinjau secara real-time saat mengetik
+    profName.addEventListener("input", renderLivePreview);
+    profInstitution.addEventListener("input", renderLivePreview);
+    profOrigin.addEventListener("input", renderLivePreview);
+
+    chooseAvatarBtn.addEventListener("click", () => avatarFileInput.click());
+
+    avatarFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        showProfileAlert("error", "Harap pilih file gambar yang valid (JPG, PNG, atau WEBP).");
+        return;
+      }
+
+      try {
+        pendingAvatarDataUrl = await compressAvatarImage(file);
+        renderLivePreview();
+        showToast("Foto profil siap disimpan.");
+      } catch (err) {
+        showProfileAlert("error", "Gagal memproses foto profil. Coba gunakan gambar lain.");
+      }
+    });
+
+    removeAvatarBtn.addEventListener("click", () => {
+      pendingAvatarDataUrl = "";
+      avatarFileInput.value = "";
+      renderLivePreview();
+      showToast("Foto profil dikembalikan ke inisial nama.");
+    });
+
+    // Simpan perubahan profil
+    editProfileForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      profileAlertBox.classList.add("hidden");
+
+      if (!currentUser) return;
+
+      const updatedName = profName.value.trim();
+      const updatedInstitution = profInstitution.value.trim();
+      const updatedOrigin = profOrigin.value.trim();
+      const updatedBio = profBio.value.trim();
+      const newPass = profNewPassword.value;
+      const confirmPass = profConfirmPassword.value;
+
+      if (!updatedName || !updatedInstitution) {
+        showProfileAlert("error", "Nama Lengkap dan Institusi / Fakultas wajib diisi.");
+        return;
+      }
+
+      if (newPass || confirmPass) {
+        if (newPass.length < 6) {
+          showProfileAlert("error", "Kata sandi baru minimal terdiri dari 6 karakter.");
+          return;
+        }
+        if (newPass !== confirmPass) {
+          showProfileAlert("error", "Konfirmasi kata sandi baru tidak cocok.");
+          return;
+        }
+      }
+
+      // 1. Perbarui objek sesi aktif
+      const updatedSessionUser = {
+        ...currentUser,
+        name: updatedName,
+        institution: updatedInstitution,
+        origin: updatedOrigin,
+        bio: updatedBio,
+        avatar: pendingAvatarDataUrl
+      };
+
+      currentUser = updatedSessionUser;
+      writeStorage(STORAGE_KEYS.CURRENT_USER, updatedSessionUser);
+
+      // 2. Sinkronkan juga ke daftar akun terdaftar (kalis_users_v1)
+      let users = readStorage(STORAGE_KEYS.USERS, []);
+      if (!Array.isArray(users)) users = [];
+
+      const userIndex = users.findIndex(
+        (u) => u.email && u.email.trim().toLowerCase() === updatedSessionUser.email.trim().toLowerCase()
+      );
+
+      if (userIndex !== -1) {
+        users[userIndex] = {
+          ...users[userIndex],
+          name: updatedName,
+          institution: updatedInstitution,
+          origin: updatedOrigin,
+          bio: updatedBio,
+          avatar: pendingAvatarDataUrl,
+          password: newPass ? newPass : users[userIndex].password
+        };
+      } else {
+        users.push({
+          name: updatedName,
+          email: updatedSessionUser.email,
+          password: newPass || "penulis123",
+          institution: updatedInstitution,
+          origin: updatedOrigin,
+          role: updatedSessionUser.role || "penulis",
+          bio: updatedBio,
+          avatar: pendingAvatarDataUrl
+        });
+      }
+
+      writeStorage(STORAGE_KEYS.USERS, users);
+
+      profNewPassword.value = "";
+      profConfirmPassword.value = "";
+      renderLivePreview();
+
+      showProfileAlert("success", "Perubahan profil berhasil disimpan dan disinkronkan ke seluruh portal.");
+      showToast("Profil berhasil diperbarui!");
+    });
+  </script>
+  <script src="cursor-effects.js"></script>
+  <script src="bantuan.js"></script>
+</body>
+</html>

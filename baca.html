@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <script type="module" src="firebase-sync.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baca Karya Tulis Ilmiah — Portal Publikasi LIMAS</title>
+  <link rel="icon" type="image/jpeg" href="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+
+  <style>
+    :root {
+      --ink-navy: #162238;
+      --ink-navy-soft: #223352;
+      --ochre-gold: #c8963e;
+      --ochre-deep: #9a6b1f;
+      --terracotta: #9a3412;
+      --paper-bg: #f7f5f0;
+      --paper-tint: #f1ede4;
+      --stone-border: #e2dcd0;
+      --text-ink: #18181b;
+      --text-muted: #52525b;
+    }
+
+    body.reader-page-body {
+      background-color: var(--paper-bg);
+      color: var(--text-ink);
+      margin: 0;
+    }
+
+    body.reader-page-body a {
+      text-decoration: none;
+    }
+
+    .reader-shell {
+      max-width: 1040px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+    }
+
+    /* ======================================================================
+       KARTU TERPADU: HEADER NAVIGASI + JUDUL ARTIKEL + METADATA
+       ====================================================================== */
+    .reader-unified-header {
+      background: linear-gradient(160deg, #111927 0%, #192740 68%, #213252 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 3.5px solid var(--ochre-gold);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 42px -14px rgba(17, 25, 39, 0.28);
+      color: #ffffff;
+    }
+
+    /* Baris Atas (Logo LIMAS & Tombol Aksi) di Dalam Kartu Utama */
+    .reader-card-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 18px 30px;
+      background: rgba(10, 15, 24, 0.28);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .reader-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .reader-hamburger {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    .reader-hamburger:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--ochre-gold);
+    }
+
+    .reader-hamburger .hamburger-line {
+      width: 18px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+    }
+
+    .reader-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none !important;
+    }
+
+    .reader-brand .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid rgba(200, 150, 62, 0.65);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .reader-brand .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 7px;
+      display: block;
+    }
+
+    .reader-brand-name {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .reader-brand-sub {
+      display: block;
+      font-size: 0.76rem;
+      color: rgba(244, 241, 234, 0.78);
+      margin-top: 2px;
+    }
+
+    .reader-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-header-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      text-decoration: none !important;
+      transition: all 0.2s ease;
+    }
+
+    .btn-header-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-header-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #111927;
+      background: var(--ochre-gold);
+      border: 1px solid var(--ochre-gold);
+      text-decoration: none !important;
+      transition: all 0.2s ease;
+    }
+
+    .btn-header-gold:hover {
+      background: #d8a64c;
+      transform: translateY(-1px);
+    }
+
+    /* Bagian Isi Judul Artikel di Dalam Kartu Terpadu */
+    .reader-hero-body {
+      padding: 26px 30px 28px;
+    }
+
+    .reader-breadcrumb-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: rgba(244, 241, 234, 0.72);
+      margin-bottom: 14px;
+    }
+
+    .reader-breadcrumb-inline a {
+      color: #f3d299;
+      font-weight: 600;
+      text-decoration: none !important;
+    }
+
+    .reader-breadcrumb-inline a:hover {
+      text-decoration: underline !important;
+    }
+
+    .article-badges-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .hero-pill-type {
+      background: rgba(200, 150, 62, 0.22);
+      border: 1px solid rgba(200, 150, 62, 0.5);
+      color: #f3d299;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 6px;
+    }
+
+    .hero-pill-theme {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f1f5f9;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 6px;
+    }
+
+    .hero-pill-status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 6px;
+    }
+
+    .hero-pill-status.is-approved {
+      background: rgba(22, 163, 74, 0.22);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #bbf7d0;
+    }
+
+    .hero-pill-status.is-pending {
+      background: rgba(234, 179, 8, 0.22);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fef08a;
+    }
+
+    .article-main-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      line-height: 1.38;
+      color: #ffffff;
+      margin: 0 0 22px;
+    }
+
+    /* Strip Metadata & Kata Kunci Menyatu di Bagian Bawah Kartu Header */
+    .reader-meta-footer {
+      background: #fcfbf8;
+      color: var(--text-ink);
+      padding: 20px 30px 22px;
+      border-top: 1px solid var(--stone-border);
+    }
+
+    .article-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px 20px;
+      padding-bottom: 16px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--stone-border);
+    }
+
+    .meta-cell-label {
+      display: block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-cell-value {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      word-break: break-word;
+    }
+
+    .article-keywords {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .article-keywords-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* ======================================================================
+       PANEL PRATINJAU DOKUMEN KARYA TULIS
+       ====================================================================== */
+    .document-viewer-card {
+      background: #ffffff;
+      border: 1px solid var(--stone-border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px -10px rgba(22, 34, 56, 0.12);
+    }
+
+    .document-viewer-card.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      border-radius: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewer-toolbar {
+      background: linear-gradient(160deg, #111927 0%, #192740 70%, #213252 100%);
+      border-bottom: 2.5px solid var(--ochre-gold);
+      color: #ffffff;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-file-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .viewer-file-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(200, 150, 62, 0.18);
+      border: 1px solid rgba(200, 150, 62, 0.45);
+      color: #f3d299;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .viewer-file-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 340px;
+    }
+
+    .viewer-file-meta {
+      font-size: 0.76rem;
+      color: rgba(244, 241, 234, 0.78);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .viewer-format-pill {
+      background: rgba(200, 150, 62, 0.22);
+      border: 1px solid rgba(200, 150, 62, 0.45);
+      color: #f3d299;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+    }
+
+    .viewer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-viewer-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none !important;
+      transition: all 0.2s ease;
+    }
+
+    .btn-viewer-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-viewer-gold {
+      background: var(--ochre-gold);
+      color: #111927;
+      border: 1px solid var(--ochre-gold);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none !important;
+      transition: all 0.2s ease;
+    }
+
+    .btn-viewer-gold:hover {
+      background: #d8a64c;
+      transform: translateY(-1px);
+    }
+
+    .viewer-viewport {
+      background: #eae5db;
+      position: relative;
+      min-height: 540px;
+    }
+
+    .document-viewer-card.is-fullscreen .viewer-viewport {
+      flex: 1;
+      height: calc(100vh - 68px);
+    }
+
+    .doc-pdf-frame {
+      width: 100%;
+      height: 680px;
+      border: none;
+      display: block;
+      background: #525659;
+    }
+
+    .document-viewer-card.is-fullscreen .doc-pdf-frame {
+      height: 100%;
+    }
+
+    .doc-paper-scroll {
+      max-height: 680px;
+      overflow-y: auto;
+      padding: 32px 20px;
+      background: #eae5db;
+    }
+
+    .document-viewer-card.is-fullscreen .doc-paper-scroll {
+      max-height: none;
+      height: 100%;
+    }
+
+    .doc-a4-sheet {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #d6cfc2;
+      box-shadow: 0 10px 28px rgba(24, 24, 27, 0.12);
+      padding: 48px 54px;
+      font-family: var(--font-serif);
+      color: #18181b;
+      line-height: 1.82;
+      font-size: 0.96rem;
+    }
+
+    .doc-a4-kop {
+      text-align: center;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--ink-navy);
+      font-family: var(--font-sans);
+    }
+
+    .doc-a4-kop strong {
+      display: block;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-navy);
+      text-transform: uppercase;
+    }
+
+    .doc-a4-kop span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .doc-a4-title {
+      text-align: center;
+      font-size: 1.35rem;
+      line-height: 1.4;
+      margin: 0 0 8px;
+    }
+
+    .doc-a4-author {
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .doc-a4-abstract {
+      background: #fcfbf8;
+      border: 1px solid var(--stone-border);
+      border-left: 3px solid var(--ochre-gold);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+    }
+
+    .doc-a4-sheet h3 {
+      font-size: 1.05rem;
+      color: var(--ink-navy);
+      margin: 22px 0 8px;
+    }
+
+    .doc-a4-sheet p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .viewer-fallback-box {
+      padding: 48px 24px;
+      text-align: center;
+      background: #fcfbf8;
+    }
+
+    .viewer-fallback-box h4 {
+      font-family: var(--font-serif);
+      margin: 12px 0 6px;
+      color: var(--ink-navy);
+    }
+
+    .viewer-fallback-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 18px;
+    }
+
+    /* ======================================================================
+       KARTU ABSTRAK, TEMUAN & SITASI
+       ====================================================================== */
+    .reader-section-card {
+      background: #ffffff;
+      border: 1px solid var(--stone-border);
+      border-radius: 16px;
+      padding: 26px 30px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 18px -6px rgba(24, 24, 27, 0.06);
+    }
+
+    .reader-section-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      color: var(--text-ink);
+      margin: 0 0 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--stone-border);
+    }
+
+    .abstract-text {
+      font-size: 0.95rem;
+      line-height: 1.76;
+      color: #27272a;
+      margin: 0;
+      text-align: justify;
+    }
+
+    .cite-tabs-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .cite-tabs-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cite-output-box {
+      background: #fcfbf8;
+      border: 1px solid var(--stone-border);
+      border-left: 3.5px solid var(--ochre-gold);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--text-ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    @media (max-width: 820px) {
+      .article-meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .reader-card-topbar,
+      .reader-hero-body,
+      .reader-meta-footer,
+      .reader-section-card {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .article-main-title {
+        font-size: 1.38rem;
+      }
+      .article-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .doc-a4-sheet {
+        padding: 26px 20px;
+      }
+      .viewer-file-name {
+        max-width: 210px;
+      }
+      .doc-pdf-frame {
+        height: 480px;
+      }
+    }
+  </style>
+</head>
+<body class="reader-page-body">
+
+  <!-- Backdrop & Drawer Navigasi -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+
+  <aside id="navDrawer" class="nav-drawer" aria-label="Menu Navigasi Utama" aria-hidden="true">
+    <div class="drawer-header">
+      <a href="index.html" class="brand" style="text-decoration:none;">
+        <div class="brand-icon">
+          <img
+            src="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg"
+            alt="Logo UKM Limas FISIP Univ. Jember"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div>
+          <span class="brand-title" style="font-size:1.1rem; display:block;">Portal Publikasi LIMAS</span>
+          <span class="brand-subtitle">Karya Tulis Ilmiah</span>
+        </div>
+      </a>
+      <button type="button" id="closeDrawerBtn" class="drawer-close-btn" aria-label="Tutup Menu">&times;</button>
+    </div>
+
+    <div class="side-profile-card">
+      <div class="side-profile-top">
+        <div id="drawerAvatar" class="side-avatar">TM</div>
+        <div class="side-profile-meta">
+          <strong id="drawerProfileName" class="side-profile-name">Pengunjung Tamu</strong>
+          <span id="drawerProfileRole" class="side-role-pill">Belum Masuk</span>
+        </div>
+      </div>
+      <p id="drawerProfileInst" class="side-profile-inst">
+        Masuk untuk mengunggah dan memantau status karya tulis ilmiah Limas.
+      </p>
+      <a href="profil.html" id="drawerEditProfileBtn" class="btn btn-primary btn-xs hidden" style="width:100%; margin-bottom:6px; text-decoration:none;">
+        Edit Profil
+      </a>
+      <a href="login.html" id="drawerAuthBtn" class="btn btn-outline btn-xs" style="width:100%; text-decoration:none;">
+        Masuk / Daftar Akun
+      </a>
+    </div>
+
+   <nav class="side-menu-card">
+      <a href="index.html" class="side-nav-item" style="text-decoration: none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+        </svg>
+        <span>Profil UKMF Limas</span>
+      </a>
+
+      <button type="button" id="navHomeBtn" class="side-nav-item active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Semua Publikasi</span>
+      </button>
+
+      <button type="button" id="navMyArticlesBtn" class="side-nav-item hidden">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        <span>Karya Tulis Saya (<span id="myArticlesCountBadge">0</span>)</span>
+      </button>
+
+      <a href="unggah.html" class="side-nav-item" style="text-decoration: none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Unggah Naskah</span>
+      </a>
+    </nav>
+  </aside>
+
+
+  <!-- Konten Utama Ruang Baca -->
+  <main class="reader-shell">
+    <div id="readerMainContainer"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 PPLHub — Portal Publikasi Karya Tulis Ilmiah UKMF LIMAS FISIP Univ. Jember.</p>
+    </div>
+  </footer>
+
+  <script>
+    // === 1. Kontrol Drawer Navigasi ===
+    const navDrawer = document.getElementById("navDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+
+    function openDrawer() {
+      navDrawer.classList.add("open");
+      drawerBackdrop.classList.remove("hidden");
+      navDrawer.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDrawer() {
+      navDrawer.classList.remove("open");
+      drawerBackdrop.classList.add("hidden");
+      navDrawer.setAttribute("aria-hidden", "true");
+    }
+
+    closeDrawerBtn.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    try {
+      const rawUser = localStorage.getItem("kalis_current_user_v1") || sessionStorage.getItem("kalis_current_user_v1");
+      const user = rawUser ? JSON.parse(rawUser) : null;
+      if (user) {
+        const parts = user.name.trim().split(/\s+/);
+        const initials = parts.length === 1
+          ? parts[0].slice(0, 2).toUpperCase()
+          : (parts[0][0] + parts[1][0]).toUpperCase();
+
+        const drawerAvatar = document.getElementById("drawerAvatar");
+        if (user.avatar) {
+          drawerAvatar.innerHTML = `<img src="${user.avatar}" alt="Foto Profil" class="side-avatar-img" />`;
+        } else {
+          drawerAvatar.textContent = initials;
+        }
+
+        document.getElementById("drawerProfileName").textContent = user.name;
+        document.getElementById("drawerProfileRole").textContent = user.role === "admin" ? "Admin Limas" : "Penulis Terdaftar";
+        document.getElementById("drawerProfileInst").textContent = `${user.institution || "FISIP Univ. Jember"} • ${user.email}`;
+
+        const editBtn = document.getElementById("drawerEditProfileBtn");
+        if (editBtn) editBtn.classList.remove("hidden");
+        const authBtn = document.getElementById("drawerAuthBtn");
+        authBtn.textContent = "Buka Repositori";
+        authBtn.href = "publikasi.html";
+      }
+    } catch (e) {}
+    ];
+
+    // === 3. Membaca Daftar Artikel dari Storage ===
+    function loadAllArticles() {
+      const keys = ["kalis_articles_v1", "kalis_publications_v1", "kalis_papers_v1"];
+      let list = [];
+      for (const key of keys) {
+        try {
+          const raw = localStorage.getItem(key) || sessionStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              list = list.concat(parsed);
+            }
+          }
+        } catch (e) {}
+      }
+      return list.length > 0 ? list : FALLBACK_PAPERS;
+    }
+
+    function loadFileFromIndexedDB(articleId) {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) {
+          resolve(null);
+          return;
+        }
+        try {
+          const req = indexedDB.open("KalisFilesDB", 1);
+          req.onupgradeneeded = (ev) => {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains("documents")) {
+              db.createObjectStore("documents", { keyPath: "id" });
+            }
+          };
+          req.onsuccess = (ev) => {
+            const db = ev.target.result;
+            const tx = db.transaction("documents", "readonly");
+            const getReq = tx.objectStore("documents").get(String(articleId));
+            getReq.onsuccess = () => resolve(getReq.result || null);
+            getReq.onerror = () => resolve(null);
+          };
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    // === 4. Konversi DataURL / Blob ke URL Pratinjau ===
+    let createdBlobUrls = [];
+
+    function dataURLtoBlob(dataUrl) {
+      const arr = dataUrl.split(",");
+      const mimeMatch = arr[0].match(/:(.*?);/);
+      const mime = mimeMatch ? mimeMatch[1] : "application/octet-stream";
+      const bstr = atob(arr[1]);
+      let n = bstr.length;
+      const u8arr = new Uint8Array(n);
+      while (n--) {
+        u8arr[n] = bstr.charCodeAt(n);
+      }
+      return new Blob([u8arr], { type: mime });
+    }
+
+    function dataURLtoArrayBuffer(dataUrl) {
+      const base64 = dataUrl.split(",")[1];
+      const binaryString = atob(base64);
+      const len = binaryString.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binaryString.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    window.addEventListener("beforeunload", () => {
+      createdBlobUrls.forEach((url) => URL.revokeObjectURL(url));
+    });
+
+    async function resolveUploadedDocument(paper) {
+      let rawSource = paper.fileDataUrl || paper.fileData || paper.fileUrl || null;
+      let fileName = paper.fileName || "";
+      let fileType = paper.fileType || "";
+      let fileSize = paper.fileSize || "";
+      let rawBlob = null;
+
+      if (!rawSource) {
+        const idbRecord = await loadFileFromIndexedDB(paper.id);
+        if (idbRecord && idbRecord.blob) {
+          rawBlob = idbRecord.blob;
+          fileName = fileName || idbRecord.name || "";
+          fileType = fileType || idbRecord.type || idbRecord.blob.type || "";
+        }
+      }
+
+      if (!rawSource && !rawBlob) {
+        return null;
+      }
+
+      const lowerName = fileName.toLowerCase();
+      const lowerSrc = (rawSource || "").toLowerCase();
+
+      const isPdf =
+        fileType.includes("pdf") ||
+        lowerName.endsWith(".pdf") ||
+        lowerSrc.startsWith("data:application/pdf");
+
+      const isDocx =
+        fileType.includes("wordprocessingml") ||
+        lowerName.endsWith(".docx") ||
+        lowerSrc.startsWith("data:application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+
+      const isDoc =
+        !isDocx &&
+        (fileType.includes("msword") ||
+          lowerName.endsWith(".doc") ||
+          lowerSrc.startsWith("data:application/msword"));
+
+      let blobObj = rawBlob;
+      let blobUrl = rawSource;
+
+      if (rawBlob) {
+        blobUrl = URL.createObjectURL(rawBlob);
+        createdBlobUrls.push(blobUrl);
+      } else if (rawSource && rawSource.startsWith("data:")) {
+        try {
+          blobObj = dataURLtoBlob(rawSource);
+          blobUrl = URL.createObjectURL(blobObj);
+          createdBlobUrls.push(blobUrl);
+        } catch (e) {}
+      }
+
+      const ext = isPdf ? "pdf" : isDocx ? "docx" : isDoc ? "doc" : "file";
+      const safeTitle = (paper.title || "Karya_Tulis_Limas")
+        .replace(/[^a-zA-Z0-9\s-_]/g, "")
+        .trim()
+        .replace(/\s+/g, "_")
+        .slice(0, 50);
+
+      return {
+        rawSource,
+        blobObj,
+        blobUrl,
+        fileName: fileName || `${safeTitle}.${ext}`,
+        fileSize,
+        formatLabel: isPdf ? "PDF" : isDocx ? "DOCX" : isDoc ? "DOC" : "DOKUMEN",
+        isPdf,
+        isDocx,
+        isDoc
+      };
+    }
+
+    // === 5. Generator Sitasi ===
+    function buildCitations(paper) {
+      const author = paper.authors || paper.author || "Tim Penulis LIMAS";
+      const year = paper.year || "2026";
+      const title = paper.title || "Karya Tulis Ilmiah UKMF LIMAS";
+      const inst = paper.institution || "UKMF LIMAS FISIP Universitas Jember";
+      const journal = paper.journal || "Portal Publikasi LIMAS";
+      const doi = paper.doi || "10.31227/kalis.2026";
+
+      return {
+        apa: `${author}. (${year}). ${title}. ${journal} — ${inst}. https://doi.org/${doi}`,
+        ieee: `${author}, "${title}," ${journal}, ${inst}, ${year}. doi: ${doi}.`,
+        bibtex: `@article{limas_${year}_${String(paper.id || "01").replace(/[^a-zA-Z0-9]/g, "")},\n  author  = {${author}},\n  title   = {${title}},\n  journal = {${journal}},\n  year    = {${year}},\n  note    = {${inst}},\n  doi     = {${doi}}\n}`
+      };
+    }
+
+    // === 6. Helper Header Terpadu ===
+    function buildUnifiedTopbarHtml() {
+      return `
+        <div class="reader-card-topbar">
+          <div class="reader-topbar-left">
+            <button type="button" id="hamburgerBtn" class="reader-hamburger" aria-label="Buka Menu Navigasi" aria-expanded="false">
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+            </button>
+
+            <a href="index.html" class="reader-brand">
+              <div class="brand-icon">
+                <img
+                  src="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg"
+                  alt="Logo UKM Limas FISIP Univ. Jember"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div>
+                <span class="reader-brand-name">Portal Publikasi LIMAS</span>
+                <span class="reader-brand-sub">Ruang Baca Karya Tulis Ilmiah</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="reader-topbar-actions">
+            <a href="publikasi.html" class="btn-header-ghost">&larr; Semua Publikasi</a>
+            <a href="unggah.html" class="btn-header-gold">+ Unggah Naskah</a>
+          </div>
+        </div>
+      `;
+    }
+
+    // === 7. Render Utama ===
+    async function renderReaderPage() {
+      const params = new URLSearchParams(window.location.search);
+      const paperId = params.get("id");
+      const allArticles = loadAllArticles();
+
+      const paper =
+        allArticles.find((item) => String(item.id) === String(paperId)) ||
+        allArticles[0];
+
+      const container = document.getElementById("readerMainContainer");
+      if (!paper) {
+        container.innerHTML = `
+          <section class="reader-unified-header">
+            ${buildUnifiedTopbarHtml()}
+            <div class="reader-hero-body" style="text-align:center; padding:42px 24px;">
+              <h1 class="article-main-title" style="margin-bottom:10px;">Naskah Tidak Ditemukan</h1>
+              <p style="color:rgba(244,241,234,0.82); margin:0 0 20px;">Karya tulis yang Anda cari tidak tersedia atau telah dihapus dari repositori.</p>
+              <a href="publikasi.html" class="btn-header-gold">Kembali ke Repositori Publikasi</a>
+            </div>
+          </section>
+        `;
+        document.getElementById("hamburgerBtn")?.addEventListener("click", openDrawer);
+        return;
+      }
+
+      const authorDisplay = paper.authors || paper.author || "Anggota UKMF LIMAS";
+      const shortCrumb = paper.title.length > 52 ? paper.title.slice(0, 52) + "..." : paper.title;
+      document.title = `${paper.title} — Portal Publikasi LIMAS`;
+
+      const docInfo = await resolveUploadedDocument(paper);
+      const citations = buildCitations(paper);
+      const keywords = Array.isArray(paper.keywords)
+        ? paper.keywords
+        : typeof paper.keywords === "string" && paper.keywords.trim()
+        ? paper.keywords.split(",").map((k) => k.trim())
+        : ["Kajian Sosial", "UKMF LIMAS"];
+
+      const keywordsHtml = keywords
+        .map((kw) => `<span class="keyword-tag">#${kw}</span>`)
+        .join("");
+
+      const statusClass =
+        paper.status === "pending"
+          ? "is-pending"
+          : "is-approved";
+      const statusText =
+        paper.status === "pending"
+          ? "Menunggu Kurasi Admin"
+          : paper.status === "rejected"
+          ? "Perlu Revisi"
+          : "Terbit & Terverifikasi";
+
+      // Susun bagian Document Viewer
+      let viewerToolbarHtml = "";
+      let viewerViewportHtml = "";
+
+      if (docInfo) {
+        viewerToolbarHtml = `
+          <div class="viewer-file-info">
+            <div class="viewer-file-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </div>
+            <div style="min-width:0;">
+              <p class="viewer-file-name" title="${docInfo.fileName}">${docInfo.fileName}</p>
+              <div class="viewer-file-meta">
+                <span class="viewer-format-pill">${docInfo.formatLabel}</span>
+                <span>Dokumen Karya Tulis Unggahan${docInfo.fileSize ? " • " + docInfo.fileSize : ""}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="viewer-actions">
+            <button type="button" id="toggleViewerBtn" class="btn-viewer-ghost">
+              Sembunyikan Pratinjau
+            </button>
+            <button type="button" id="fullscreenViewerBtn" class="btn-viewer-ghost">
+              Layar Penuh
+            </button>
+            <a href="${docInfo.blobUrl}" target="_blank" rel="noopener noreferrer" class="btn-viewer-ghost">
+              Buka Tab Baru &nearr;
+            </a>
+            <a href="${docInfo.blobUrl}" download="${docInfo.fileName}" class="btn-viewer-gold">
+              Unduh Dokumen
+            </a>
+          </div>
+        `;
+
+        if (docInfo.isPdf) {
+          viewerViewportHtml = `
+            <iframe
+              src="${docInfo.blobUrl}#toolbar=1&navpanes=0"
+              class="doc-pdf-frame"
+              title="Pratinjau PDF ${paper.title}"
+            ></iframe>
+          `;
+        } else if (docInfo.isDocx) {
+          viewerViewportHtml = `
+            <div class="doc-paper-scroll">
+              <div id="docxRenderedSheet" class="doc-a4-sheet">
+                <p style="text-align:center; color:var(--text-muted);">Memuat pratinjau dokumen Word (.docx)...</p>
+              </div>
+            </div>
+          `;
+        } else {
+          viewerViewportHtml = `
+            <div class="viewer-fallback-box">
+              <span class="badge">Format ${docInfo.formatLabel}</span>
+              <h4>Pratinjau Langsung Tidak Tersedia untuk Format .DOC Lama</h4>
+              <p>Browser hanya mendukung pratinjau langsung untuk berkas <strong>.PDF</strong> dan <strong>.DOCX</strong>. Silakan unduh dokumen <strong>${docInfo.fileName}</strong> untuk membukanya di aplikasi pengolah kata.</p>
+              <a href="${docInfo.blobUrl}" download="${docInfo.fileName}" class="btn btn-primary">
+                Unduh ${docInfo.fileName}
+              </a>
+            </div>
+          `;
+        }
+      } else {
+        viewerToolbarHtml = `
+          <div class="viewer-file-info">
+            <div class="viewer-file-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="viewer-file-name">${paper.fileName || "Lembar Baca Naskah Terarsip"}</p>
+              <div class="viewer-file-meta">
+                <span class="viewer-format-pill">ARSIP NASKAH</span>
+                <span>Ringkasan Metadata & Abstrak PPL UKMF LIMAS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="viewer-actions">
+            <button type="button" id="toggleViewerBtn" class="btn-viewer-ghost">
+              Sembunyikan Pratinjau
+            </button>
+            <button type="button" id="fullscreenViewerBtn" class="btn-viewer-ghost">
+              Layar Penuh
+            </button>
+            <button type="button" onclick="window.print()" class="btn-viewer-gold">
+              Cetak / Simpan PDF
+            </button>
+          </div>
+        `;
+
+        viewerViewportHtml = `
+          <div class="doc-paper-scroll">
+            <article class="doc-a4-sheet">
+              <div class="doc-a4-kop">
+                <strong>Unit Kegiatan Mahasiswa Fakultas — Lembaga Ilmiah Mahasiswa Sospol (UKMF LIMAS)</strong>
+                <span>Fakultas Ilmu Sosial dan Ilmu Politik • Universitas Jember</span>
+              </div>
+              <h2 class="doc-a4-title">${paper.title}</h2>
+              <div class="doc-a4-author">
+                <strong>${authorDisplay}</strong> &mdash; ${paper.institution || "FISIP Universitas Jember"} (${paper.year || "2026"})
+              </div>
+              <div class="doc-a4-abstract">
+                <strong>Abstrak:</strong> ${paper.abstract || "Ringkasan kajian ilmiah UKMF LIMAS."}
+              </div>
+              ${
+                paper.findings && paper.findings !== "-"
+                  ? `<h3>Ringkasan Temuan Utama</h3><p>${paper.findings}</p>`
+                  : ""
+              }
+            </article>
+          </div>
+        `;
+      }
+
+      const findingsSectionHtml =
+        paper.findings && paper.findings !== "-"
+          ? `
+        <section class="reader-section-card">
+          <h2 class="reader-section-title">Ringkasan Temuan Utama</h2>
+          <p class="abstract-text">${paper.findings}</p>
+        </section>
+      `
+          : "";
+
+      container.innerHTML = `
+        <!-- 1. KARTU TERPADU: HEADER NAVIGASI + JUDUL ARTIKEL + METADATA -->
+        <section class="reader-unified-header">
+          ${buildUnifiedTopbarHtml()}
+
+          <div class="reader-hero-body">
+            <nav class="reader-breadcrumb-inline" aria-label="Breadcrumb">
+              <a href="index.html">Beranda</a>
+              <span>/</span>
+              <a href="publikasi.html">Repositori Publikasi</a>
+              <span>/</span>
+              <span>${shortCrumb}</span>
+            </nav>
+
+            <div class="article-badges-row">
+              <span class="hero-pill-type">${paper.type || "KTI"}</span>
+              <span class="hero-pill-theme">${paper.theme || "Kajian Sosial"}</span>
+              <span class="hero-pill-status ${statusClass}">${statusText}</span>
+            </div>
+
+            <h1 class="article-main-title">${paper.title}</h1>
+          </div>
+
+          <div class="reader-meta-footer">
+            <div class="article-meta-grid">
+              <div>
+                <span class="meta-cell-label">Penulis</span>
+                <span class="meta-cell-value">${authorDisplay}</span>
+              </div>
+              <div>
+                <span class="meta-cell-label">Afiliasi / Institusi</span>
+                <span class="meta-cell-value">${paper.institution || "FISIP Universitas Jember"}</span>
+              </div>
+              <div>
+                <span class="meta-cell-label">Tahun & Repositori</span>
+                <span class="meta-cell-value">${paper.year || "2026"} • ${paper.journal || "PPLHub Limas"}</span>
+              </div>
+              <div>
+                <span class="meta-cell-label">Nomor DOI</span>
+                <span class="meta-cell-value">${paper.doi || "10.31227/kalis.2026"}</span>
+              </div>
+            </div>
+
+            <div class="article-keywords">
+              <span class="article-keywords-label">Kata Kunci:</span>
+              ${keywordsHtml}
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PANEL PRATINJAU DOKUMEN KARYA TULIS -->
+        <section id="documentViewerCard" class="document-viewer-card" aria-label="Pratinjau Dokumen Karya Tulis">
+          <div class="viewer-toolbar">
+            ${viewerToolbarHtml}
+          </div>
+          <div id="viewerViewport" class="viewer-viewport">
+            ${viewerViewportHtml}
+          </div>
+        </section>
+
+        <!-- 3. ABSTRAK PENELITIAN -->
+        <section class="reader-section-card">
+          <h2 class="reader-section-title">Abstrak Penelitian</h2>
+          <p class="abstract-text">${paper.abstract || "Tidak ada ringkasan abstrak yang dilampirkan."}</p>
+        </section>
+
+        <!-- 4. RINGKASAN TEMUAN UTAMA -->
+        ${findingsSectionHtml}
+
+        <!-- 5. GENERATOR SITASI OTOMATIS -->
+        <section class="reader-section-card">
+          <div class="cite-tabs-row">
+            <h2 class="reader-section-title" style="border:none; margin:0; padding:0;">Sitasi Karya Ini</h2>
+            <div class="cite-tabs-group">
+              <button type="button" class="cite-tab active" data-format="apa">APA 7th</button>
+              <button type="button" class="cite-tab" data-format="ieee">IEEE</button>
+              <button type="button" class="cite-tab" data-format="bibtex">BibTeX</button>
+              <button type="button" id="copyCitationBtn" class="btn btn-outline btn-xs">Salin Sitasi</button>
+            </div>
+          </div>
+          <div id="citationOutput" class="cite-output-box">${citations.apa}</div>
+        </section>
+      `;
+
+      // Pasang listener tombol hamburger di dalam kartu terpadu
+      document.getElementById("hamburgerBtn")?.addEventListener("click", openDrawer);
+
+      // Render .docx dengan mammoth.js jika file bertipe .docx
+      if (docInfo && docInfo.isDocx && window.mammoth) {
+        const targetSheet = document.getElementById("docxRenderedSheet");
+        if (targetSheet) {
+          try {
+            const arrayBuffer = docInfo.blobObj
+              ? await docInfo.blobObj.arrayBuffer()
+              : dataURLtoArrayBuffer(docInfo.rawSource);
+
+            const result = await window.mammoth.convertToHtml({ arrayBuffer });
+            targetSheet.innerHTML = `
+              <div class="doc-a4-kop">
+                <strong>Pratinjau Dokumen Unggahan (${docInfo.fileName})</strong>
+                <span>Portal Publikasi — UKMF LIMAS FISIP Universitas Jember</span>
+              </div>
+              ${result.value || "<p>Dokumen kosong.</p>"}
+            `;
+          } catch (err) {
+            targetSheet.innerHTML = `
+              <div style="text-align:center; padding:24px 0;">
+                <p>Gagal merender pratinjau otomatis berkas .docx ini.</p>
+                <a href="${docInfo.blobUrl}" download="${docInfo.fileName}" class="btn btn-primary btn-sm">Unduh Dokumen</a>
+              </div>
+            `;
+          }
+        }
+      }
+
+      // Kontrol Sembunyikan/Tampilkan Pratinjau & Layar Penuh
+      const viewerCard = document.getElementById("documentViewerCard");
+      const viewerViewport = document.getElementById("viewerViewport");
+      const toggleBtn = document.getElementById("toggleViewerBtn");
+      const fullscreenBtn = document.getElementById("fullscreenViewerBtn");
+
+      if (toggleBtn && viewerViewport) {
+        toggleBtn.addEventListener("click", () => {
+          const isHidden = viewerViewport.classList.toggle("hidden");
+          toggleBtn.textContent = isHidden ? "Tampilkan Pratinjau" : "Sembunyikan Pratinjau";
+        });
+      }
+
+      if (fullscreenBtn && viewerCard) {
+        fullscreenBtn.addEventListener("click", () => {
+          viewerViewport.classList.remove("hidden");
+          if (toggleBtn) toggleBtn.textContent = "Sembunyikan Pratinjau";
+          const isFs = viewerCard.classList.toggle("is-fullscreen");
+          fullscreenBtn.textContent = isFs ? "Keluar Layar Penuh" : "Layar Penuh";
+          document.body.style.overflow = isFs ? "hidden" : "";
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && viewerCard.classList.contains("is-fullscreen")) {
+            viewerCard.classList.remove("is-fullscreen");
+            fullscreenBtn.textContent = "Layar Penuh";
+            document.body.style.overflow = "";
+          }
+        });
+      }
+
+      // Kontrol Tab Sitasi & Salin
+      const citationOutput = document.getElementById("citationOutput");
+      const copyCitationBtn = document.getElementById("copyCitationBtn");
+      document.querySelectorAll(".cite-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".cite-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          const fmt = tab.dataset.format;
+          citationOutput.textContent = citations[fmt] || citations.apa;
+        });
+      });
+
+      if (copyCitationBtn) {
+        copyCitationBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(citationOutput.textContent);
+            copyCitationBtn.textContent = "Tersalin!";
+            setTimeout(() => {
+              copyCitationBtn.textContent = "Salin Sitasi";
+            }, 1800);
+          } catch (e) {}
+        });
+      }
+    }
+
+    renderReaderPage();
+  </script>
+  <script src="cursor-effects.js"></script>
+  <script src="bantuan.js"></script>
+</body>
+</html>

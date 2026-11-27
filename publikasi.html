@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <script type="module" src="firebase-sync.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Publikasi Limas</title>
+  <link rel="icon" type="image/jpeg" href="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    :root {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --teal-glow: #14b8a6;
+    }
+
+    body {
+      background-color: #f4f7fb;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 35%, rgba(15, 118, 110, 0.05) 0px, transparent 50%),
+        radial-gradient(at 20% 90%, rgba(30, 58, 138, 0.04) 0px, transparent 50%);
+      overflow-x: hidden;
+    }
+
+    /* Bilah Progres Scroll di Paling Atas */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #14b8a6, #f59e0b);
+      z-index: 350;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 10px rgba(20, 184, 166, 0.5);
+    }
+
+    /* === Peningkatan Drawer Navigasi Samping (Hamburger) === */
+    .sidebar-backdrop {
+      backdrop-filter: blur(5px);
+      background: rgba(9, 17, 36, 0.52);
+      transition: opacity 0.35s var(--ease-out-expo);
+    }
+
+    .side-tab {
+      transition: transform 0.42s var(--ease-out-expo);
+      border-right: 1px solid rgba(226, 232, 240, 0.85);
+      box-shadow: 20px 0 50px rgba(15, 23, 42, 0.22);
+    }
+
+    .side-tab .side-nav-item,
+    .side-tab .side-cat-item {
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    .side-tab .side-nav-item:hover,
+    .side-tab .side-cat-item:hover {
+      transform: translateX(4px);
+    }
+
+    /* === Hero Repositori Publikasi Modern === */
+    .pub-main-wrap {
+      padding: 26px 0 56px;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #091124 0%, #152b69 54%, #0f4c5c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 26px 32px 32px;
+      margin-bottom: 26px;
+      color: #ffffff;
+      box-shadow:
+        0 24px 48px -14px rgba(15, 23, 42, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      animation: heroCardEnter 0.75s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes heroCardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse at 75% 25%, black 20%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at 75% 25%, black 20%, transparent 78%);
+      pointer-events: none;
+    }
+
+    .pub-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(50px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .pub-orb-1 {
+      width: 280px;
+      height: 280px;
+      top: -85px;
+      right: -45px;
+      background: rgba(56, 189, 248, 0.22);
+      animation: floatPubOrb 9s ease-in-out infinite alternate;
+    }
+
+    .pub-orb-2 {
+      width: 220px;
+      height: 220px;
+      bottom: -80px;
+      left: 12%;
+      background: rgba(20, 184, 166, 0.2);
+      animation: floatPubOrb 11s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatPubOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-24px, 18px) scale(1.12); }
+    }
+
+    .pub-topbar,
+    .pub-hero-grid,
+    .pub-search-area {
+      position: relative;
+      z-index: 2;
+    }
+
+    .pub-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .pub-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pub-hamburger {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.28s var(--ease-out-expo);
+    }
+
+    .pub-hamburger span {
+      display: block;
+      width: 19px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+      transition: transform 0.25s ease;
+    }
+
+    .pub-hamburger:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .pub-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .pub-brand .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 3px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .pub-brand:hover .brand-icon {
+      transform: scale(1.07) rotate(-2deg);
+    }
+
+    .pub-brand .brand-title {
+      color: #ffffff;
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    .pub-brand .brand-subtitle {
+      color: rgba(219, 234, 254, 0.85);
+      font-size: 0.8rem;
+      margin: 0;
+    }
+
+    .pub-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      text-decoration: none;
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    .btn-hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .btn-hero-white {
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(9, 17, 36, 0.22);
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    .btn-hero-white:hover {
+      background: #f8fafc;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(9, 17, 36, 0.3);
+    }
+
+    .pub-hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .pub-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e0f2fe;
+      margin-bottom: 10px;
+    }
+
+    .pub-hero-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulseGreenDot 2.2s infinite;
+    }
+
+    @keyframes pulseGreenDot {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .pub-hero-heading {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      line-height: 1.28;
+      margin: 0 0 8px;
+      background: linear-gradient(180deg, #ffffff 25%, #dbeafe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .pub-hero-desc {
+      font-size: 0.93rem;
+      color: rgba(241, 245, 249, 0.86);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Kartu Statistik Glassmorphism */
+    .pub-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .pub-stat-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      transition: transform 0.3s var(--ease-out-expo), background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .pub-stat-box:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    .pub-stat-box strong {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .pub-stat-box span {
+      font-size: 0.76rem;
+      color: rgba(219, 234, 254, 0.88);
+    }
+
+    /* Bilah Pencarian & Chip Tema */
+    .pub-search-bar {
+      display: flex;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      padding: 7px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px -8px rgba(9, 17, 36, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .pub-search-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 12px;
+    }
+
+    .pub-search-input-wrap svg {
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    .pub-search-input-wrap input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 0.94rem;
+      color: #0f172a;
+      font-family: inherit;
+      padding: 8px 4px;
+    }
+
+    .pub-search-input-wrap input:focus {
+      outline: none;
+    }
+
+    .pub-theme-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pub-theme-label {
+      font-size: 0.8rem;
+      color: rgba(219, 234, 254, 0.85);
+      font-weight: 500;
+      margin-right: 2px;
+    }
+
+    .theme-chip {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    .theme-chip:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .theme-chip.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(9, 17, 36, 0.25);
+    }
+
+    /* === Toolbar Filter & Sortir === */
+    .pub-control-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.05);
+    }
+
+    .pub-control-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pub-view-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .pub-result-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+      margin: 0;
+    }
+
+    .pub-control-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pub-select {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #1e293b;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .pub-select:hover,
+    .pub-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    /* === Peningkatan Kartu Karya Tulis Ilmiah === */
+    #articlesGrid {
+      display: grid;
+      gap: 18px;
+    }
+
+    #articlesGrid .article-card:not(.skeleton-card) {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: 0 6px 24px -6px rgba(15, 23, 42, 0.05);
+      opacity: 0;
+      transform: translateY(16px);
+      animation: articleCardReveal 0.55s var(--ease-out-expo) forwards;
+      transition:
+        transform 0.35s var(--ease-out-expo),
+        box-shadow 0.35s var(--ease-out-expo),
+        border-color 0.3s ease;
+    }
+
+    #articlesGrid .article-card:not(.skeleton-card):nth-child(1) { animation-delay: 0.03s; }
+    #articlesGrid .article-card:not(.skeleton-card):nth-child(2) { animation-delay: 0.09s; }
+    #articlesGrid .article-card:not(.skeleton-card):nth-child(3) { animation-delay: 0.15s; }
+    #articlesGrid .article-card:not(.skeleton-card):nth-child(4) { animation-delay: 0.21s; }
+    #articlesGrid .article-card:not(.skeleton-card):nth-child(5) { animation-delay: 0.27s; }
+    #articlesGrid .article-card:not(.skeleton-card):nth-child(n+6) { animation-delay: 0.32s; }
+
+    @keyframes articleCardReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #articlesGrid .article-card:not(.skeleton-card)::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--primary), var(--teal-glow));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.38s var(--ease-out-expo);
+      z-index: 2;
+    }
+
+    #articlesGrid .article-card:not(.skeleton-card)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(30, 58, 138, 0.045),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    #articlesGrid .article-card:not(.skeleton-card):hover {
+      transform: translateY(-5px);
+      border-color: rgba(147, 197, 253, 0.9);
+      box-shadow: 0 20px 38px -12px rgba(15, 23, 42, 0.11);
+    }
+
+    #articlesGrid .article-card:not(.skeleton-card):hover::before {
+      transform: scaleX(1);
+    }
+
+    #articlesGrid .article-card:not(.skeleton-card):hover::after {
+      opacity: 1;
+    }
+
+    #articlesGrid .article-title {
+      transition: color 0.2s ease;
+    }
+
+    #articlesGrid .article-card:not(.skeleton-card):hover .article-title {
+      color: #1d4ed8;
+    }
+
+    #articlesGrid .read-btn {
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    #articlesGrid .read-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      transform: translateX(2px);
+    }
+
+    #articlesGrid .skeleton-card {
+      border-radius: 16px;
+      padding: 24px 26px;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+    }
+
+    /* Modal Persetujuan Admin */
+    .modal-backdrop {
+      backdrop-filter: blur(5px);
+      background: rgba(9, 17, 36, 0.55);
+    }
+
+    .modal-card {
+      border-radius: 18px;
+      animation: modalPopIn 0.35s var(--ease-out-expo);
+    }
+
+    @keyframes modalPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .pub-hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        padding: 20px 18px 24px;
+      }
+      .pub-hero-heading {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bilah Progres Scroll -->
+  <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Backdrop Gelap Blur saat Drawer Hamburger Dibuka -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+  <!-- Panel Navigasi Geser (Drawer Hamburger) -->
+  <aside id="appSidebar" class="side-tab" aria-label="Menu Navigasi & Filter Repositori">
+    <div class="drawer-header">
+      <a href="index.html" class="brand" style="text-decoration: none;">
+        <div class="brand-icon">
+          <img
+            src="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg"
+            alt="Logo UKM Limas FISIP Univ. Jember"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div>
+          <span class="brand-title" style="font-size: 1.1rem; display: block;">Portal Publikasi LIMAS</span>
+        </div>
+      </a>
+      <button type="button" id="closeSidebarBtn" class="drawer-close-btn" aria-label="Tutup Menu">&times;</button>
+    </div>
+
+    <!-- Kartu Profil Pengguna -->
+    <div class="side-profile-card">
+      <div class="side-profile-top">
+        <div id="sideProfileAvatar" class="side-avatar">TM</div>
+        <div class="side-profile-meta">
+          <strong id="sideProfileName" class="side-profile-name">Pengunjung Tamu</strong>
+          <span id="sideProfileRole" class="side-role-pill">Belum Masuk</span>
+        </div>
+      </div>
+      <p id="sideProfileInst" class="side-profile-inst">
+        Masuk untuk mengunggah karya tulis ilmiah.
+      </p>
+      <a href="profil.html" id="sideEditProfileBtn" class="btn btn-primary btn-xs hidden" style="width:100%; margin-bottom:6px; text-decoration:none;">
+        Edit Profil
+      </a>
+      <button type="button" id="sideAuthBtn" class="btn btn-outline btn-xs" style="width:100%;">
+        Masuk / Daftar Akun
+      </button>
+      <button type="button" id="sideAdminBtn" class="btn btn-primary btn-xs hidden" style="width:100%; margin-top:6px;">
+        Antrean Persetujuan (<span id="sidePendingCount">0</span>)
+      </button>
+    </div>
+
+    <!-- Menu Utama Drawer -->
+    <nav class="side-menu-card">
+      <a href="index.html" class="side-nav-item" style="text-decoration: none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+        </svg>
+        <span>Profil UKMF Limas</span>
+      </a>
+
+      <button type="button" id="navHomeBtn" class="side-nav-item active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Semua Publikasi</span>
+      </button>
+
+      <button type="button" id="navMyArticlesBtn" class="side-nav-item hidden">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        <span>Karya Tulis Saya (<span id="myArticlesCountBadge">0</span>)</span>
+      </button>
+
+      <a href="unggah.html" class="side-nav-item" style="text-decoration: none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Unggah Naskah</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Konten Utama Halaman Publikasi -->
+  <main class="pub-main-wrap">
+    <div class="container">
+
+      <!-- 1. Hero Header & Pencarian -->
+      <section class="hero-card">
+        <div class="pub-orb pub-orb-1" aria-hidden="true"></div>
+        <div class="pub-orb pub-orb-2" aria-hidden="true"></div>
+
+        <!-- Bar Atas Navigasi -->
+        <div class="pub-topbar">
+          <div class="pub-topbar-left">
+            <button type="button" id="mobileSideToggle" class="pub-hamburger" aria-label="Buka Menu Navigasi">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <a href="index.html" class="pub-brand">
+              <div class="brand-icon">
+                <img
+                  src="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg"
+                  alt="Logo UKM Limas FISIP Univ. Jember"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div>
+                <h1 class="brand-title">Portal Publikasi LIMAS</h1>
+                <p class="brand-subtitle">Profil & Karya Tulis Ilmiah Limas</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="pub-topbar-actions">
+            <a href="index.html" class="btn btn-hero-ghost btn-sm">
+              Profil UKMF LIMAS
+            </a>
+            <a href="unggah.html" class="btn btn-hero-white btn-sm">
+              + Unggah Naskah
+            </a>
+          </div>
+        </div>
+
+        <!-- Judul & Ringkasan Statistik -->
+        <div class="pub-hero-grid">
+          <div>
+            <span class="pub-hero-pill">Open Access • Sitasi Otomatis APA, IEEE & BibTeX</span>
+            <h2 class="pub-hero-heading">Repositori Karya Tulis Ilmiah</h2>
+            <p class="pub-hero-desc">
+              Telusuri kumpulan esai, jurnal penelitian, dan artikel ilmiah terverifikasi dari anggota dan kontributor UKMF LIMAS FISIP Universitas Jember.
+            </p>
+          </div>
+
+          <div class="pub-stats-grid">
+            <div class="pub-stat-box">
+              <strong id="statArticles">0</strong>
+              <span>Naskah Terbit</span>
+            </div>
+            <div class="pub-stat-box">
+              <strong id="statCitations">0</strong>
+              <span>Total Sitasi</span>
+            </div>
+            <div class="pub-stat-box">
+              <strong id="statDownloads">0</strong>
+              <span>Total Unduhan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Pencarian & Chip Tema Cepat -->
+        <div class="pub-search-area">
+          <div class="pub-search-bar">
+            <div class="pub-search-input-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="text"
+                id="searchInput"
+                name="searchInput"
+                placeholder="Cari judul karya, nama penulis, institusi, atau kata kunci..."
+                autocomplete="off"
+              />
+            </div>
+            <button type="button" id="resetFilterBtn" class="btn btn-outline btn-sm">
+              Reset Filter
+            </button>
+          </div>
+
+          <div class="pub-theme-row">
+            <span class="pub-theme-label">Tema Populer:</span>
+            <button type="button" class="theme-chip" data-theme="Tata Kelola Digital">Tata Kelola Digital</button>
+            <button type="button" class="theme-chip" data-theme="Hukum">Hukum</button>
+            <button type="button" class="theme-chip" data-theme="Ekonomi">Ekonomi & UMKM</button>
+            <button type="button" class="theme-chip" data-theme="Ketahanan Pangan">Ketahanan Pangan</button>
+            <button type="button" class="theme-chip" data-theme="Lingkungan">Lingkungan</button>
+            <button type="button" class="theme-chip" data-theme="Demokrasi">Demokrasi</button>
+            <button type="button" class="theme-chip" data-theme="AI & Pendidikan">Etika AI</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Bilah Kontrol Tab, Jumlah Hasil & Filter Tema -->
+      <section class="pub-control-bar" aria-label="Filter dan Pengurutan Publikasi">
+        <div class="pub-control-left">
+          <div class="pub-view-tabs">
+            <button type="button" id="tabAllPublikasiBtn" class="btn btn-primary btn-xs">
+              Semua Publikasi
+            </button>
+            <button type="button" id="tabMinePublikasiBtn" class="btn btn-outline btn-xs hidden">
+              Karya Saya
+            </button>
+          </div>
+          <p id="resultCount" class="pub-result-text">Memuat daftar Karya Tulis...</p>
+        </div>
+
+        <div class="pub-control-right">
+          <select id="categoryFilter" name="categoryFilter" class="pub-select" aria-label="Jenis karya tulis">
+            <option value="all">Semua Karya Tulis</option>
+            <option value="Essai">Essai</option>
+            <option value="Opini">Opini</option>
+            <option value="KTI">KTI</option>
+          </select>
+
+          <select id="sortFilter" name="sortFilter" class="pub-select" aria-label="Tema Kajian">
+            <option value="All">Semua Tema Kajian</option>
+            <option value="Tata Kelola Digital">Tata Kelola Digital & SPBE</option>
+            <option value="Hukum">Hukum & Tata Negara</option>
+            <option value="Ekonomi">Ekonomi Kreatif & UMKM</option>
+            <option value="Ketahanan Pangan">Ketahanan Pangan & Agrikultur</option>
+            <option value="Lingkungan">Lingkungan & Ekonomi Hijau</option>
+            <option value="Demokrasi">Ruang Sipil & Demokrasi</option>
+            <option value="Kebijakan Sosial">Kebijakan Sosial & Inklusi</option>
+            <option value="Kesehatan">Kesehatan Masyarakat</option>
+            <option value="Diplomasi">Diplomasi & Isu Global</option>
+            <option value="AI & Pendidikan">Etika AI & Pendidikan</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- 3. Daftar Kartu Karya Ilmiah (Skeleton Loading + Hasil Render) -->
+      <section id="articlesGrid" aria-live="polite"></section>
+
+    </div>
+  </main>
+
+  <!-- Modal Persetujuan Admin -->
+  <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card modal-large">
+      <div class="modal-header">
+        <div>
+          <span class="badge">Panel Kurator Limas</span>
+          <h3 id="adminModalTitle" style="font-family: var(--font-serif); margin-top: 6px;">
+            Antrean Persetujuan Naskah
+          </h3>
+        </div>
+        <button type="button" id="closeAdminModal" class="close-btn" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="pendingListContainer" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast -->
+  <div id="toastNotification" class="toast hidden"></div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 PPLHub — Portal Publikasi Karya Tulis Ilmiah Limas FISIP Univ. Jember.</p>
+    </div>
+  </footer>
+
+  <!-- Skrip Utama Repositori & Efek Kursor RGB -->
+  <script src="script.js"></script>
+  <script src="cursor-effects.js"></script>
+  <script>
+    // Peningkatan Visual & Sinkronisasi Filter Tema Dropdown
+    (function () {
+      const progressBar = document.getElementById("scrollProgressBar");
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!progressBar) return;
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+          progressBar.style.width = `${pct}%`;
+        },
+        { passive: true }
+      );
+
+      // Efek sorot kursor dinamis untuk setiap kartu artikel yang dirender oleh script.js
+      const grid = document.getElementById("articlesGrid");
+      if (grid) {
+        grid.addEventListener("mousemove", (e) => {
+          const card = e.target.closest(".article-card:not(.skeleton-card)");
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+        });
+      }
+
+      // Sinkronkan pilihan dropdown #sortFilter dengan filter tema pada kartu
+      const themeSelect = document.getElementById("sortFilter");
+      const searchInput = document.getElementById("searchInput");
+      const resetBtn = document.getElementById("resetFilterBtn");
+      const themeChips = document.querySelectorAll(".theme-chip");
+
+      const THEME_ALIASES = {
+        "Tata Kelola Digital": ["tata kelola digital", "spbe", "digital", "politik", "pemerintahan"],
+        "Hukum": ["hukum", "tata negara", "regulasi", "konstitusi"],
+        "Ekonomi": ["ekonomi", "umkm", "kreatif", "bisnis"],
+        "Ketahanan Pangan": ["ketahanan pangan", "agrikultur", "pangan", "pertanian"],
+        "Lingkungan": ["lingkungan", "ekonomi hijau", "pesisir", "sampah", "energi"],
+        "Demokrasi": ["demokrasi", "ruang sipil", "media sosial", "politik"],
+        "Kebijakan Sosial": ["kebijakan sosial", "inklusi", "rentan", "disabilitas", "sosial"],
+        "Kesehatan": ["kesehatan", "masyarakat", "medis"],
+        "Diplomasi": ["diplomasi", "isu global", "paradiplomacy", "hubungan internasional"],
+        "AI & Pendidikan": ["ai", "kecerdasan buatan", "pendidikan", "akademik"]
+      };
+
+      function applyThemeDropdownFilter() {
+        if (!themeSelect || !grid) return;
+        const selectedTheme = themeSelect.value;
+
+        themeChips.forEach((chip) => {
+          chip.classList.toggle("active", chip.dataset.theme === selectedTheme);
+        });
+
+        const cards = grid.querySelectorAll(".article-card:not(.skeleton-card)");
+        if (cards.length === 0) return;
+
+        let visibleCount = 0;
+        const keywords = THEME_ALIASES[selectedTheme] || [selectedTheme.toLowerCase()];
+
+        cards.forEach((card) => {
+          if (!selectedTheme || selectedTheme === "All") {
+            card.style.display = "";
+            visibleCount += 1;
+            return;
+          }
+
+          const cardText = (card.textContent || "").toLowerCase();
+          const matched = keywords.some((kw) => cardText.includes(kw));
+          card.style.display = matched ? "" : "none";
+          if (matched) visibleCount += 1;
+        });
+
+        const resultCountEl = document.getElementById("resultCount");
+        if (resultCountEl && selectedTheme && selectedTheme !== "All") {
+          resultCountEl.textContent = `Menampilkan ${visibleCount} karya untuk tema "${selectedTheme}"`;
+        }
+      }
+
+      if (themeSelect) {
+        themeSelect.addEventListener("change", () => {
+          setTimeout(applyThemeDropdownFilter, 30);
+        });
+      }
+
+      themeChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          if (!themeSelect) return;
+          const nextVal = themeSelect.value === chip.dataset.theme ? "All" : chip.dataset.theme;
+          themeSelect.value = nextVal;
+          setTimeout(applyThemeDropdownFilter, 30);
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          if (themeSelect) themeSelect.value = "All";
+          themeChips.forEach((c) => c.classList.remove("active"));
+          setTimeout(applyThemeDropdownFilter, 50);
+        });
+      }
+
+      if (grid) {
+        const observer = new MutationObserver(() => {
+          if (themeSelect && themeSelect.value !== "All") {
+            applyThemeDropdownFilter();
+          }
+        });
+        observer.observe(grid, { childList: true });
+      }
+    })();
+  </script>
+  <script src="bantuan.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const authorFilter = params.get("penulis");
+      if (!authorFilter) return;
+
+      const searchInput = document.querySelector('#searchInput, input[type="search"], input[placeholder*="Cari"]');
+      if (searchInput) {
+        searchInput.value = authorFilter;
+        searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+  </script>
+  <script>
+  (function () {
+    const catSelect = document.getElementById("categoryFilter");
+    const grid = document.getElementById("articlesGrid");
+    if (!catSelect || !grid) return;
+
+    const CATEGORY_ALIASES = {
+      "KTI": ["kti", "karya tulis ilmiah", "artikel ilmiah", "jurnal"],
+      "Essai": ["essai", "esai", "essay"],
+      "Opini": ["opini", "artikel opini", "kolom"]
+    };
+
+    function syncCategoryAliasFilter() {
+      const selected = catSelect.value;
+      if (!selected || selected === "all") return;
+
+      const cards = grid.querySelectorAll(".article-card:not(.skeleton-card)");
+      const aliases = CATEGORY_ALIASES[selected] || [selected.toLowerCase()];
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const text = (card.textContent || "").toLowerCase();
+        const isMatch = aliases.some((alias) => text.includes(alias));
+        if (isMatch) {
+          card.style.display = "";
+          visibleCount += 1;
+        }
+      });
+
+      const resultCountEl = document.getElementById("resultCount");
+      if (resultCountEl && visibleCount > 0) {
+        resultCountEl.textContent = `Menampilkan ${visibleCount} karya untuk kategori "${selected}"`;
+      }
+    }
+
+    catSelect.addEventListener("change", () => {
+      setTimeout(syncCategoryAliasFilter, 40);
+    });
+  })();
+</script>
+<script src="tier-system.js"></script>
+  <script>
+    window.KalisTierSystem = window.KalisTierSystem || {};
+    if (typeof window.KalisTierSystem.renderTierWidgetHtml !== "function") {
+      window.KalisTierSystem.renderTierWidgetHtml = function (stats) {
+        const tierObj = stats && stats.tier;
+        const tierLabel = tierObj && tierObj.name
+          ? `${tierObj.badgeIcon || "🏅"} ${tierObj.name}`
+          : (stats && (stats.tierName || stats.tier)) || "Penulis Pemula";
+        const points = (stats && typeof stats.points === "number") ? stats.points : 0;
+        return `<div class="kalis-tier-box" style="margin-top:8px;padding:6px 10px;border-radius:8px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.25);font-size:12px;">
+                  <strong>${tierLabel}</strong> • ${points} Poin
+                </div>`;
+      };
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!window.KalisTierSystem || typeof window.KalisTierSystem.syncCurrentUserTier !== "function") return;
+      const stats = window.KalisTierSystem.syncCurrentUserTier();
+      if (!stats) return;
+
+      const instEl = document.getElementById("sideProfileInst");
+      if (instEl && !document.querySelector(".kalis-tier-box")) {
+        instEl.insertAdjacentHTML("afterend", window.KalisTierSystem.renderTierWidgetHtml(stats));
+      }
+    });
+  </script>
+  <!-- === MODUL TINJAU ISI & DOKUMEN LENGKAP UNTUK ADMIN === -->
+<style>
+  .admin-review-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 17, 36, 0.72);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1200;
+  }
+  .admin-review-overlay.hidden {
+    display: none;
+  }
+  .admin-review-box {
+    width: 100%;
+    max-width: 960px;
+    max-height: 92vh;
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.45);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .admin-review-head {
+    padding: 18px 24px;
+    background: linear-gradient(135deg, #091124 0%, #152b69 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .admin-review-body {
+    padding: 20px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #f8fafc;
+  }
+  .admin-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    background: #ffffff;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.85rem;
+  }
+  .admin-meta-grid div strong {
+    display: block;
+    color: #64748b;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .admin-text-box {
+    background: #ffffff;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #1e293b;
+  }
+  .admin-doc-viewer {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .admin-doc-toolbar {
+    padding: 10px 16px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.84rem;
+  }
+  .admin-pdf-frame {
+    width: 100%;
+    height: 460px;
+    border: none;
+    display: block;
+    background: #334155;
+  }
+  .admin-review-foot {
+    padding: 14px 24px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+</style>
+
+<div id="adminFullReviewModal" class="admin-review-overlay hidden" role="dialog" aria-modal="true">
+  <div class="admin-review-box">
+    <div class="admin-review-head">
+      <div>
+        <span style="display:inline-block;font-size:0.72rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,0.16);color:#bae6fd;margin-bottom:6px;">
+          Pemeriksaan Lengkap Kurator Admin
+        </span>
+        <h3 id="revTitle" style="margin:0;font-family:var(--font-serif);font-size:1.22rem;line-height:1.35;">Judul Naskah</h3>
+      </div>
+      <button type="button" id="closeFullReviewBtn" class="close-btn" style="color:#fff;font-size:1.5rem;" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div class="admin-review-body">
+      <div class="admin-meta-grid" id="revMetaGrid"></div>
+
+      <div class="admin-text-box">
+        <strong style="display:block;color:#0f172a;margin-bottom:6px;">Abstrak Penelitian:</strong>
+        <p id="revAbstract" style="margin:0;white-space:pre-line;"></p>
+      </div>
+
+      <div class="admin-text-box">
+        <strong style="display:block;color:#0f172a;margin-bottom:6px;">Ringkasan Temuan Utama:</strong>
+        <p id="revFindings" style="margin:0;white-space:pre-line;"></p>
+      </div>
+
+      <div class="admin-doc-viewer">
+        <div class="admin-doc-toolbar">
+          <span id="revFileLabel" style="font-weight:600;color:#0f172a;">📄 Dokumen Naskah</span>
+          <div style="display:flex;gap:8px;">
+            <a id="revOpenTabBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-xs" style="text-decoration:none;">
+              Buka di Tab Baru
+            </a>
+            <a id="revDownloadBtn" href="#" download class="btn btn-primary btn-xs" style="text-decoration:none;">
+              ⬇️ Unduh Dokumen
+            </a>
+          </div>
+        </div>
+        <div id="revDocContent"></div>
+      </div>
+    </div>
+
+    <div class="admin-review-foot">
+      <button type="button" id="revCloseFooterBtn" class="btn btn-outline btn-sm">Tutup Pratinjau</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const pendingContainer = document.getElementById("pendingListContainer");
+    const reviewModal = document.getElementById("adminFullReviewModal");
+    const closeTopBtn = document.getElementById("closeFullReviewBtn");
+    const closeFootBtn = document.getElementById("revCloseFooterBtn");
+
+    if (!pendingContainer || !reviewModal) return;
+
+    function getAllArticles() {
+      try {
+        const raw = localStorage.getItem("kalis_articles_v1") || sessionStorage.getItem("kalis_articles_v1");
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    // Ambil blob file dari IndexedDB jika file > 3.5 MB tidak disimpan di localStorage
+    function getBlobFromIndexedDB(articleId) {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        try {
+          const req = indexedDB.open("KalisFilesDB", 1);
+          req.onsuccess = (ev) => {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains("documents")) return resolve(null);
+            const tx = db.transaction("documents", "readonly");
+            const getReq = tx.objectStore("documents").get(String(articleId));
+            getReq.onsuccess = () => resolve(getReq.result || null);
+            getReq.onerror = () => resolve(null);
+          };
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function openFullReview(articleId) {
+      const articles = getAllArticles();
+      const art = articles.find((a) => String(a.id) === String(articleId));
+      if (!art) {
+        alert("Data naskah tidak ditemukan.");
+        return;
+      }
+
+      document.getElementById("revTitle").textContent = art.title || "(Tanpa Judul)";
+      document.getElementById("revAbstract").textContent = art.abstract || "-";
+      document.getElementById("revFindings").textContent = art.findings || "-";
+
+      const keywordsText = Array.isArray(art.keywords) ? art.keywords.join(", ") : (art.keywords || "-");
+      document.getElementById("revMetaGrid").innerHTML = `
+        <div><strong>Penulis</strong><span>${art.authors || "-"}</span></div>
+        <div><strong>Institusi</strong><span>${art.institution || "-"}</span></div>
+        <div><strong>Pengunggah (Email)</strong><span>${art.uploadedBy || "-"}</span></div>
+        <div><strong>Jenis & Tahun</strong><span>${art.type || "-"} (${art.year || "-"})</span></div>
+        <div><strong>Tema / Kategori</strong><span>${art.theme || art.category || "-"}</span></div>
+        <div><strong>Kata Kunci</strong><span>${keywordsText}</span></div>
+      `;
+
+      const fileName = art.fileName || "naskah-limas.pdf";
+      const fileSize = art.fileSize ? ` (${art.fileSize})` : "";
+      document.getElementById("revFileLabel").textContent = `📄 ${fileName}${fileSize}`;
+
+      const docContent = document.getElementById("revDocContent");
+      const downloadBtn = document.getElementById("revDownloadBtn");
+      const openTabBtn = document.getElementById("revOpenTabBtn");
+
+      let fileUrl = art.fileDataUrl || null;
+      let fileType = art.fileType || "";
+
+      if (!fileUrl) {
+        const idbRecord = await getBlobFromIndexedDB(art.id);
+        if (idbRecord && idbRecord.blob) {
+          fileUrl = URL.createObjectURL(idbRecord.blob);
+          fileType = idbRecord.type || fileType;
+        }
+      }
+
+      if (fileUrl) {
+        downloadBtn.href = fileUrl;
+        downloadBtn.setAttribute("download", fileName);
+        openTabBtn.href = fileUrl;
+        downloadBtn.style.display = "inline-flex";
+        openTabBtn.style.display = "inline-flex";
+
+        const isPdf = fileType.includes("pdf") || fileName.toLowerCase().endsWith(".pdf");
+        if (isPdf) {
+          docContent.innerHTML = `<iframe class="admin-pdf-frame" src="${fileUrl}" title="Pratinjau Dokumen PDF"></iframe>`;
+        } else {
+          docContent.innerHTML = `
+            <div style="padding:28px 20px;text-align:center;color:#334155;">
+              <p style="margin:0 0 8px;font-weight:600;">Format dokumen Word (${fileName}) siap diperiksa.</p>
+              <p style="margin:0;font-size:0.84rem;color:#64748b;">Klik tombol <strong>Unduh Dokumen</strong> di kanan atas kotak ini untuk membuka seluruh isi naskah di Microsoft Word / Google Docs.</p>
+            </div>
+          `;
+        }
+      } else {
+        downloadBtn.style.display = "none";
+        openTabBtn.style.display = "none";
+        docContent.innerHTML = `
+          <div style="padding:24px;text-align:center;color:#991b1b;background:#fef2f2;font-size:0.86rem;">
+            Lampiran file tidak ditemukan (kemungkinan ukuran PDF melebihi 700 KB saat diunggah ke cloud). Silakan periksa abstrak & metadata di atas atau minta penulis mengunggah versi terkompresi.
+          </div>
+        `;
+      }
+
+      reviewModal.classList.remove("hidden");
+    }
+
+    function injectReviewButtons() {
+      const pendingArticles = getAllArticles().filter((a) => a.status === "pending");
+      if (pendingArticles.length === 0) return;
+
+      // Cari setiap kartu/baris item di dalam modal antrean persetujuan
+      const items = pendingContainer.children;
+      Array.from(items).forEach((itemEl, idx) => {
+        if (itemEl.querySelector(".btn-admin-full-review")) return;
+
+        // Cocokkan artikel berdasarkan judul di dalam teks item atau urutan indeks
+        const itemText = itemEl.textContent || "";
+        const matched =
+          pendingArticles.find((a) => a.title && itemText.includes(a.title)) ||
+          pendingArticles[idx];
+
+        if (!matched) return;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-outline btn-xs btn-admin-full-review";
+        btn.style.marginRight = "6px";
+        btn.style.borderColor = "#1d4ed8";
+        btn.style.color = "#1d4ed8";
+        btn.style.fontWeight = "600";
+        btn.textContent = "👁️ Tinjau Isi & File Lengkap";
+        btn.addEventListener("click", () => openFullReview(matched.id));
+
+        const actionArea = itemEl.querySelector("button")?.parentElement || itemEl;
+        actionArea.insertBefore(btn, actionArea.firstChild);
+      });
+    }
+
+    // Pantau setiap kali daftar antrean persetujuan dibuka atau diperbarui
+    const observer = new MutationObserver(() => injectReviewButtons());
+    observer.observe(pendingContainer, { childList: true, subtree: true });
+
+    const sideAdminBtn = document.getElementById("sideAdminBtn");
+    if (sideAdminBtn) {
+      sideAdminBtn.addEventListener("click", () => setTimeout(injectReviewButtons, 60));
+    }
+
+    closeTopBtn.addEventListener("click", () => reviewModal.classList.add("hidden"));
+    closeFootBtn.addEventListener("click", () => reviewModal.classList.add("hidden"));
+    reviewModal.addEventListener("click", (e) => {
+      if (e.target === reviewModal) reviewModal.classList.add("hidden");
+    });
+  })();
+</script>
+<!-- === MODUL PENOLAKAN NASKAH DENGAN ALASAN ADMIN & SINKRONISASI CLOUD === -->
+<style>
+  .reject-reason-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 17, 36, 0.72);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1300;
+  }
+  .reject-reason-overlay.hidden {
+    display: none;
+  }
+  .reject-reason-card {
+    width: 100%;
+    max-width: 500px;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #fecaca;
+    box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.4);
+    overflow: hidden;
+  }
+  .reject-reason-head {
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .reject-reason-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .reject-reason-body textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: vertical;
+  }
+  .reject-reason-body textarea:focus {
+    outline: none;
+    border-color: #b91c1c;
+  }
+  .reject-reason-foot {
+    padding: 14px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  .admin-reject-note-box {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    color: #7f1d1d;
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+</style>
+
+<div id="adminRejectModal" class="reject-reason-overlay hidden" role="dialog" aria-modal="true">
+  <div class="reject-reason-card">
+    <div class="reject-reason-head">
+      <h3 style="margin:0;font-size:1.05rem;">Tolak Naskah &amp; Beri Alasan</h3>
+      <button type="button" id="closeRejectModalBtn" class="close-btn" style="color:#fff;font-size:1.4rem;">&times;</button>
+    </div>
+    <div class="reject-reason-body">
+      <p id="rejectTargetTitle" style="margin:0;font-size:0.86rem;font-weight:600;color:#1e293b;"></p>
+      <label style="font-size:0.84rem;font-weight:600;color:#334155;">
+        Alasan Penolakan / Catatan Revisi untuk Penulis <span style="color:#dc2626;">*</span>
+      </label>
+      <textarea
+        id="rejectReasonInput"
+        rows="4"
+        placeholder="Contoh: Format kop belum sesuai template UKMF LIMAS, atau abstrak perlu dilengkapi metode penelitian..."
+      ></textarea>
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;color:#475569;cursor:pointer;">
+        <input type="checkbox" id="deletePermanentCheck" />
+        <span>Hapus permanen dari database (jangan simpan sebagai riwayat ditolak)</span>
+      </label>
+    </div>
+    <div class="reject-reason-foot">
+      <button type="button" id="cancelRejectBtn" class="btn btn-outline btn-sm">Batal</button>
+      <button type="button" id="confirmRejectBtn" class="btn btn-danger btn-sm">Konfirmasi Tolak Naskah</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const STORAGE_KEY = "kalis_articles_v1";
+    const pendingContainer = document.getElementById("pendingListContainer");
+    const rejectModal = document.getElementById("adminRejectModal");
+    const rejectTargetTitle = document.getElementById("rejectTargetTitle");
+    const rejectReasonInput = document.getElementById("rejectReasonInput");
+    const deletePermanentCheck = document.getElementById("deletePermanentCheck");
+    const confirmRejectBtn = document.getElementById("confirmRejectBtn");
+    const closeRejectModalBtn = document.getElementById("closeRejectModalBtn");
+    const cancelRejectBtn = document.getElementById("cancelRejectBtn");
+
+    if (!pendingContainer || !rejectModal) return;
+
+    let activeRejectArticleId = null;
+
+    function readArticles() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveArticlesAndSync(list) {
+      const serialized = JSON.stringify(list);
+      localStorage.setItem(STORAGE_KEY, serialized);
+      try { sessionStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+
+      // Paksa pembaruan tampilan antrean & daftar publikasi
+      window.dispatchEvent(new StorageEvent("storage", {
+        key: STORAGE_KEY,
+        newValue: serialized
+      }));
+    }
+
+    function openRejectDialog(article) {
+      activeRejectArticleId = article.id;
+      rejectTargetTitle.textContent = `Naskah: "${article.title || "Tanpa Judul"}"`;
+      rejectReasonInput.value = "";
+      deletePermanentCheck.checked = false;
+      rejectModal.classList.remove("hidden");
+      setTimeout(() => rejectReasonInput.focus(), 50);
+    }
+
+    function closeRejectDialog() {
+      activeRejectArticleId = null;
+      rejectModal.classList.add("hidden");
+    }
+
+    // Ganti perilaku tombol "Tolak" bawaan agar membuka modal alasan penolakan
+    function patchRejectButtons() {
+      const articles = readArticles();
+      const pendingArticles = articles.filter((a) => a.status === "pending");
+
+      Array.from(pendingContainer.children).forEach((itemEl, idx) => {
+        const itemText = itemEl.textContent || "";
+        const matched =
+          pendingArticles.find((a) => a.title && itemText.includes(a.title)) ||
+          pendingArticles[idx];
+
+        // Jika naskah sudah tidak berstatus pending, langsung sembunyikan dari antrean
+        if (!matched) {
+          if (itemEl.dataset.patchedItem) itemEl.remove();
+          return;
+        }
+        itemEl.dataset.patchedItem = "true";
+
+        const buttons = itemEl.querySelectorAll("button");
+        buttons.forEach((btn) => {
+          if (btn.dataset.rejectPatched) return;
+          const label = (btn.textContent || "").toLowerCase();
+          if (label.includes("tolak") || label.includes("hapus")) {
+            btn.dataset.rejectPatched = "true";
+            // Kloning tombol untuk melepas event listener lama yang tidak mengirim alasan/cloud delete
+            const newBtn = btn.cloneNode(true);
+            btn.parentNode.replaceChild(newBtn, btn);
+            newBtn.addEventListener("click", (e) => {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              openRejectDialog(matched);
+            });
+          }
+        });
+      });
+
+      // Perbarui angka badge antrean di menu samping
+      const countEl = document.getElementById("sidePendingCount");
+      if (countEl) countEl.textContent = String(pendingArticles.length);
+    }
+
+    confirmRejectBtn.addEventListener("click", async () => {
+      if (!activeRejectArticleId) return;
+      const reason = rejectReasonInput.value.trim();
+      if (!reason) {
+        alert("Harap isi alasan penolakan agar penulis mengetahui bagian yang perlu diperbaiki.");
+        rejectReasonInput.focus();
+        return;
+      }
+
+      const isPermanentDelete = deletePermanentCheck.checked;
+      let articles = readArticles();
+
+      if (isPermanentDelete) {
+        articles = articles.filter((a) => String(a.id) !== String(activeRejectArticleId));
+        if (typeof window.KalisCloudDeleteArticle === "function") {
+          await window.KalisCloudDeleteArticle(activeRejectArticleId);
+        }
+      } else {
+        articles = articles.map((a) => {
+          if (String(a.id) === String(activeRejectArticleId)) {
+            return Object.assign({}, a, {
+              status: "rejected",
+              rejectionReason: reason,
+              rejectedAt: new Date().toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+              })
+            });
+          }
+          return a;
+        });
+      }
+
+      saveArticlesAndSync(articles);
+      closeRejectDialog();
+
+      // Segarkan isi modal antrean secara instan
+      setTimeout(() => {
+        const sideAdminBtn = document.getElementById("sideAdminBtn");
+        if (sideAdminBtn && !document.getElementById("adminModal").classList.contains("hidden")) {
+          sideAdminBtn.click();
+        }
+      }, 80);
+
+      const toast = document.getElementById("toastNotification");
+      if (toast) {
+        toast.textContent = isPermanentDelete
+          ? "Naskah ditolak dan dihapus permanen dari database."
+          : "Naskah ditolak. Alasan penolakan telah dikirim ke penulis.";
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 3200);
+      }
+    });
+
+    // Tampilkan alasan penolakan pada kartu karya milik penulis di tab "Karya Saya"
+    function renderRejectionNotesForAuthor() {
+      const grid = document.getElementById("articlesGrid");
+      if (!grid) return;
+      const rejectedArticles = readArticles().filter((a) => a.status === "rejected");
+      if (rejectedArticles.length === 0) return;
+
+      grid.querySelectorAll(".article-card:not(.skeleton-card)").forEach((card) => {
+        if (card.querySelector(".admin-reject-note-box")) return;
+        const cardText = card.textContent || "";
+        const found = rejectedArticles.find((a) => a.title && cardText.includes(a.title));
+        if (found && found.rejectionReason) {
+          const noteDiv = document.createElement("div");
+          noteDiv.className = "admin-reject-note-box";
+          noteDiv.innerHTML = `<strong>❌ Ditolak oleh Kurator Admin:</strong> ${found.rejectionReason}`;
+          card.appendChild(noteDiv);
+        }
+      });
+    }
+
+    const observer = new MutationObserver(() => {
+      patchRejectButtons();
+      renderRejectionNotesForAuthor();
+    });
+    observer.observe(pendingContainer, { childList: true, subtree: true });
+
+    const gridEl = document.getElementById("articlesGrid");
+    if (gridEl) {
+      observer.observe(gridEl, { childList: true, subtree: true });
+    }
+
+    closeRejectModalBtn.addEventListener("click", closeRejectDialog);
+    cancelRejectBtn.addEventListener("click", closeRejectDialog);
+    rejectModal.addEventListener("click", (e) => {
+      if (e.target === rejectModal) closeRejectDialog();
+    });
+  })();
+</script>
+</body>
+</html>
