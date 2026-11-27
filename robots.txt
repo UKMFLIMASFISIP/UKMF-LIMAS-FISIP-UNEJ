@@ -1,0 +1,7 @@
+Plaintext
+User-agent: *
+Allow: /
+Disallow: /profil.html
+Disallow: /unggah.html
+
+Sitemap: https://portalpublikasilimas.vercel.app/
