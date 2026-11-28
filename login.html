@@ -42,7 +42,6 @@
       max-width: 470px;
     }
 
-    /* === Kartu Utama Terpadu (Header + Form Menyatu Tanpa Gap) === */
     .auth-card {
       background: #ffffff;
       border: 1px solid rgba(203, 213, 225, 0.85);
@@ -63,7 +62,6 @@
       }
     }
 
-    /* Header Terintegrasi di Bagian Atas Kartu */
     .auth-card-header {
       position: relative;
       overflow: hidden;
@@ -172,7 +170,6 @@
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
     }
 
-    /* Area Isi Form (Langsung Menyambung di Bawah Header) */
     .auth-card-body {
       padding: 26px 28px 30px;
       background: #ffffff;
@@ -189,7 +186,6 @@
       animation: stepFadeSlide 0.4s var(--ease-out-expo);
     }
 
-    /* Tab dengan Indikator Latar Bergeser Mulus */
     .auth-tabs {
       position: relative;
       display: grid;
@@ -236,7 +232,6 @@
       color: var(--primary);
     }
 
-    /* Animasi Transisi Antar Form / Langkah */
     .form-step-animate {
       animation: stepFadeSlide 0.38s var(--ease-out-expo) forwards;
     }
@@ -292,7 +287,6 @@
       box-shadow: 0 0 0 3.5px rgba(30, 58, 138, 0.12);
     }
 
-    /* Sembunyikan tombol ikon mata bawaan browser (Edge/IE) agar tidak dobel */
     .input-wrap input[type="password"]::-ms-reveal,
     .input-wrap input[type="password"]::-ms-clear,
     .input-wrap input[type="text"]::-ms-reveal,
@@ -328,7 +322,6 @@
       background: #e2e8f0;
     }
 
-    /* Tombol Submit dengan Efek Shimmer */
     .btn-auth-submit {
       position: relative;
       overflow: hidden;
@@ -367,7 +360,6 @@
       transform: scale(0.98);
     }
 
-    /* Pesan Error dengan Animasi Shake */
     .auth-error {
       background: #fef2f2;
       border: 1px solid #fecaca;
@@ -386,7 +378,6 @@
       75% { transform: translateX(-3px); }
     }
 
-    /* Kotak Status Pengiriman OTP V2L */
     .otp-display-box {
       position: relative;
       overflow: hidden;
@@ -447,7 +438,6 @@
 
         <!-- Isi Kartu Login & Daftar -->
         <div class="auth-card-body">
-          <!-- Peringatan Jika Sesi Sebelumnya Masih Aktif di Browser Ini -->
           <div id="activeSessionBanner" class="active-session-box hidden">
             <p style="margin: 0 0 10px;">
               Anda sedang masuk sebagai <strong id="activeSessionName">-</strong> (<span id="activeSessionRole">-</span>).
@@ -462,7 +452,6 @@
             </div>
           </div>
 
-          <!-- Area Form Masuk & Daftar -->
           <div id="authFormSection">
             <div id="authTabsWrap" class="auth-tabs" role="tablist">
               <div class="auth-tab-glider" aria-hidden="true"></div>
@@ -500,12 +489,12 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-primary btn-auth-submit" style="margin-top: 6px;">
+              <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-auth-submit" style="margin-top: 6px;">
                 Lanjut ke Verifikasi 2 Langkah &rarr;
               </button>
             </form>
 
-            <!-- Form Daftar Penulis Baru (Peran Otomatis Dikunci Sebagai Penulis) -->
+            <!-- Form Daftar Penulis Baru -->
             <form id="registerForm" class="hidden form-step-animate">
               <div class="form-group">
                 <label for="regName">Nama Lengkap & Gelar (Opsional)</label>
@@ -539,7 +528,7 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-primary btn-auth-submit" style="margin-top: 6px;">
+              <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-auth-submit" style="margin-top: 6px;">
                 Daftar & Kirim Kode V2L &rarr;
               </button>
             </form>
@@ -596,7 +585,6 @@
     </div>
   </main>
 
-  <!-- Notifikasi Toast -->
   <div id="toastNotification" class="toast hidden"></div>
 
   <footer class="footer">
@@ -607,11 +595,13 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="akses-guard.js"></script>
-  <script>
+  <script type="module">
     const STORAGE_KEYS = {
       USERS: "kalis_users_v1",
       CURRENT_USER: "kalis_current_user_v1"
     };
+
+    const ADMIN_EMAIL = "ukmflimas0@gmail.com";
 
     // === KONFIGURASI EMAILJS ===
     const EMAILJS_PUBLIC_KEY = "wccp-_oZVDCekjzes";
@@ -637,36 +627,6 @@
       try { sessionStorage.setItem(key, serialized); } catch (e) {}
     }
 
-    // Daftar akun Admin resmi bawaan sistem
-    const defaultUsers = [
-      {
-        name: "Admin Utama UKMF LIMAS",
-        email: "ukmflimas0@gmail.com",
-        password: "akuadminkalianmember",
-        institution: "UKMF LIMAS FISIP Univ. Jember",
-        role: "admin",
-        bio: "Pengurus & Admin Resmi UKMF LIMAS FISIP Universitas Jember"
-      }
-    ];
-
-    let users = readStorage(STORAGE_KEYS.USERS, null);
-    if (!Array.isArray(users) || users.length === 0) {
-      users = [...defaultUsers];
-    } else {
-      defaultUsers.forEach((defAdmin) => {
-        const existingIdx = users.findIndex(
-          (u) => (u.email || "").trim().toLowerCase() === defAdmin.email.toLowerCase()
-        );
-        if (existingIdx === -1) {
-          users.push(defAdmin);
-        } else {
-          users[existingIdx].role = "admin";
-          users[existingIdx].password = defAdmin.password;
-        }
-      });
-    }
-    writeStorage(STORAGE_KEYS.USERS, users);
-
     let currentUser = readStorage(STORAGE_KEYS.CURRENT_USER, null);
     let pendingAuthUser = null;
     let activeOtpCode = "";
@@ -683,6 +643,8 @@
     const tabRegisterBtn = document.getElementById("tabRegisterBtn");
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
+    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+    const registerSubmitBtn = document.getElementById("registerSubmitBtn");
     const authErrorBox = document.getElementById("authErrorBox");
 
     const v2lSection = document.getElementById("v2lSection");
@@ -751,9 +713,12 @@
     }
 
     if (switchAccountBtn) {
-      switchAccountBtn.addEventListener("click", () => {
+      switchAccountBtn.addEventListener("click", async () => {
         currentUser = null;
         writeStorage(STORAGE_KEYS.CURRENT_USER, null);
+        if (window.KalisAuthBridge) {
+          try { await window.KalisAuthBridge.signOut(window.KalisAuthBridge.auth); } catch (e) {}
+        }
         renderActiveSessionBanner();
         showToast("Sesi akun sebelumnya telah dikeluarkan.");
       });
@@ -842,12 +807,13 @@
     }
 
     function startV2LStep(userObj) {
+      const emailLower = (userObj.email || "").trim().toLowerCase();
       pendingAuthUser = {
-        name: userObj.name,
-        email: userObj.email,
-        institution: userObj.institution,
-        role: userObj.role === "admin" ? "admin" : "penulis",
-        bio: userObj.bio || "",
+        name: userObj.name || (emailLower === ADMIN_EMAIL ? "Admin Utama UKMF LIMAS" : emailLower.split("@")[0]),
+        email: emailLower,
+        institution: userObj.institution || "UKMF LIMAS FISIP Univ. Jember",
+        role: emailLower === ADMIN_EMAIL ? "admin" : "penulis",
+        bio: userObj.bio || (emailLower === ADMIN_EMAIL ? "Pengurus & Admin Resmi UKMF LIMAS FISIP Universitas Jember" : "Penulis Karya Tulis Ilmiah Limas"),
         avatar: userObj.avatar || ""
       };
 
@@ -875,28 +841,52 @@
     }
 
     if (loginForm) {
-      loginForm.addEventListener("submit", (e) => {
+      loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         hideAuthError();
 
         const email = document.getElementById("loginEmail").value.trim().toLowerCase();
         const password = document.getElementById("loginPassword").value;
+        const bridge = window.KalisAuthBridge;
 
-        const matchedUser = users.find(
-          (u) => u.email.trim().toLowerCase() === email && u.password === password
-        );
-
-        if (!matchedUser) {
-          showAuthError("Email atau kata sandi tidak cocok. Silakan periksa kembali atau daftar akun baru.");
+        if (!bridge) {
+          showAuthError("Layanan autentikasi belum siap. Muat ulang halaman dan coba lagi.");
           return;
         }
 
-        startV2LStep(matchedUser);
+        if (loginSubmitBtn) {
+          loginSubmitBtn.disabled = true;
+          loginSubmitBtn.textContent = "Memeriksa kredensial...";
+        }
+
+        try {
+          const cred = await bridge.signInWithEmailAndPassword(bridge.auth, email, password);
+          const cachedUsers = readStorage(STORAGE_KEYS.USERS, []);
+          const existingProfile = Array.isArray(cachedUsers)
+            ? cachedUsers.find((u) => (u.email || "").toLowerCase().trim() === email)
+            : null;
+
+          startV2LStep(
+            existingProfile || {
+              name: cred.user.displayName || (email === ADMIN_EMAIL ? "Admin Utama UKMF LIMAS" : email.split("@")[0]),
+              email,
+              institution: "UKMF LIMAS FISIP Univ. Jember",
+              role: email === ADMIN_EMAIL ? "admin" : "penulis"
+            }
+          );
+        } catch (err) {
+          showAuthError("Email atau kata sandi tidak cocok, atau akun belum terdaftar.");
+        } finally {
+          if (loginSubmitBtn) {
+            loginSubmitBtn.disabled = false;
+            loginSubmitBtn.innerHTML = "Lanjut ke Verifikasi 2 Langkah &rarr;";
+          }
+        }
       });
     }
 
     if (registerForm) {
-      registerForm.addEventListener("submit", (e) => {
+      registerForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         hideAuthError();
 
@@ -904,30 +894,54 @@
         const email = document.getElementById("regEmail").value.trim().toLowerCase();
         const institution = document.getElementById("regInstitution").value.trim();
         const password = document.getElementById("regPassword").value;
+        const bridge = window.KalisAuthBridge;
 
         if (!name || !email || !institution || password.length < 6) {
           showAuthError("Harap lengkapi seluruh data dan pastikan sandi minimal 6 karakter.");
           return;
         }
 
-        const alreadyExists = users.some((u) => u.email.trim().toLowerCase() === email);
-        if (alreadyExists) {
-          showAuthError("Email ini sudah terdaftar. Silakan masuk melalui tab Masuk Akun.");
+        if (!bridge) {
+          showAuthError("Layanan autentikasi belum siap. Muat ulang halaman dan coba lagi.");
           return;
         }
 
-        const newUser = {
-          name,
-          email,
-          password,
-          institution,
-          role: "penulis",
-          bio: "Penulis Karya Tulis Ilmiah Limas"
-        };
+        if (registerSubmitBtn) {
+          registerSubmitBtn.disabled = true;
+          registerSubmitBtn.textContent = "Mendaftarkan akun...";
+        }
 
-        users.push(newUser);
-        writeStorage(STORAGE_KEYS.USERS, users);
-        startV2LStep(newUser);
+        try {
+          await bridge.createUserWithEmailAndPassword(bridge.auth, email, password);
+
+          const newUser = {
+            name,
+            email,
+            institution,
+            role: email === ADMIN_EMAIL ? "admin" : "penulis",
+            bio: "Penulis Karya Tulis Ilmiah Limas"
+          };
+
+          const cachedUsers = readStorage(STORAGE_KEYS.USERS, []);
+          const updatedUsers = Array.isArray(cachedUsers)
+            ? cachedUsers.filter((u) => (u.email || "").toLowerCase().trim() !== email)
+            : [];
+          updatedUsers.push(newUser);
+          writeStorage(STORAGE_KEYS.USERS, updatedUsers);
+
+          startV2LStep(newUser);
+        } catch (err) {
+          if (err && err.code === "auth/email-already-in-use") {
+            showAuthError("Email ini sudah terdaftar. Silakan masuk melalui tab Masuk Akun.");
+          } else {
+            showAuthError("Gagal mendaftarkan akun. Pastikan format email benar dan sandi minimal 6 karakter.");
+          }
+        } finally {
+          if (registerSubmitBtn) {
+            registerSubmitBtn.disabled = false;
+            registerSubmitBtn.innerHTML = "Daftar & Kirim Kode V2L &rarr;";
+          }
+        }
       });
     }
 
@@ -965,10 +979,13 @@
     }
 
     if (cancelV2lBtn) {
-      cancelV2lBtn.addEventListener("click", () => {
+      cancelV2lBtn.addEventListener("click", async () => {
         pendingAuthUser = null;
         activeOtpCode = "";
         clearInterval(resendCooldownTimer);
+        if (window.KalisAuthBridge) {
+          try { await window.KalisAuthBridge.signOut(window.KalisAuthBridge.auth); } catch (e) {}
+        }
         if (v2lSection) v2lSection.classList.add("hidden");
         if (authFormSection) authFormSection.classList.remove("hidden");
       });
