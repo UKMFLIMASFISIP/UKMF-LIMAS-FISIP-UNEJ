@@ -2,7 +2,7 @@
  * Jembatan Sinkronisasi Otomatis Firebase Firestore & Auth untuk Portal Publikasi LIMAS
  * Project: portal-publikasi-limas
  */
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 import {
   getAuth,
   signInWithEmailAndPassword,
@@ -33,7 +33,7 @@ const firebaseConfig = {
   measurementId: "G-V8NLPXB015"
 };
 
-const app = initializeApp(firebaseConfig);
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
@@ -63,8 +63,33 @@ const USER_LIST_KEYS = ["kalis_users_v1", "kalis_registered_users_v1"];
 let isApplyingFromCloud = false;
 let hasLoadedTicketsFromCloud = false;
 let protectedUnsubscribers = [];
+let lastKnownCloudChatIds = new Set();
 
 const originalSetItem = localStorage.setItem.bind(localStorage);
+
+function waitForAuthReady() {
+  if (typeof auth.authStateReady === "function") {
+    return auth.authStateReady();
+  }
+  return new Promise((resolve) => {
+    const unsub = onAuthStateChanged(auth, () => {
+      unsub();
+      resolve();
+    });
+  });
+}
+
+function notifySessionExpiredIfNeeded() {
+  const toast = document.getElementById("toastNotification");
+  const msg = "Sesi keamanan telah kedaluwarsa. Silakan keluar dan login ulang agar data tersimpan ke server.";
+  if (toast) {
+    toast.textContent = msg;
+    toast.classList.remove("hidden");
+    setTimeout(() => toast.classList.add("hidden"), 4000);
+  } else {
+    alert(msg);
+  }
+}
 
 function sanitizeUserForCloud(user) {
   if (!user || typeof user !== "object") return null;
@@ -124,6 +149,7 @@ function stopProtectedListeners() {
   });
   protectedUnsubscribers = [];
   hasLoadedTicketsFromCloud = false;
+  lastKnownCloudChatIds = new Set();
 }
 
 function startProtectedListeners(firebaseUser) {
@@ -136,14 +162,22 @@ function startProtectedListeners(firebaseUser) {
   protectedUnsubscribers.push(
     onSnapshot(chatQuery, (snapshot) => {
       const cloudChats = [];
-      snapshot.forEach((docSnap) => cloudChats.push(docSnap.data()));
+      const freshIds = new Set();
+      snapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        cloudChats.push(data);
+        freshIds.add(docSnap.id);
+      });
 
+      lastKnownCloudChatIds = freshIds;
       isApplyingFromCloud = true;
       const serialized = JSON.stringify(cloudChats);
       originalSetItem(SYNC_KEYS.GENERAL_CHAT, serialized);
       originalSetItem(SYNC_KEYS.CHAT_MESSAGES, serialized);
       isApplyingFromCloud = false;
 
+      window.dispatchEvent(new StorageEvent("storage", { key: SYNC_KEYS.GENERAL_CHAT, newValue: serialized }));
+      window.dispatchEvent(new StorageEvent("storage", { key: SYNC_KEYS.CHAT_MESSAGES, newValue: serialized }));
       window.dispatchEvent(new Event("kalis-cloud-updated"));
     })
   );
@@ -180,7 +214,7 @@ function startProtectedListeners(firebaseUser) {
     })
   );
 
-  // 5. Sinkronkan koleksi "support_tickets" (Pengguna hanya memuat tiket miliknya sendiri)
+  // 5. Sinkronkan koleksi "support_tickets"
   protectedUnsubscribers.push(
     onSnapshot(collection(db, "support_tickets"), (snapshot) => {
       const cloudTickets = [];
@@ -215,7 +249,21 @@ onAuthStateChanged(auth, (firebaseUser) => {
 // === INTERSEP PENYIMPANAN KE FIRESTORE ===
 localStorage.setItem = async function (key, value) {
   originalSetItem(key, value);
-  if (isApplyingFromCloud || !auth.currentUser) return;
+  if (isApplyingFromCloud) return;
+
+  await waitForAuthReady();
+
+  if (!auth.currentUser) {
+    if (
+      key === SYNC_KEYS.GENERAL_CHAT ||
+      key === SYNC_KEYS.CHAT_MESSAGES ||
+      key === SYNC_KEYS.ARTICLES ||
+      key === SYNC_KEYS.SUPPORT_TICKETS
+    ) {
+      notifySessionExpiredIfNeeded();
+    }
+    return;
+  }
 
   try {
     if (key === SYNC_KEYS.ARTICLES) {
@@ -232,27 +280,36 @@ localStorage.setItem = async function (key, value) {
       const msgs = JSON.parse(value || "[]");
       if (!Array.isArray(msgs)) return;
 
+      const isAdminUser = (auth.currentUser.email || "").toLowerCase().trim() === ADMIN_EMAIL;
+
       if (msgs.length === 0) {
+        if (!isAdminUser) return;
         const snap = await getDocs(collection(db, "chat_messages"));
         for (const d of snap.docs) {
           await deleteDoc(doc(db, "chat_messages", d.id));
         }
+        lastKnownCloudChatIds = new Set();
         return;
       }
 
-      const snap = await getDocs(collection(db, "chat_messages"));
+      // Hanya hapus ID pesan yang sebelumnya memang ada di cloud lalu dihapus oleh pengguna/admin
       const validIds = new Set(msgs.map((m) => String(m.id || m.timestamp)));
-      for (const d of snap.docs) {
-        if (!validIds.has(d.id)) {
-          await deleteDoc(doc(db, "chat_messages", d.id));
+      for (const oldId of lastKnownCloudChatIds) {
+        if (!validIds.has(oldId)) {
+          await deleteDoc(doc(db, "chat_messages", oldId));
         }
       }
 
+      // Kirim pesan terbaru ke Firestore dengan timestamp numerik yang valid
       const latestMsg = msgs[msgs.length - 1];
       const msgId = String(latestMsg.id || latestMsg.timestamp || Date.now());
-      await setDoc(doc(db, "chat_messages", msgId), Object.assign({ timestamp: Date.now() }, latestMsg), {
-        merge: true
+      const payload = Object.assign({}, latestMsg, {
+        id: latestMsg.id || msgId,
+        timestamp: typeof latestMsg.timestamp === "number" ? latestMsg.timestamp : Date.now()
       });
+
+      await setDoc(doc(db, "chat_messages", msgId), payload, { merge: true });
+      lastKnownCloudChatIds.add(msgId);
     }
 
     if (key === SYNC_KEYS.SUPPORT_TICKETS) {
@@ -318,6 +375,7 @@ localStorage.setItem = async function (key, value) {
 };
 
 window.KalisCloudDeleteArticle = async function (articleId) {
+  await waitForAuthReady();
   if (!auth.currentUser) return;
   try {
     await deleteDoc(doc(db, "articles", String(articleId)));
