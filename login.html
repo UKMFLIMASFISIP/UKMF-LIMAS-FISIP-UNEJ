@@ -874,9 +874,10 @@
               role: email === ADMIN_EMAIL ? "admin" : "penulis"
             }
           );
-        } catch (err) {
-          showAuthError("Email atau kata sandi tidak cocok, atau akun belum terdaftar.");
-        } finally {
+        } } catch (err) {
+  console.error("Detail Error Login:", err.code, err.message);
+  showAuthError("Gagal masuk (" + (err.code || "error") + "). Periksa kredensial atau pengaturan Firebase.");
+} finally {
           if (loginSubmitBtn) {
             loginSubmitBtn.disabled = false;
             loginSubmitBtn.innerHTML = "Lanjut ke Verifikasi 2 Langkah &rarr;";
