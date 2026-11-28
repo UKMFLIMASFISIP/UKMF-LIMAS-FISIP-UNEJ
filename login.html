@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <script type="module" src="firebase-sync.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Program Kerja & Pengurus Bidang — UKMF LIMAS</title>
+  <title>Masuk & Daftar Akun — Portal Publikasi Limas</title>
   <link rel="icon" type="image/jpeg" href="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,15 +14,6 @@
     :root {
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --ink-navy: #162238;
-      --ochre-gold: #c8963e;
-      --ochre-deep: #9a6b1f;
-      --terracotta: #9a3412;
-      --paper-bg: #f7f5f0;
-      --paper-tint: #f1ede4;
-      --stone-border: #e2dcd0;
-      --text-ink: #18181b;
-      --text-muted: #52525b;
     }
 
     *,
@@ -34,62 +26,100 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    body.bidang-page-body {
-      background-color: var(--paper-bg);
-      background-image: none;
-      color: var(--text-ink);
-      margin: 0;
-      overflow-x: hidden;
+    body.auth-page-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
       width: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #eef3fa;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(30, 58, 138, 0.08) 0px, transparent 52%),
+        radial-gradient(at 90% 85%, rgba(15, 118, 110, 0.08) 0px, transparent 52%),
+        linear-gradient(180deg, #f5f8fd 0%, #eaf0f8 100%);
+      overflow-x: hidden;
     }
 
-    .bidang-shell {
-      max-width: 960px;
-      margin: 26px auto 56px;
-      padding: 0 16px;
+    .auth-main-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
     }
 
-    /* === Kotak Header Terpadu Oxford Ink & Aksen Emas === */
-    .bidang-hero-card {
+    .auth-container {
+      width: 100%;
+      max-width: 470px;
+    }
+
+    .auth-card {
+      background: #ffffff;
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow:
+        0 24px 50px -14px rgba(15, 23, 42, 0.16),
+        0 4px 16px -4px rgba(30, 58, 138, 0.08);
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      animation: cardEntrance 0.75s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes cardEntrance {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .auth-card-header {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(160deg, #111927 0%, #192740 68%, #213252 100%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-top: 3px solid var(--ochre-gold);
-      border-radius: 18px;
-      padding: 24px 32px 34px;
-      color: #ffffff;
-      margin-bottom: 20px;
-      box-shadow: 0 20px 44px -16px rgba(17, 25, 39, 0.34);
-      animation: cardSlideUp 0.6s var(--ease-out-expo) forwards;
-    }
-
-    .bidang-hero-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 36px 36px;
-      pointer-events: none;
-    }
-
-    /* Topbar di dalam Kotak Utama */
-    .bidang-hero-topbar {
-      position: relative;
-      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      flex-wrap: wrap;
-      padding-bottom: 18px;
-      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: linear-gradient(135deg, #091124 0%, #152b69 56%, #0f4c5c 100%);
+      color: #ffffff;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .bidang-brand {
+    .auth-card-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .auth-header-orb {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -45px;
+      top: -65px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
+      filter: blur(12px);
+      animation: pulseOrb 7s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes pulseOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-18px, 14px) scale(1.15); }
+    }
+
+    .auth-brand {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -97,638 +127,331 @@
       min-width: 0;
     }
 
-    .bidang-brand .brand-icon {
+    .auth-brand .brand-icon {
       width: 44px;
       height: 44px;
-      border-radius: 10px;
+      border-radius: 12px;
       background: #ffffff;
       padding: 3px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
-      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
       transition: transform 0.35s var(--ease-spring);
+      flex-shrink: 0;
     }
 
-    .bidang-brand .brand-title {
+    .auth-brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
       color: #ffffff;
-      font-size: 1.15rem;
       display: block;
-      margin: 0;
+      line-height: 1.2;
     }
 
-    .bidang-brand .brand-subtitle {
-      color: rgba(244, 241, 234, 0.8);
+    .auth-brand-subtitle {
       font-size: 0.78rem;
+      color: rgba(219, 234, 254, 0.85);
       display: block;
-      margin: 2px 0 0;
+      margin-top: 2px;
     }
 
-    .bidang-topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-hero-ghost {
+    .auth-back-btn {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.07);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      text-decoration: none;
-      transition: all 0.25s var(--ease-out-expo);
-    }
-
-    .btn-hero-white {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #fcfbf8;
-      color: var(--ink-navy);
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
       font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
       text-decoration: none;
-      box-shadow: 0 6px 16px rgba(10, 15, 25, 0.22);
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.25s var(--ease-out-expo);
     }
 
-    .bidang-hero-inner {
+    .auth-card-body {
+      padding: 26px 28px 30px;
+      background: #ffffff;
+    }
+
+    .active-session-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #1e3a8a;
+      word-break: break-word;
+      animation: stepFadeSlide 0.4s var(--ease-out-expo);
+    }
+
+    .auth-tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .auth-tab-glider {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: calc(50% - 5px);
+      height: calc(100% - 10px);
+      background: #ffffff;
+      border-radius: 9px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+      transition: transform 0.35s var(--ease-out-expo);
+      z-index: 1;
+    }
+
+    .auth-tabs.is-register .auth-tab-glider {
+      transform: translateX(100%);
+    }
+
+    .auth-tab-btn {
       position: relative;
       z-index: 2;
-    }
-
-    .bidang-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 13px;
-      border-radius: 6px;
-      font-size: 0.78rem;
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 9px;
       font-weight: 600;
-      background: rgba(200, 150, 62, 0.14);
-      border: 1px solid rgba(200, 150, 62, 0.38);
-      color: #f3d299;
-      margin-bottom: 12px;
-    }
-
-    .bidang-title {
-      font-family: var(--font-serif);
-      font-size: 2rem;
-      line-height: 1.28;
-      margin: 0 0 10px;
-      color: #ffffff;
-      background: none;
-      -webkit-text-fill-color: #ffffff;
-    }
-
-    .bidang-subtitle-desc {
-      font-size: 0.96rem;
-      line-height: 1.72;
-      color: rgba(244, 241, 234, 0.88);
-      margin: 0;
-      max-width: 760px;
-    }
-
-    /* === Tab Nama-Nama Bidang di Bagian Bawah Kotak Utama === */
-    .bidang-switcher {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .bidang-switch-btn {
-      border: 1px solid var(--stone-border);
-      background: #ffffff;
-      color: #3f3f46;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-muted);
       cursor: pointer;
-      box-shadow: 0 2px 8px -2px rgba(24, 24, 27, 0.05);
-      transition: all 0.25s var(--ease-out-expo);
+      transition: color 0.25s ease;
     }
 
-    .bidang-switch-btn.active {
-      background: var(--ink-navy);
-      color: #fcfbf8;
-      border-color: var(--ink-navy);
-      border-bottom: 3px solid var(--ochre-gold);
-      box-shadow: 0 8px 18px -6px rgba(22, 34, 56, 0.32);
+    .auth-tab-btn.active {
+      color: var(--primary);
     }
 
-    /* === Skeleton Loading Shimmer (Warm Paper Tone) === */
-    @keyframes skeletonShimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+    .form-step-animate {
+      animation: stepFadeSlide 0.38s var(--ease-out-expo) forwards;
     }
 
-    .skeleton-pulse {
-      background: linear-gradient(90deg, #eae5db 25%, #f5f2eb 50%, #eae5db 75%);
-      background-size: 200% 100%;
-      animation: skeletonShimmer 1.45s ease-in-out infinite;
-      border-radius: 6px;
+    @keyframes stepFadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .skeleton-pill {
-      width: 130px;
-      height: 22px;
-      margin-bottom: 8px;
+    .form-group {
+      margin-bottom: 16px;
     }
 
-    .skeleton-heading {
-      width: 280px;
-      max-width: 75%;
-      height: 26px;
-    }
-
-    .skeleton-tag-right {
-      width: 135px;
-      height: 28px;
-    }
-
-    .skeleton-group-photo {
-      width: 100%;
-      height: 300px;
-      border-radius: 12px;
-      margin-bottom: 22px;
-    }
-
-    .skeleton-avatar {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      margin: 0 auto 12px;
-    }
-
-    .skeleton-line {
-      height: 14px;
-      margin-bottom: 8px;
-    }
-
-    .skeleton-line.short { width: 45%; }
-    .skeleton-line.medium { width: 72%; }
-    .skeleton-line.long { width: 95%; }
-    .skeleton-line.center { margin-left: auto; margin-right: auto; }
-
-    /* Section Card Umum */
-    .bidang-section-card {
-      background: #ffffff;
-      border: 1px solid var(--stone-border);
-      border-radius: 16px;
-      padding: 28px 32px;
-      margin-bottom: 24px;
-      box-shadow: 0 4px 20px -6px rgba(24, 24, 27, 0.06);
-      animation: cardSlideUp 0.55s var(--ease-out-expo) forwards;
-    }
-
-    @keyframes cardSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-header-inline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--stone-border);
-    }
-
-    .section-header-inline .badge {
-      background: var(--paper-tint);
-      color: var(--ochre-deep);
-      border: 1px solid #dfd7c7;
-      border-radius: 6px;
-    }
-
-    .section-header-inline .theme-tag {
-      background: #fcfbf8;
-      color: var(--ink-navy);
-      border: 1px solid var(--stone-border);
-      border-radius: 6px;
-      font-weight: 600;
-    }
-
-    .section-header-inline h2 {
-      font-family: var(--font-serif);
-      font-size: 1.32rem;
-      color: var(--text-ink);
-      margin: 6px 0 0;
-    }
-
-    /* === Bagian Foto Pengurus Bidang === */
-    .group-photo-frame {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--stone-border);
-      background: #18181b;
-      margin-bottom: 22px;
-      box-shadow: 0 10px 24px -10px rgba(24, 24, 27, 0.16);
-    }
-
-    .group-photo-frame img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
+    .form-group label {
       display: block;
-      transition: transform 0.6s var(--ease-out-expo);
-    }
-
-    .group-photo-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 28px 20px 14px;
-      background: linear-gradient(180deg, transparent 0%, rgba(17, 25, 39, 0.9) 100%);
-      color: #fcfbf8;
-      font-size: 0.86rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .pengurus-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-    }
-
-    .pengurus-member-card {
-      background: #fcfbf8;
-      border: 1px solid var(--stone-border);
-      border-radius: 12px;
-      padding: 18px 16px;
-      text-align: center;
-      transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease, border-color 0.25s ease;
-    }
-
-    .member-photo-box {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      padding: 2.5px;
-      background: var(--ink-navy);
-      border: 2px solid var(--ochre-gold);
-      box-shadow: 0 4px 12px rgba(22, 34, 56, 0.14);
-    }
-
-    .member-photo-box img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #ffffff;
-      display: block;
-    }
-
-    .member-role-tag {
-      display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      color: var(--terracotta);
-      background: #fdf6f2;
-      border: 1px solid #eed6c8;
-      padding: 3px 10px;
-      border-radius: 6px;
+      color: #1e293b;
       margin-bottom: 6px;
     }
 
-    .member-name {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text-ink);
-      margin: 0 0 3px;
-      overflow-wrap: break-word;
+    .input-wrap {
+      position: relative;
     }
 
-    .member-prodi {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin: 0;
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: #0f172a;
+      background: #f8fafc;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
     }
 
-    /* === Bagian Daftar Program Kerja & Penjelasan === */
-    .proker-list {
-      display: grid;
-      gap: 16px;
+    .form-group input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3.5px rgba(30, 58, 138, 0.12);
     }
 
-    .proker-item-card {
+    .input-wrap input[type="password"]::-ms-reveal,
+    .input-wrap input[type="password"]::-ms-clear,
+    .input-wrap input[type="text"]::-ms-reveal,
+    .input-wrap input[type="text"]::-ms-clear {
+      display: none !important;
+      width: 0;
+      height: 0;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      left: auto;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      z-index: 3;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-auth-submit {
       position: relative;
       overflow: hidden;
-      background: #fcfbf8;
-      border: 1px solid var(--stone-border);
-      border-radius: 12px;
-      padding: 20px 24px;
-      transition: transform 0.32s var(--ease-out-expo), background 0.25s ease, border-color 0.25s ease, box-shadow 0.32s ease;
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 16px;
+      border-radius: 11px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      box-shadow: 0 8px 20px -6px rgba(30, 58, 138, 0.45);
+      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
     }
 
-    .proker-item-card::before {
+    .btn-auth-submit::after {
       content: "";
       position: absolute;
-      left: 0;
       top: 0;
-      bottom: 0;
-      width: 3.5px;
-      background: var(--ochre-gold);
-      transform: scaleY(0.4);
-      transition: transform 0.32s var(--ease-out-expo), background 0.25s ease;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
     }
 
-    .proker-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
+    .btn-auth-submit:active {
+      transform: scale(0.98);
     }
 
-    .proker-number-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
+    .auth-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      word-break: break-word;
+      animation: shakeError 0.36s ease;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    .otp-display-box {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #091124 0%, #1e3a8a 65%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin: 14px 0 18px;
+      word-break: break-word;
+      box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.3);
+    }
+
+    .otp-input {
+      text-align: center;
+      font-size: 1.35rem !important;
       font-weight: 700;
-      color: #fcfbf8;
-      background: var(--ink-navy);
-      padding: 4px 11px;
-      border-radius: 6px;
-    }
-
-    .proker-timeline-tag {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--ochre-deep);
-      background: var(--paper-tint);
-      border: 1px solid #dfd7c7;
-      padding: 3px 10px;
-      border-radius: 6px;
-    }
-
-    .proker-title {
-      font-family: var(--font-serif);
-      font-size: 1.12rem;
-      color: var(--text-ink);
-      margin: 4px 0 8px;
-      line-height: 1.4;
-    }
-
-    .proker-desc {
-      font-size: 0.91rem;
-      line-height: 1.7;
-      color: #3f3f46;
-      margin: 0 0 12px;
-    }
-
-    .proker-meta-footer {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 18px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      padding-top: 10px;
-      border-top: 1px dashed #d6cfc2;
+      letter-spacing: 0.32em;
     }
 
     .footer {
-      background: var(--paper-tint);
-      border-top: 1px solid var(--stone-border);
-      color: var(--text-muted);
-      padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     }
 
     /* Efek Hover Khusus Perangkat Pointer (Desktop/Laptop) */
     @media (hover: hover) and (pointer: fine) {
-      .bidang-brand:hover .brand-icon {
-        transform: scale(1.06) rotate(-2deg);
+      .auth-brand:hover .brand-icon {
+        transform: scale(1.07) rotate(-3deg);
       }
-      .btn-hero-ghost:hover {
-        background: rgba(255, 255, 255, 0.16);
-        border-color: rgba(255, 255, 255, 0.5);
+      .auth-back-btn:hover {
+        background: #ffffff;
+        color: var(--primary);
         transform: translateY(-1px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
       }
-      .btn-hero-white:hover {
+      .form-group input:hover {
+        border-color: #94a3b8;
         background: #ffffff;
+      }
+      .password-toggle-btn:hover {
+        color: var(--primary);
+        background: #e2e8f0;
+      }
+      .btn-auth-submit:hover {
         transform: translateY(-2px);
-        box-shadow: 0 10px 22px rgba(10, 15, 25, 0.3);
+        box-shadow: 0 12px 24px -6px rgba(30, 58, 138, 0.55);
       }
-      .bidang-switch-btn:hover {
-        border-color: var(--ink-navy);
-        color: var(--ink-navy);
-        background: #fcfbf8;
-        transform: translateY(-2px);
-      }
-      .group-photo-frame:hover img {
-        transform: scale(1.02);
-      }
-      .pengurus-member-card:hover {
-        transform: translateY(-4px);
-        background: #ffffff;
-        border-color: #c8bfae;
-        box-shadow: 0 12px 24px -8px rgba(24, 24, 27, 0.1);
-      }
-      .proker-item-card:hover {
-        background: #ffffff;
-        border-color: #c8bfae;
-        transform: translateX(4px);
-        box-shadow: 0 10px 24px -10px rgba(24, 24, 27, 0.09);
-      }
-      .proker-item-card:hover::before {
-        transform: scaleY(1);
-        background: var(--ink-navy);
+      .btn-auth-submit:hover::after {
+        left: 140%;
       }
     }
 
     /* === Penyesuaian Mobile Phone (<= 768px) === */
     @media (max-width: 768px) {
-      .bidang-shell {
-        margin: 14px auto 44px;
-        padding: 0 14px;
-      }
-
-      .bidang-hero-card {
-        padding: 18px 16px 22px;
-        border-radius: 16px;
-        margin-bottom: 16px;
-      }
-
-      .bidang-hero-topbar {
-        padding-bottom: 14px;
-        margin-bottom: 18px;
-        gap: 12px;
-      }
-
-      .bidang-brand .brand-icon {
-        width: 40px;
-        height: 40px;
-      }
-
-      .bidang-brand .brand-title {
-        font-size: 1.05rem;
-      }
-
-      .bidang-brand .brand-subtitle {
-        font-size: 0.74rem;
-      }
-
-      .bidang-topbar-actions {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
-
-      .bidang-topbar-actions .btn {
-        width: 100%;
-        min-height: 40px;
-        padding: 8px 10px;
-        font-size: 0.78rem;
-        text-align: center;
-      }
-
-      .bidang-pill {
-        font-size: 0.74rem;
-        padding: 4px 10px;
-      }
-
-      .bidang-title {
-        font-size: 1.42rem;
-      }
-
-      .bidang-subtitle-desc {
-        font-size: 0.88rem;
-        line-height: 1.65;
-      }
-
-      /* Pemilih Bidang Kisi 2x2 */
-      .bidang-switcher {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        margin-bottom: 18px;
-      }
-
-      .bidang-switch-btn {
-        width: 100%;
-        min-height: 44px;
-        padding: 9px 10px;
-        font-size: 0.79rem;
-        line-height: 1.3;
-        text-align: center;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .bidang-section-card {
-        padding: 18px 16px;
-        border-radius: 14px;
-        margin-bottom: 18px;
-      }
-
-      .section-header-inline {
-        margin-bottom: 16px;
-        padding-bottom: 12px;
-      }
-
-      .section-header-inline h2 {
-        font-size: 1.14rem;
-      }
-
-      /* Galeri Foto Kelompok Tanpa Menutupi Gambar */
-      .group-photo-frame {
-        margin-bottom: 16px;
-      }
-
-      .group-photo-frame img {
-        max-height: 220px;
-      }
-
-      .group-photo-caption {
-        position: static;
-        background: var(--ink-navy);
-        padding: 12px 14px;
-        font-size: 0.8rem;
-        flex-direction: column;
+      .auth-main-wrap {
+        padding: 20px 14px;
         align-items: flex-start;
-        gap: 4px;
       }
 
-      /* Kisi Pengurus 2x2 */
-      .pengurus-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+      .form-group input:not(.otp-input) {
+        font-size: 16px; /* Mencegah auto-zoom otomatis di iOS/Safari */
+        padding: 12px 14px;
       }
 
-      .pengurus-member-card {
-        padding: 14px 10px;
+      .input-wrap input {
+        padding-right: 46px !important;
       }
 
-      .member-photo-box {
-        width: 68px;
-        height: 68px;
-        margin-bottom: 10px;
+      .password-toggle-btn {
+        width: 38px;
+        height: 38px;
+        right: 6px;
       }
 
-      .member-role-tag {
-        font-size: 0.69rem;
-        padding: 2px 8px;
-      }
-
-      .member-name {
+      .auth-tab-btn {
+        min-height: 42px;
         font-size: 0.86rem;
-        line-height: 1.35;
       }
 
-      .member-prodi {
-        font-size: 0.74rem;
-      }
-
-      /* Kartu Program Kerja */
-      .proker-list {
-        gap: 12px;
-      }
-
-      .proker-item-card {
-        padding: 16px 15px 16px 18px;
-      }
-
-      .proker-number-badge,
-      .proker-timeline-tag {
-        font-size: 0.73rem;
-        padding: 3px 9px;
-      }
-
-      .proker-title {
-        font-size: 1.02rem;
-      }
-
-      .proker-desc {
-        font-size: 0.86rem;
-        line-height: 1.62;
-      }
-
-      .proker-meta-footer {
-        flex-direction: column;
-        gap: 4px;
-        font-size: 0.78rem;
-      }
-
-      .skeleton-group-photo {
-        height: 200px;
+      .btn-auth-submit,
+      #resendOtpBtn,
+      #cancelV2lBtn {
+        min-height: 46px;
       }
 
       .footer p {
@@ -737,64 +460,244 @@
       }
     }
 
+    @media (max-width: 480px) {
+      .auth-main-wrap {
+        padding: 16px 12px;
+      }
+
+      .auth-card {
+        border-radius: 18px;
+      }
+
+      .auth-card-header {
+        padding: 18px 18px;
+        gap: 10px;
+      }
+
+      .auth-brand .brand-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .auth-brand-title {
+        font-size: 1.08rem;
+      }
+
+      .auth-brand-subtitle {
+        font-size: 0.74rem;
+      }
+
+      .auth-back-btn {
+        padding: 7px 11px;
+        font-size: 0.76rem;
+      }
+
+      .auth-card-body {
+        padding: 20px 18px 24px;
+      }
+
+      .active-session-box .btn {
+        flex: 1 1 auto;
+        min-height: 38px;
+        justify-content: center;
+      }
+    }
+
     @media (max-width: 360px) {
-      .bidang-switcher,
-      .pengurus-grid {
-        grid-template-columns: 1fr;
+      .auth-card-header {
+        flex-wrap: wrap;
+      }
+
+      .auth-back-btn {
+        width: 100%;
+      }
+
+      .otp-input {
+        letter-spacing: 0.24em;
       }
     }
   </style>
 </head>
-<body class="bidang-page-body">
+<body class="auth-page-shell">
 
-  <div class="bidang-shell">
+  <main class="auth-main-wrap">
+    <div class="auth-container">
+      <div class="auth-card">
 
-    <!-- 1. Kotak Utama Terpadu (Logo + Tombol Navigasi + Info Bidang Aktif) -->
-    <section class="bidang-hero-card">
-      <header class="bidang-hero-topbar">
-        <a href="index.html" class="bidang-brand">
-          <div class="brand-icon">
-            <img
-              src="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg"
-              alt="Logo UKM Limas FISIP Univ. Jember"
-              referrerpolicy="no-referrer"
-            />
-          </div>
-          <div>
-            <span class="brand-title">UKMF LIMAS</span>
-            <span class="brand-subtitle">Profil Pengurus & Program Kerja Bidang</span>
-          </div>
-        </a>
+        <!-- Header Terintegrasi Tanpa Gap -->
+        <div class="auth-card-header">
+          <div class="auth-header-orb" aria-hidden="true"></div>
 
-        <div class="bidang-topbar-actions">
-          <button type="button" id="backToTentangBtn" class="btn btn-hero-ghost btn-sm">
-            &larr; Tentang Limas
-          </button>
-          <a href="publikasi.html" class="btn btn-hero-white btn-sm">
-            Repositori &rarr;
+          <a href="index.html" class="auth-brand">
+            <div class="brand-icon">
+              <img
+                src="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg"
+                alt="Logo UKM Limas FISIP Univ. Jember"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div>
+              <span class="auth-brand-title">Sign In</span>
+              <span class="auth-brand-subtitle">Portal Publikasi Limas</span>
+            </div>
+          </a>
+
+          <a href="publikasi.html" class="auth-back-btn">
+            &larr; Publikasi
           </a>
         </div>
-      </header>
 
-      <div class="bidang-hero-inner">
-        <span id="bidangHeroPill" class="bidang-pill">01 • Bidang Organisasi</span>
-        <h1 id="bidangHeroTitle" class="bidang-title">Bidang Pengembangan Organisasi</h1>
-        <p id="bidangHeroDesc" class="bidang-subtitle-desc"></p>
+        <!-- Isi Kartu Login & Daftar -->
+        <div class="auth-card-body">
+          <div id="activeSessionBanner" class="active-session-box hidden">
+            <p style="margin: 0 0 10px;">
+              Anda sedang masuk sebagai <strong id="activeSessionName">-</strong> (<span id="activeSessionRole">-</span>).
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a href="publikasi.html" class="btn btn-primary btn-xs" style="text-decoration: none;">
+                Buka Repositori
+              </a>
+              <button type="button" id="switchAccountBtn" class="btn btn-outline btn-xs">
+                Keluar & Ganti Akun
+              </button>
+            </div>
+          </div>
+
+          <div id="authFormSection">
+            <div id="authTabsWrap" class="auth-tabs" role="tablist">
+              <div class="auth-tab-glider" aria-hidden="true"></div>
+              <button type="button" id="tabLoginBtn" class="auth-tab-btn active" role="tab" aria-selected="true">
+                Masuk Akun
+              </button>
+              <button type="button" id="tabRegisterBtn" class="auth-tab-btn" role="tab" aria-selected="false">
+                Daftar Penulis
+              </button>
+            </div>
+
+            <div id="authErrorBox" class="auth-error hidden"></div>
+
+            <!-- Form Login -->
+            <form id="loginForm" class="form-step-animate">
+              <div class="form-group">
+                <label for="loginEmail">Alamat Email</label>
+                <input type="email" id="loginEmail" name="loginEmail" placeholder="nama@email.com" required autocomplete="email" />
+              </div>
+
+              <div class="form-group">
+                <label for="loginPassword">Kata Sandi</label>
+                <div class="input-wrap">
+                  <input type="password" id="loginPassword" name="loginPassword" placeholder="Masukkan kata sandi" required autocomplete="current-password" style="padding-right: 44px;" />
+                  <button type="button" class="password-toggle-btn" data-target="loginPassword" aria-label="Tampilkan atau sembunyikan kata sandi">
+                    <svg class="icon-eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="icon-eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-auth-submit" style="margin-top: 6px;">
+                Lanjut ke Verifikasi 2 Langkah &rarr;
+              </button>
+            </form>
+
+            <!-- Form Daftar Penulis Baru -->
+            <form id="registerForm" class="hidden form-step-animate">
+              <div class="form-group">
+                <label for="regName">Nama Lengkap & Gelar (Opsional)</label>
+                <input type="text" id="regName" name="regName" placeholder="Contoh: Budi Santoso, S.IP." required />
+              </div>
+
+              <div class="form-group">
+                <label for="regEmail">Alamat Email Aktif</label>
+                <input type="email" id="regEmail" name="regEmail" placeholder="budi@gmail.com" required autocomplete="email" />
+              </div>
+
+              <div class="form-group">
+                <label for="regInstitution">Institusi / Fakultas</label>
+                <input type="text" id="regInstitution" name="regInstitution" value="UKMF LIMAS FISIP Univ. Jember" required />
+              </div>
+
+              <div class="form-group">
+                <label for="regPassword">Buat Kata Sandi</label>
+                <div class="input-wrap">
+                  <input type="password" id="regPassword" name="regPassword" placeholder="Minimal 6 karakter" minlength="6" required autocomplete="new-password" style="padding-right: 44px;" />
+                  <button type="button" class="password-toggle-btn" data-target="regPassword" aria-label="Tampilkan atau sembunyikan kata sandi">
+                    <svg class="icon-eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="icon-eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-auth-submit" style="margin-top: 6px;">
+                Daftar & Kirim Kode V2L &rarr;
+              </button>
+            </form>
+          </div>
+
+          <!-- Area Verifikasi 2 Langkah (V2L / OTP 6 Digit) -->
+          <div id="v2lSection" class="hidden form-step-animate">
+            <span class="badge">Keamanan Akun • V2L</span>
+            <h3 style="font-family: var(--font-serif); margin: 10px 0 6px; font-size: 1.25rem; color: #0f172a;">
+              Verifikasi 2 Langkah
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px; line-height: 1.5; word-break: break-word;">
+              Masukkan 6 digit kode verifikasi untuk mengonfirmasi identitas akun <strong id="v2lTargetEmail">-</strong>:
+            </p>
+
+            <div class="otp-display-box">
+              <span id="otpStatusText" style="font-size: 0.85rem; line-height: 1.55; display: block;">
+                Mengirim kode verifikasi 6 digit ke kotak masuk email Anda...
+              </span>
+            </div>
+
+            <div id="v2lErrorBox" class="auth-error hidden"></div>
+
+            <form id="v2lForm">
+              <div class="form-group">
+                <label for="otpInput">Masukkan Kode 6 Digit</label>
+                <input
+                  type="text"
+                  id="otpInput"
+                  name="otpInput"
+                  class="otp-input"
+                  maxlength="6"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  placeholder="••••••"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-auth-submit" style="margin-bottom: 10px;">
+                Verifikasi & Masuk ke Portal
+              </button>
+              <button type="button" id="resendOtpBtn" class="btn btn-outline" style="width: 100%; border-radius: 11px; margin-bottom: 8px;" disabled>
+                Kirim Ulang Kode (60d)
+              </button>
+              <button type="button" id="cancelV2lBtn" class="btn btn-outline" style="width: 100%; border-radius: 11px;">
+                Batal / Ganti Email
+              </button>
+            </form>
+          </div>
+        </div>
+
       </div>
-    </section>
+    </div>
+  </main>
 
-    <!-- 2. Nama-Nama Bidang di Bagian Bawah Kotak Utama -->
-    <nav class="bidang-switcher" aria-label="Pilih Bidang UKMF LIMAS">
-      <button type="button" class="bidang-switch-btn" data-bidang="organisasi">01 • Pengembangan Organisasi</button>
-      <button type="button" class="bidang-switch-btn" data-bidang="penelitian">02 • Penelitian</button>
-      <button type="button" class="bidang-switch-btn" data-bidang="wacana">03 • Pengembangan Wacana</button>
-      <button type="button" class="bidang-switch-btn" data-bidang="publikasi">04 • Publikasi</button>
-    </nav>
-
-    <!-- 3. Kontainer Dinamis Foto Pengurus & Program Kerja (Dengan Skeleton Loading) -->
-    <main id="bidangContentContainer" aria-live="polite"></main>
-
-  </div>
+  <div id="toastNotification" class="toast hidden"></div>
 
   <footer class="footer">
     <div class="container">
@@ -802,437 +705,425 @@
     </div>
   </footer>
 
-  <script>
-    // === DATA PENGURUS & PROGRAM KERJA TIAP BIDANG UKMF LIMAS ===
-    const DATA_BIDANG = {
-      organisasi: {
-        kode: "01 • Bidang Organisasi",
-        nama: "Bidang Pengembangan Organisasi",
-        deskripsi:
-          "Berfokus pada penguatan tata kelola internal, kaderisasi anggota baru, peningkatan kapasitas kepemimpinan, serta menjaga soliditas sumber daya mahasiswa di lingkungan UKMF LIMAS FISIP Universitas Jember.",
-        fotoKelompok:
-          "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80",
-        keteranganFoto: "Jajaran Pengurus Bidang Pengembangan Organisasi UKMF LIMAS",
-        pengurus: [
-          {
-            jabatan: "Ketua Bidang",
-            nama: "Koordinator Pengembangan Organisasi",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Ketua+PO&background=162238&color=fff&size=200"
-          },
-          {
-            jabatan: "Sekretaris Bidang",
-            nama: "Sekretaris Pengembangan Organisasi",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Sekretaris+PO&background=9a3412&color=fff&size=200"
-          },
-          {
-            jabatan: "Staf Bidang",
-            nama: "Staf Kaderisasi & Keanggotaan",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Staf+PO1&background=273859&color=fff&size=200"
-          },
-          {
-            jabatan: "Staf Bidang",
-            nama: "Staf Pengembangan SDM",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Staf+PO2&background=9a6b1f&color=fff&size=200"
-          }
-        ],
-        proker: [
-          {
-            judul: "Open Recruitment & Diklat Anggota Baru LIMAS",
-            waktu: "Awal Periode Kepengurusan",
-            sasaran: "Mahasiswa Baru FISIP Univ. Jember",
-            penjelasan:
-              "Rangkaian seleksi dan pendidikan dasar keorganisasian serta kepenulisan ilmiah untuk menyambut anggota baru, menanamkan nilai-nilai keilmiahan LIMAS, dan membekali dasar berpikir kritis."
-          },
-          {
-            judul: "Upgrading & Rapat Kerja Pengurus",
-            waktu: "Triwulan I",
-            sasaran: "Seluruh Pengurus UKMF LIMAS",
-            penjelasan:
-              "Kegiatan penyelarasan visi kepengurusan, perumusan kalender kerja tahunan antarbidang, serta pelatihan manajemen organisasi guna meningkatkan kinerja kolektif pengurus."
-          },
-          {
-            judul: "Evaluasi Tengah & Akhir Periode (Monitoring Internal)",
-            waktu: "Pertengahan & Akhir Periode",
-            sasaran: "Internal Pengurus & Anggota",
-            penjelasan:
-              "Forum evaluasi berkala terhadap ketercapaian program kerja setiap bidang, pemetaan kendala keanggotaan, serta penguatan ikatan kekeluargaan di internal UKMF LIMAS."
-          }
-        ]
-      },
-
-      penelitian: {
-        kode: "02 • Bidang Riset & Kajian",
-        nama: "Bidang Penelitian",
-        deskripsi:
-          "Mengelola kegiatan riset lapangan, pengkajian fenomena sosial berbasis data empiris, serta pendampingan intensif penyusunan Karya Tulis Ilmiah (KTI) dan delegasi lomba keilmiahan.",
-        fotoKelompok:
-          "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80",
-        keteranganFoto: "Jajaran Pengurus Bidang Penelitian UKMF LIMAS",
-        pengurus: [
-          {
-            jabatan: "Ketua Bidang",
-            nama: "Koordinator Bidang Penelitian",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Ketua+Lit&background=162238&color=fff&size=200"
-          },
-          {
-            jabatan: "Sekretaris Bidang",
-            nama: "Sekretaris Bidang Penelitian",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Sekretaris+Lit&background=9a3412&color=fff&size=200"
-          },
-          {
-            jabatan: "Staf Bidang",
-            nama: "Staf Metodologi & Riset Lapangan",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Staf+Lit1&background=273859&color=fff&size=200"
-          },
-          {
-            jabatan: "Staf Bidang",
-            nama: "Staf Pendampingan KTI & Lomba",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Staf+Lit2&background=9a6b1f&color=fff&size=200"
-          }
-        ],
-        proker: [
-          {
-            judul: "Sekolah Riset & Metodologi Ilmiah",
-            waktu: "Semester Ganjil",
-            sasaran: "Anggota UKMF LIMAS & Mahasiswa FISIP",
-            penjelasan:
-              "Pelatihan terstruktur mengenai perumusan masalah sosial, teknik pengumpulan data kualitatif maupun kuantitatif, pengolahan data lapangan, hingga penyusunan kerangka karya tulis ilmiah."
-          },
-          {
-            judul: "Riset Kolektif Fenomena Sosial Masyarakat",
-            waktu: "Berkala / Per Semester",
-            sasaran: "Tim Peneliti Anggota LIMAS",
-            penjelasan:
-              "Proyek penelitian lapangan kolaboratif yang mengkaji isu-isu sosial, kebijakan daerah, dan pemberdayaan masyarakat di wilayah Jember dan sekitarnya untuk menghasilkan laporan riset terpublikasi."
-          },
-          {
-            judul: "Klinik KTI & Inkubasi Delegasi Kompetisi",
-            waktu: "Sepanjang Tahun Akademik",
-            sasaran: "Delegasi Lomba KTI & PKM",
-            penjelasan:
-              "Pendampingan penulisan, bedah draf naskah, dan simulasi presentasi bagi tim mahasiswa yang mengikuti kompetisi karya tulis ilmiah tingkat regional maupun nasional."
-          }
-        ]
-      },
-
-      wacana: {
-        kode: "03 • Bidang Diskursus & Nalar",
-        nama: "Bidang Pengembangan Wacana",
-        deskripsi:
-          "Menjadi ruang dialektika intelektual, bedah fenomena sosial-politik aktual, serta pengasahan nalar kritis mahasiswa melalui forum kajian ilmiah terbuka.",
-        fotoKelompok:
-          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
-        keteranganFoto: "Jajaran Pengurus Bidang Pengembangan Wacana UKMF LIMAS",
-        pengurus: [
-          {
-            jabatan: "Ketua Bidang",
-            nama: "Koordinator Pengembangan Wacana",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Ketua+PW&background=162238&color=fff&size=200"
-          },
-          {
-            jabatan: "Sekretaris Bidang",
-            nama: "Sekretaris Pengembangan Wacana",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Sekretaris+PW&background=9a3412&color=fff&size=200"
-          },
-          {
-            jabatan: "Staf Bidang",
-            nama: "Staf Kajian Isu Strategis",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Staf+PW1&background=273859&color=fff&size=200"
-          },
-          {
-            jabatan: "Staf Bidang",
-            nama: "Staf Forum Diskusi & Dialektika",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Staf+PW2&background=9a6b1f&color=fff&size=200"
-          }
-        ],
-        proker: [
-          {
-            judul: "Diskusi Rutin & Bedah Isu Sosial-Politik",
-            waktu: "Dua Pekan Sekali",
-            sasaran: "Anggota LIMAS & Umum",
-            penjelasan:
-              "Forum diskusi terbuka yang membedah dinamika kebijakan publik, isu sosial kontemporer, serta pemikiran tokoh ilmu sosial untuk melatih ketajaman analisis dan budaya berdialog secara ilmiah."
-          },
-          {
-            judul: "Bedah Buku & Jurnal Ilmiah",
-            waktu: "Bulanan",
-            sasaran: "Mahasiswa FISIP Univ. Jember",
-            penjelasan:
-              "Kegiatan mengulas buku-buku referensi ilmu sosial dan politik serta artikel jurnal terkini guna memperkaya landasan teoretis mahasiswa dalam menyusun esai maupun penelitian."
-          },
-          {
-            judul: "Seminar / Simposium Wacana Publik",
-            waktu: "Semester Genap",
-            sasaran: "Civitas Akademika & Masyarakat",
-            penjelasan:
-              "Forum akademik berskala luas yang menghadirkan akademisi, praktisi, dan mahasiswa untuk mendiskusikan gagasan solutif atas persoalan strategis di tingkat daerah maupun nasional."
-          }
-        ]
-      },
-
-      publikasi: {
-        kode: "04 • Bidang Media & Diseminasi",
-        nama: "Bidang Publikasi",
-        deskripsi:
-          "Bertanggung jawab atas kurasi naskah, penerbitan karya ilmiah ke dalam repositori digital Portal Publikasi LIMAS, pengelolaan kanal media informasi, serta diseminasi gagasan ilmiah kepada publik.",
-        fotoKelompok:
-          "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
-        keteranganFoto: "Jajaran Pengurus Bidang Publikasi UKMF LIMAS",
-        pengurus: [
-          {
-            jabatan: "Ketua Bidang",
-            nama: "Koordinator Bidang Publikasi",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Ketua+Pub&background=162238&color=fff&size=200"
-          },
-          {
-            jabatan: "Sekretaris Bidang",
-            nama: "Sekretaris Bidang Publikasi",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Sekretaris+Pub&background=9a3412&color=fff&size=200"
-          },
-          {
-            jabatan: "Staf Bidang",
-            nama: "Staf Kurasi & Repositori Kalis",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Staf+Pub1&background=273859&color=fff&size=200"
-          },
-          {
-            jabatan: "Staf Bidang",
-            nama: "Staf Media Kreatif & Diseminasi",
-            prodi: "FISIP Universitas Jember",
-            foto: "https://ui-avatars.com/api/?name=Staf+Pub2&background=9a6b1f&color=fff&size=200"
-          }
-        ],
-        proker: [
-          {
-            judul: "Pengelolaan Portal Repositori Ilmiah Kalis",
-            waktu: "Berkelanjutan",
-            sasaran: "Penulis & Pembaca Publik",
-            penjelasan:
-              "Melakukan kurasi kelayakan naskah esai, artikel, dan karya tulis ilmiah yang masuk, mengelola metadata publikasi, serta memastikan arsip karya anggota terdokumentasi secara terbuka."
-          },
-          {
-            judul: "Penerbitan Antologi Esai & Buletin Ilmiah",
-            waktu: "Akhir Semester",
-            sasaran: "Anggota UKMF LIMAS",
-            penjelasan:
-              "Menghimpun dan menyunting tulisan terbaik hasil kajian maupun riset anggota menjadi buku antologi esai atau buletin berkala sebagai rekam jejak intelektual organisasi."
-          },
-          {
-            judul: "Diseminasi Infografis & Publikasi Digital",
-            waktu: "Mingguan",
-            sasaran: "Publik & Media Sosial",
-            penjelasan:
-              "Mengemas ringkasan temuan penelitian dan hasil kajian diskusi ke dalam sajian visual infografis yang komunikatif agar mudah dipahami oleh masyarakat luas."
-          }
-        ]
-      }
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="akses-guard.js"></script>
+  <script type="module">
+    const STORAGE_KEYS = {
+      USERS: "kalis_users_v1",
+      CURRENT_USER: "kalis_current_user_v1"
     };
 
-    const bidangHeroPill = document.getElementById("bidangHeroPill");
-    const bidangHeroTitle = document.getElementById("bidangHeroTitle");
-    const bidangHeroDesc = document.getElementById("bidangHeroDesc");
-    const container = document.getElementById("bidangContentContainer");
-    const switchButtons = document.querySelectorAll(".bidang-switch-btn");
+    const ADMIN_EMAIL = "ukmflimas0@gmail.com";
 
-    let activeRenderTimer = null;
+    // === KONFIGURASI EMAILJS ===
+    const EMAILJS_PUBLIC_KEY = "wccp-_oZVDCekjzes";
+    const EMAILJS_SERVICE_ID = "service_zf68vm8";
+    const EMAILJS_TEMPLATE_ID = "template_2nvbroh";
 
-    document.getElementById("backToTentangBtn").addEventListener("click", () => {
-      if (window.opener && !window.opener.closed) {
-        window.close();
-      } else {
-        window.location.href = "index.html#bidang-limas";
-      }
-    });
-
-    function getBidangSkeletonHTML() {
-      const skeletonMembers = Array.from({ length: 4 })
-        .map(
-          () => `
-          <div class="pengurus-member-card">
-            <div class="skeleton-pulse skeleton-avatar"></div>
-            <div class="skeleton-pulse skeleton-line short center" style="height: 20px;"></div>
-            <div class="skeleton-pulse skeleton-line medium center" style="height: 16px;"></div>
-            <div class="skeleton-pulse skeleton-line short center" style="margin-bottom: 0;"></div>
-          </div>
-        `
-        )
-        .join("");
-
-      const skeletonProkers = Array.from({ length: 3 })
-        .map(
-          () => `
-          <div class="proker-item-card">
-            <div class="proker-top-row">
-              <div class="skeleton-pulse" style="width: 130px; height: 24px;"></div>
-              <div class="skeleton-pulse" style="width: 165px; height: 22px;"></div>
-            </div>
-            <div class="skeleton-pulse skeleton-line medium" style="height: 20px; margin: 10px 0 12px;"></div>
-            <div class="skeleton-pulse skeleton-line long"></div>
-            <div class="skeleton-pulse skeleton-line" style="width: 82%; margin-bottom: 14px;"></div>
-            <div class="proker-meta-footer">
-              <div class="skeleton-pulse" style="width: 210px; height: 14px;"></div>
-              <div class="skeleton-pulse" style="width: 220px; height: 14px;"></div>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-
-      return `
-        <section class="bidang-section-card" aria-hidden="true">
-          <div class="section-header-inline">
-            <div>
-              <div class="skeleton-pulse skeleton-pill"></div>
-              <div class="skeleton-pulse skeleton-heading"></div>
-            </div>
-            <div class="skeleton-pulse skeleton-tag-right"></div>
-          </div>
-          <div class="skeleton-pulse skeleton-group-photo"></div>
-          <div class="pengurus-grid">
-            ${skeletonMembers}
-          </div>
-        </section>
-
-        <section class="bidang-section-card" aria-hidden="true">
-          <div class="section-header-inline">
-            <div>
-              <div class="skeleton-pulse skeleton-pill"></div>
-              <div class="skeleton-pulse skeleton-heading"></div>
-            </div>
-            <div class="skeleton-pulse skeleton-tag-right"></div>
-          </div>
-          <div class="proker-list">
-            ${skeletonProkers}
-          </div>
-        </section>
-      `;
+    if (window.emailjs && EMAILJS_PUBLIC_KEY) {
+      emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
     }
 
-    function renderBidang(key) {
-      const data = DATA_BIDANG[key] || DATA_BIDANG.organisasi;
-      const activeKey = DATA_BIDANG[key] ? key : "organisasi";
-
-      document.title = `${data.nama} — Program Kerja & Pengurus UKMF LIMAS`;
-
-      bidangHeroPill.textContent = data.kode;
-      bidangHeroTitle.textContent = data.nama;
-      bidangHeroDesc.textContent = data.deskripsi;
-
-      switchButtons.forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.bidang === activeKey);
-      });
-
-      if (activeRenderTimer) {
-        clearTimeout(activeRenderTimer);
+    async function getFirebaseAuthTools() {
+      if (window.KalisAuthBridge && window.KalisAuthBridge.auth) {
+        return window.KalisAuthBridge;
       }
-
-      container.setAttribute("aria-busy", "true");
-      container.innerHTML = getBidangSkeletonHTML();
-
-      activeRenderTimer = setTimeout(() => {
-        const pengurusHtml = data.pengurus
-          .map(
-            (person) => `
-            <div class="pengurus-member-card">
-              <div class="member-photo-box">
-                <img src="${person.foto}" alt="${person.nama}" referrerpolicy="no-referrer" />
-              </div>
-              <span class="member-role-tag">${person.jabatan}</span>
-              <h4 class="member-name">${person.nama}</h4>
-              <p class="member-prodi">${person.prodi}</p>
-            </div>
-          `
-          )
-          .join("");
-
-        const prokerHtml = data.proker
-          .map(
-            (item, index) => `
-            <article class="proker-item-card">
-              <div class="proker-top-row">
-                <span class="proker-number-badge">Program Kerja 0${index + 1}</span>
-                <span class="proker-timeline-tag">Pelaksanaan: ${item.waktu}</span>
-              </div>
-              <h3 class="proker-title">${item.judul}</h3>
-              <p class="proker-desc">${item.penjelasan}</p>
-              <div class="proker-meta-footer">
-                <span><strong>Sasaran:</strong> ${item.sasaran}</span>
-                <span><strong>Penanggung Jawab:</strong> ${data.nama}</span>
-              </div>
-            </article>
-          `
-          )
-          .join("");
-
-        container.innerHTML = `
-          <!-- 1. Foto & Struktur Pengurus Bidang -->
-          <section class="bidang-section-card">
-            <div class="section-header-inline">
-              <div>
-                <span class="badge">Susunan Personalia</span>
-                <h2>Foto & Pengurus ${data.nama}</h2>
-              </div>
-              <span class="theme-tag">${data.pengurus.length} Pengurus Bidang</span>
-            </div>
-
-            <div class="group-photo-frame">
-              <img src="${data.fotoKelompok}" alt="${data.keteranganFoto}" referrerpolicy="no-referrer" />
-              <div class="group-photo-caption">
-                <strong>${data.keteranganFoto}</strong>
-                <span>UKMF LIMAS FISIP Universitas Jember</span>
-              </div>
-            </div>
-
-            <div class="pengurus-grid">
-              ${pengurusHtml}
-            </div>
-          </section>
-
-          <!-- 2. Program Kerja & Penjelasan -->
-          <section class="bidang-section-card">
-            <div class="section-header-inline">
-              <div>
-                <span class="badge">Agenda & Rencana Aksi</span>
-                <h2>Program Kerja ${data.nama}</h2>
-              </div>
-              <span class="theme-tag">${data.proker.length} Program Kerja Utama</span>
-            </div>
-
-            <div class="proker-list">
-              ${prokerHtml}
-            </div>
-          </section>
-        `;
-        container.setAttribute("aria-busy", "false");
-      }, 480);
+      const appMod = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
+      const authMod = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js");
+      const firebaseConfig = {
+        apiKey: "AIzaSyBUC-vzUdnbQTqJOawOCm5pxhp_aNt-LCs",
+        authDomain: "portal-publikasi-limas.firebaseapp.com",
+        projectId: "portal-publikasi-limas",
+        storageBucket: "portal-publikasi-limas.firebasestorage.app",
+        messagingSenderId: "903763854723",
+        appId: "1:903763854723:web:f1710bf66edc069bf262b6",
+        measurementId: "G-V8NLPXB015"
+      };
+      const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(firebaseConfig);
+      const auth = authMod.getAuth(app);
+      window.KalisAuthBridge = {
+        auth,
+        signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+        createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+        signOut: authMod.signOut
+      };
+      return window.KalisAuthBridge;
     }
 
-    switchButtons.forEach((btn) => {
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key) || sessionStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      const serialized = JSON.stringify(value);
+      try { localStorage.setItem(key, serialized); } catch (e) {}
+      try { sessionStorage.setItem(key, serialized); } catch (e) {}
+    }
+
+    let currentUser = readStorage(STORAGE_KEYS.CURRENT_USER, null);
+    let pendingAuthUser = null;
+    let activeOtpCode = "";
+    let resendCooldownTimer = null;
+
+    const activeSessionBanner = document.getElementById("activeSessionBanner");
+    const activeSessionName = document.getElementById("activeSessionName");
+    const activeSessionRole = document.getElementById("activeSessionRole");
+    const switchAccountBtn = document.getElementById("switchAccountBtn");
+
+    const authFormSection = document.getElementById("authFormSection");
+    const authTabsWrap = document.getElementById("authTabsWrap");
+    const tabLoginBtn = document.getElementById("tabLoginBtn");
+    const tabRegisterBtn = document.getElementById("tabRegisterBtn");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+    const registerSubmitBtn = document.getElementById("registerSubmitBtn");
+    const authErrorBox = document.getElementById("authErrorBox");
+
+    const v2lSection = document.getElementById("v2lSection");
+    const v2lTargetEmail = document.getElementById("v2lTargetEmail");
+    const otpStatusText = document.getElementById("otpStatusText");
+    const v2lForm = document.getElementById("v2lForm");
+    const otpInput = document.getElementById("otpInput");
+    const v2lErrorBox = document.getElementById("v2lErrorBox");
+    const resendOtpBtn = document.getElementById("resendOtpBtn");
+    const cancelV2lBtn = document.getElementById("cancelV2lBtn");
+    const toastNotification = document.getElementById("toastNotification");
+
+    function showToast(message) {
+      if (!toastNotification) return;
+      toastNotification.textContent = message;
+      toastNotification.classList.remove("hidden");
+      setTimeout(() => toastNotification.classList.add("hidden"), 3000);
+    }
+
+    function showAuthError(msg) {
+      if (!authErrorBox) return;
+      authErrorBox.textContent = msg;
+      authErrorBox.classList.remove("hidden");
+      authErrorBox.style.animation = "none";
+      authErrorBox.offsetHeight;
+      authErrorBox.style.animation = "";
+    }
+
+    function hideAuthError() {
+      if (authErrorBox) authErrorBox.classList.add("hidden");
+    }
+
+    // Tombol Intip / Sembunyikan Kata Sandi
+    document.querySelectorAll(".password-toggle-btn").forEach((btn) => {
+      if (btn.dataset.toggleBound === "true") return;
+      btn.dataset.toggleBound = "true";
+
       btn.addEventListener("click", () => {
-        const selected = btn.dataset.bidang;
-        const nextUrl = `bidang.html?bidang=${selected}`;
-        window.history.replaceState({}, "", nextUrl);
-        renderBidang(selected);
+        const targetInput = document.getElementById(btn.dataset.target);
+        if (!targetInput) return;
+
+        const isPassword = targetInput.type === "password";
+        targetInput.type = isPassword ? "text" : "password";
+        btn.style.color = isPassword ? "var(--primary)" : "#64748b";
+
+        const eyeOpen = btn.querySelector(".icon-eye-open");
+        const eyeClosed = btn.querySelector(".icon-eye-closed");
+        if (eyeOpen && eyeClosed) {
+          eyeOpen.classList.toggle("hidden", isPassword);
+          eyeClosed.classList.toggle("hidden", !isPassword);
+        }
       });
     });
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const initialBidang = (urlParams.get("bidang") || "organisasi").toLowerCase();
-    renderBidang(initialBidang);
+    function renderActiveSessionBanner() {
+      if (!activeSessionBanner) return;
+      if (currentUser && currentUser.email) {
+        if (activeSessionName) activeSessionName.textContent = currentUser.name;
+        if (activeSessionRole) {
+          activeSessionRole.textContent = currentUser.role === "admin" ? "Admin Limas" : "Penulis";
+        }
+        activeSessionBanner.classList.remove("hidden");
+      } else {
+        activeSessionBanner.classList.add("hidden");
+      }
+    }
+
+    if (switchAccountBtn) {
+      switchAccountBtn.addEventListener("click", async () => {
+        currentUser = null;
+        writeStorage(STORAGE_KEYS.CURRENT_USER, null);
+        try {
+          const bridge = await getFirebaseAuthTools();
+          await bridge.signOut(bridge.auth);
+        } catch (e) {}
+        renderActiveSessionBanner();
+        showToast("Sesi akun sebelumnya telah dikeluarkan.");
+      });
+    }
+
+    if (tabLoginBtn && tabRegisterBtn) {
+      tabLoginBtn.addEventListener("click", () => {
+        hideAuthError();
+        if (authTabsWrap) authTabsWrap.classList.remove("is-register");
+        tabLoginBtn.classList.add("active");
+        tabLoginBtn.setAttribute("aria-selected", "true");
+        tabRegisterBtn.classList.remove("active");
+        tabRegisterBtn.setAttribute("aria-selected", "false");
+
+        if (registerForm) registerForm.classList.add("hidden");
+        if (loginForm) loginForm.classList.remove("hidden");
+      });
+
+      tabRegisterBtn.addEventListener("click", () => {
+        hideAuthError();
+        if (authTabsWrap) authTabsWrap.classList.add("is-register");
+        tabRegisterBtn.classList.add("active");
+        tabRegisterBtn.setAttribute("aria-selected", "true");
+        tabLoginBtn.classList.remove("active");
+        tabLoginBtn.setAttribute("aria-selected", "false");
+
+        if (loginForm) loginForm.classList.add("hidden");
+        if (registerForm) registerForm.classList.remove("hidden");
+      });
+    }
+
+    function startResendCooldown(seconds) {
+      clearInterval(resendCooldownTimer);
+      if (!resendOtpBtn) return;
+
+      let remaining = seconds;
+      resendOtpBtn.disabled = true;
+      resendOtpBtn.textContent = `Kirim Ulang Kode (${remaining}d)`;
+
+      resendCooldownTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(resendCooldownTimer);
+          resendOtpBtn.disabled = false;
+          resendOtpBtn.textContent = "Kirim Ulang Kode OTP";
+        } else {
+          resendOtpBtn.textContent = `Kirim Ulang Kode (${remaining}d)`;
+        }
+      }, 1000);
+    }
+
+    function sendOtpEmail(targetUser, code) {
+      if (otpStatusText) {
+        otpStatusText.textContent = "Sedang mengirim kode verifikasi 6 digit ke " + targetUser.email + "...";
+      }
+
+      if (!window.emailjs || !EMAILJS_PUBLIC_KEY || !EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID) {
+        if (otpStatusText) {
+          otpStatusText.textContent = "SDK EmailJS belum termuat. Periksa koneksi internet Anda.";
+        }
+        return;
+      }
+
+      emailjs
+        .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_email: targetUser.email,
+          to_name: targetUser.name,
+          otp_code: code
+        })
+        .then(() => {
+          if (otpStatusText) {
+            otpStatusText.innerHTML =
+              "&#9989; Kode OTP 6 digit telah dikirim ke <strong>" +
+              targetUser.email +
+              "</strong>.<br><span style='font-size:0.78rem; opacity:0.85;'>Silakan periksa Kotak Masuk atau folder Spam.</span>";
+          }
+        })
+        .catch((err) => {
+          console.error("EmailJS Error:", err);
+          const errDetail = (err && (err.text || err.message)) ? ` (${err.text || err.message})` : "";
+          if (otpStatusText) {
+            otpStatusText.innerHTML =
+              "&#9888;&#65039; Gagal mengirim email" + errDetail + ". Periksa pengaturan Template & Service di EmailJS.";
+          }
+        });
+    }
+
+    function startV2LStep(userObj) {
+      const emailLower = (userObj.email || "").trim().toLowerCase();
+      pendingAuthUser = {
+        name: userObj.name || (emailLower === ADMIN_EMAIL ? "Admin Utama UKMF LIMAS" : emailLower.split("@")[0]),
+        email: emailLower,
+        institution: userObj.institution || "UKMF LIMAS FISIP Univ. Jember",
+        role: emailLower === ADMIN_EMAIL ? "admin" : "penulis",
+        bio: userObj.bio || (emailLower === ADMIN_EMAIL ? "Pengurus & Admin Resmi UKMF LIMAS FISIP Universitas Jember" : "Penulis Karya Tulis Ilmiah Limas"),
+        avatar: userObj.avatar || ""
+      };
+
+      activeOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+
+      if (v2lTargetEmail) v2lTargetEmail.textContent = pendingAuthUser.email;
+      if (otpInput) otpInput.value = "";
+      if (v2lErrorBox) v2lErrorBox.classList.add("hidden");
+
+      if (authFormSection) authFormSection.classList.add("hidden");
+      if (v2lSection) v2lSection.classList.remove("hidden");
+      if (otpInput) otpInput.focus();
+
+      sendOtpEmail(pendingAuthUser, activeOtpCode);
+      startResendCooldown(60);
+    }
+
+    if (resendOtpBtn) {
+      resendOtpBtn.addEventListener("click", () => {
+        if (!pendingAuthUser) return;
+        activeOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+        sendOtpEmail(pendingAuthUser, activeOtpCode);
+        startResendCooldown(60);
+      });
+    }
+
+    if (loginForm) {
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideAuthError();
+
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        const password = document.getElementById("loginPassword").value;
+
+        if (loginSubmitBtn) {
+          loginSubmitBtn.disabled = true;
+          loginSubmitBtn.textContent = "Memeriksa kredensial...";
+        }
+
+        try {
+          const bridge = await getFirebaseAuthTools();
+          const cred = await bridge.signInWithEmailAndPassword(bridge.auth, email, password);
+          const cachedUsers = readStorage(STORAGE_KEYS.USERS, []);
+          const existingProfile = Array.isArray(cachedUsers)
+            ? cachedUsers.find((u) => (u.email || "").toLowerCase().trim() === email)
+            : null;
+
+          startV2LStep(
+            existingProfile || {
+              name: cred.user.displayName || (email === ADMIN_EMAIL ? "Admin Utama UKMF LIMAS" : email.split("@")[0]),
+              email,
+              institution: "UKMF LIMAS FISIP Univ. Jember",
+              role: email === ADMIN_EMAIL ? "admin" : "penulis"
+            }
+          );
+        } catch (err) {
+          console.error("Detail Error Login:", err && err.code, err && err.message);
+          showAuthError("Gagal masuk (" + ((err && err.code) || "error") + "). Periksa kredensial atau pengaturan Firebase.");
+        } finally {
+          if (loginSubmitBtn) {
+            loginSubmitBtn.disabled = false;
+            loginSubmitBtn.innerHTML = "Lanjut ke Verifikasi 2 Langkah &rarr;";
+          }
+        }
+      });
+    }
+
+    if (registerForm) {
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideAuthError();
+
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim().toLowerCase();
+        const institution = document.getElementById("regInstitution").value.trim();
+        const password = document.getElementById("regPassword").value;
+
+        if (!name || !email || !institution || password.length < 6) {
+          showAuthError("Harap lengkapi seluruh data dan pastikan sandi minimal 6 karakter.");
+          return;
+        }
+
+        if (registerSubmitBtn) {
+          registerSubmitBtn.disabled = true;
+          registerSubmitBtn.textContent = "Mendaftarkan akun...";
+        }
+
+        try {
+          const bridge = await getFirebaseAuthTools();
+          await bridge.createUserWithEmailAndPassword(bridge.auth, email, password);
+
+          const newUser = {
+            name,
+            email,
+            institution,
+            role: email === ADMIN_EMAIL ? "admin" : "penulis",
+            bio: "Penulis Karya Tulis Ilmiah Limas"
+          };
+
+          const cachedUsers = readStorage(STORAGE_KEYS.USERS, []);
+          const updatedUsers = Array.isArray(cachedUsers)
+            ? cachedUsers.filter((u) => (u.email || "").toLowerCase().trim() !== email)
+            : [];
+          updatedUsers.push(newUser);
+          writeStorage(STORAGE_KEYS.USERS, updatedUsers);
+
+          startV2LStep(newUser);
+        } catch (err) {
+          console.error("Detail Error Daftar:", err && err.code, err && err.message);
+          if (err && err.code === "auth/email-already-in-use") {
+            showAuthError("Email ini sudah terdaftar. Silakan masuk melalui tab Masuk Akun.");
+          } else {
+            showAuthError("Gagal mendaftarkan akun (" + ((err && err.code) || "error") + "). Pastikan format email benar dan sandi minimal 6 karakter.");
+          }
+        } finally {
+          if (registerSubmitBtn) {
+            registerSubmitBtn.disabled = false;
+            registerSubmitBtn.innerHTML = "Daftar & Kirim Kode V2L &rarr;";
+          }
+        }
+      });
+    }
+
+    if (v2lForm) {
+      v2lForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (v2lErrorBox) v2lErrorBox.classList.add("hidden");
+
+        const enteredOtp = otpInput ? otpInput.value.trim() : "";
+        if (!pendingAuthUser) {
+          if (v2lSection) v2lSection.classList.add("hidden");
+          if (authFormSection) authFormSection.classList.remove("hidden");
+          return;
+        }
+
+        if (enteredOtp !== activeOtpCode) {
+          if (v2lErrorBox) {
+            v2lErrorBox.textContent = "Kode OTP 6 digit tidak sesuai. Periksa kembali kode verifikasi Anda.";
+            v2lErrorBox.classList.remove("hidden");
+            v2lErrorBox.style.animation = "none";
+            v2lErrorBox.offsetHeight;
+            v2lErrorBox.style.animation = "";
+          }
+          return;
+        }
+
+        clearInterval(resendCooldownTimer);
+        writeStorage(STORAGE_KEYS.CURRENT_USER, pendingAuthUser);
+        showToast(`Selamat datang, ${pendingAuthUser.name}!`);
+
+        setTimeout(() => {
+          window.location.href = "publikasi.html";
+        }, 650);
+      });
+    }
+
+    if (cancelV2lBtn) {
+      cancelV2lBtn.addEventListener("click", async () => {
+        pendingAuthUser = null;
+        activeOtpCode = "";
+        clearInterval(resendCooldownTimer);
+        try {
+          const bridge = await getFirebaseAuthTools();
+          await bridge.signOut(bridge.auth);
+        } catch (e) {}
+        if (v2lSection) v2lSection.classList.add("hidden");
+        if (authFormSection) authFormSection.classList.remove("hidden");
+      });
+    }
+
+    renderActiveSessionBanner();
   </script>
   <script src="cursor-effects.js"></script>
   <script src="bantuan.js"></script>
