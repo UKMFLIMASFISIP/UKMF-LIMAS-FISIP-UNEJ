@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <script type="module" src="firebase-sync.js"></script>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Pusat Bantuan & Layanan Redaksi — Kalis UKMF LIMAS</title>
   <link rel="icon" type="image/jpeg" href="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,14 +24,43 @@
       --text-muted: #52525b;
     }
 
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       background-color: var(--paper-bg);
       color: var(--text-ink);
       margin: 0;
+      overflow-x: hidden;
+      width: 100%;
     }
 
     body a {
       text-decoration: none;
+    }
+
+    /* Drawer Navigasi Responsif */
+    .drawer-backdrop {
+      backdrop-filter: blur(4px);
+      background: rgba(15, 20, 30, 0.55);
+    }
+
+    .nav-drawer {
+      background: #fcfbf8;
+      border-right: 1px solid var(--stone-border);
+      box-shadow: 20px 0 48px rgba(24, 24, 27, 0.16);
+      max-width: 86vw;
+      height: 100dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     }
 
     .help-shell {
@@ -65,6 +95,24 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
+    }
+
+    .help-topbar-left .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .help-topbar-left .brand-icon {
+      flex-shrink: 0;
+    }
+
+    .help-topbar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .help-hamburger {
@@ -79,6 +127,7 @@
       justify-content: center;
       gap: 5px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .help-hamburger .hamburger-line {
@@ -91,6 +140,7 @@
     .btn-header-ghost {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       padding: 8px 14px;
       border-radius: 9px;
@@ -104,6 +154,7 @@
     .btn-header-gold {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       padding: 8px 15px;
       border-radius: 9px;
@@ -134,6 +185,7 @@
     .help-hero-title {
       font-family: var(--font-serif);
       font-size: 1.75rem;
+      line-height: 1.3;
       margin: 12px 0 8px;
       color: #ffffff;
     }
@@ -143,7 +195,7 @@
       font-size: 0.94rem;
       max-width: 740px;
       margin: 0;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .help-grid-user {
@@ -174,6 +226,7 @@
       margin: 0 0 20px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--stone-border);
+      line-height: 1.55;
     }
 
     .quick-topics-wrap {
@@ -188,15 +241,10 @@
       border: 1px solid #dfd7c7;
       color: var(--ink-navy);
       border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.76rem;
+      padding: 6px 12px;
+      font-size: 0.77rem;
       font-weight: 600;
       cursor: pointer;
-    }
-
-    .quick-topic-pill:hover {
-      background: #f1ede4;
-      border-color: var(--ochre-gold);
     }
 
     .help-form-group {
@@ -226,6 +274,14 @@
       font-family: var(--font-sans);
       font-size: 0.9rem;
       color: var(--text-ink);
+    }
+
+    .help-input:focus,
+    .help-select:focus,
+    .help-textarea:focus {
+      outline: none;
+      border-color: var(--ink-navy);
+      box-shadow: 0 0 0 3px rgba(200, 150, 62, 0.22);
     }
 
     .help-textarea {
@@ -259,6 +315,10 @@
       margin-bottom: 16px;
     }
 
+    .ticket-box:last-child {
+      margin-bottom: 0;
+    }
+
     .ticket-box-header {
       display: flex;
       align-items: center;
@@ -279,12 +339,15 @@
       font-size: 1.02rem;
       color: var(--text-ink);
       margin: 0 0 6px;
+      word-break: break-word;
     }
 
     .ticket-sender-meta {
       font-size: 0.8rem;
       color: var(--text-muted);
       margin-bottom: 12px;
+      line-height: 1.5;
+      word-break: break-word;
     }
 
     .ticket-question-body {
@@ -295,6 +358,7 @@
       font-size: 0.9rem;
       line-height: 1.65;
       margin-bottom: 12px;
+      word-break: break-word;
     }
 
     .reply-thread-item {
@@ -320,7 +384,8 @@
     .reply-thread-top {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--ink-navy);
@@ -331,12 +396,13 @@
       font-size: 0.88rem;
       line-height: 1.6;
       color: var(--text-ink);
+      word-break: break-word;
     }
 
     .escalate-admin-btn {
       width: 100%;
       margin-top: 12px;
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-radius: 9px;
       border: 1px dashed var(--ochre-gold);
       background: #fefce8;
@@ -344,10 +410,7 @@
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-    }
-
-    .escalate-admin-btn:hover {
-      background: #fef9c3;
+      line-height: 1.45;
     }
 
     .followup-row {
@@ -358,8 +421,16 @@
 
     .followup-row .help-input {
       flex: 1;
-      padding: 8px 12px;
-      font-size: 0.85rem;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+    }
+
+    .admin-reply-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .admin-stats-bar {
@@ -383,6 +454,7 @@
       font-weight: 700;
       text-transform: uppercase;
       color: var(--text-muted);
+      margin-bottom: 4px;
     }
 
     .admin-stat-pill strong {
@@ -406,12 +478,183 @@
       z-index: 400;
     }
 
+    .footer {
+      padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Hover Khusus Perangkat Pointer (Desktop/Laptop) */
+    @media (hover: hover) and (pointer: fine) {
+      .quick-topic-pill:hover {
+        background: #f1ede4;
+        border-color: var(--ochre-gold);
+      }
+      .escalate-admin-btn:hover {
+        background: #fef9c3;
+      }
+    }
+
     @media (max-width: 860px) {
       .help-grid-user {
         grid-template-columns: 1fr;
       }
       .admin-stats-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    /* === Penyesuaian Mobile Phone (<= 768px) === */
+    @media (max-width: 768px) {
+      .help-shell {
+        margin: 14px auto 44px;
+        padding: 0 14px;
+      }
+
+      .help-hero-card {
+        border-radius: 16px;
+        margin-bottom: 18px;
+      }
+
+      .help-topbar {
+        padding: 14px 16px;
+        gap: 12px;
+      }
+
+      .help-topbar-left {
+        width: 100%;
+        gap: 12px;
+      }
+
+      .help-topbar-left .brand-icon {
+        width: 38px;
+        height: 38px;
+      }
+
+      .help-topbar-left .brand-title {
+        font-size: 1.02rem;
+        line-height: 1.25;
+      }
+
+      .help-topbar-left .brand-subtitle {
+        font-size: 0.74rem;
+      }
+
+      .help-topbar-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .btn-header-ghost,
+      .btn-header-gold {
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 10px;
+        font-size: 0.8rem;
+      }
+
+      .help-hero-body {
+        padding: 18px 16px 22px;
+      }
+
+      .help-badge {
+        font-size: 0.72rem;
+      }
+
+      .help-hero-title {
+        font-size: 1.32rem;
+      }
+
+      .help-hero-desc {
+        font-size: 0.86rem;
+        line-height: 1.6;
+      }
+
+      .admin-stats-bar {
         grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .admin-stat-pill {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+      }
+
+      .admin-stat-pill span {
+        margin-bottom: 0;
+      }
+
+      .admin-stat-pill strong {
+        font-size: 1.25rem;
+      }
+
+      .help-card {
+        padding: 18px 16px;
+        border-radius: 14px;
+      }
+
+      .help-card-title {
+        font-size: 1.1rem;
+      }
+
+      .help-card-sub {
+        font-size: 0.82rem;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+      }
+
+      .help-input,
+      .help-select,
+      .help-textarea,
+      .followup-row .help-input {
+        font-size: 16px; /* Mencegah auto-zoom di iOS */
+        min-height: 44px;
+      }
+
+      .help-submit-btn {
+        min-height: 44px;
+      }
+
+      .ticket-box {
+        padding: 15px 14px;
+      }
+
+      .toast-banner {
+        left: 14px;
+        right: 14px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        text-align: center;
+        font-size: 0.84rem;
+      }
+
+      .footer p {
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .followup-row {
+        flex-direction: column;
+      }
+
+      .followup-row button {
+        width: 100%;
+        min-height: 42px;
+      }
+
+      .admin-reply-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .admin-reply-actions button {
+        width: 100%;
+        min-height: 42px;
       }
     }
   </style>
@@ -486,7 +729,7 @@
           </a>
         </div>
 
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div class="help-topbar-actions">
           <a href="publikasi.html" class="btn-header-ghost">&larr; Repositori</a>
           <a href="unggah.html" class="btn-header-gold">+ Unggah Naskah</a>
         </div>
@@ -683,16 +926,26 @@
 
     const navDrawer = document.getElementById("navDrawer");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
-    document.getElementById("hamburgerBtn").addEventListener("click", () => {
+    function openDrawer() {
       navDrawer.classList.add("open");
       drawerBackdrop.classList.remove("hidden");
-    });
-    const closeDrawer = () => {
+      navDrawer.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+    function closeDrawer() {
       navDrawer.classList.remove("open");
       drawerBackdrop.classList.add("hidden");
-    };
+      navDrawer.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("hamburgerBtn").addEventListener("click", openDrawer);
     document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
     drawerBackdrop.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navDrawer.classList.contains("open")) {
+        closeDrawer();
+      }
+    });
 
     const currentUser = getCurrentUser();
     const isAdmin = currentUser && currentUser.role === "admin";
@@ -792,7 +1045,7 @@
                           <label>Tulis Jawaban Resmi Admin:</label>
                           <textarea class="help-textarea" rows="3" required placeholder="Ketik jawaban atau solusi untuk pengirim di sini..."></textarea>
                         </div>
-                        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                        <div class="admin-reply-actions">
                           <button type="button" class="btn btn-danger btn-xs delete-ticket-btn" data-id="${escapeHtml(t.id)}">
                             Hapus Tiket
                           </button>
@@ -1163,10 +1416,10 @@
       }
     });
 
+    window.addEventListener("kalis-cloud-updated", renderWorkspace);
+
     renderWorkspace();
   </script>
-  <script type="module" src="firebase-sync.js"></script>
-<script src="bantuan.js"></script>
   <script src="bantuan.js"></script>
   <script src="cursor-effects.js"></script>
 </body>
