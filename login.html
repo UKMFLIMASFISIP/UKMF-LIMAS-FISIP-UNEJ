@@ -612,6 +612,32 @@
       emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
     }
 
+    async function getFirebaseAuthTools() {
+      if (window.KalisAuthBridge && window.KalisAuthBridge.auth) {
+        return window.KalisAuthBridge;
+      }
+      const appMod = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
+      const authMod = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js");
+      const firebaseConfig = {
+        apiKey: "AIzaSyBUC-vzUdnbQTqJOawOCm5pxhp_aNt-LCs",
+        authDomain: "portal-publikasi-limas.firebaseapp.com",
+        projectId: "portal-publikasi-limas",
+        storageBucket: "portal-publikasi-limas.firebasestorage.app",
+        messagingSenderId: "903763854723",
+        appId: "1:903763854723:web:f1710bf66edc069bf262b6",
+        measurementId: "G-V8NLPXB015"
+      };
+      const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(firebaseConfig);
+      const auth = authMod.getAuth(app);
+      window.KalisAuthBridge = {
+        auth,
+        signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+        createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+        signOut: authMod.signOut
+      };
+      return window.KalisAuthBridge;
+    }
+
     function readStorage(key, fallback) {
       try {
         const raw = localStorage.getItem(key) || sessionStorage.getItem(key);
@@ -716,9 +742,10 @@
       switchAccountBtn.addEventListener("click", async () => {
         currentUser = null;
         writeStorage(STORAGE_KEYS.CURRENT_USER, null);
-        if (window.KalisAuthBridge) {
-          try { await window.KalisAuthBridge.signOut(window.KalisAuthBridge.auth); } catch (e) {}
-        }
+        try {
+          const bridge = await getFirebaseAuthTools();
+          await bridge.signOut(bridge.auth);
+        } catch (e) {}
         renderActiveSessionBanner();
         showToast("Sesi akun sebelumnya telah dikeluarkan.");
       });
@@ -847,12 +874,6 @@
 
         const email = document.getElementById("loginEmail").value.trim().toLowerCase();
         const password = document.getElementById("loginPassword").value;
-        const bridge = window.KalisAuthBridge;
-
-        if (!bridge) {
-          showAuthError("Layanan autentikasi belum siap. Muat ulang halaman dan coba lagi.");
-          return;
-        }
 
         if (loginSubmitBtn) {
           loginSubmitBtn.disabled = true;
@@ -860,6 +881,7 @@
         }
 
         try {
+          const bridge = await getFirebaseAuthTools();
           const cred = await bridge.signInWithEmailAndPassword(bridge.auth, email, password);
           const cachedUsers = readStorage(STORAGE_KEYS.USERS, []);
           const existingProfile = Array.isArray(cachedUsers)
@@ -874,10 +896,10 @@
               role: email === ADMIN_EMAIL ? "admin" : "penulis"
             }
           );
-        } } catch (err) {
-  console.error("Detail Error Login:", err.code, err.message);
-  showAuthError("Gagal masuk (" + (err.code || "error") + "). Periksa kredensial atau pengaturan Firebase.");
-} finally {
+        } catch (err) {
+          console.error("Detail Error Login:", err && err.code, err && err.message);
+          showAuthError("Gagal masuk (" + ((err && err.code) || "error") + "). Periksa kredensial atau pengaturan Firebase.");
+        } finally {
           if (loginSubmitBtn) {
             loginSubmitBtn.disabled = false;
             loginSubmitBtn.innerHTML = "Lanjut ke Verifikasi 2 Langkah &rarr;";
@@ -895,15 +917,9 @@
         const email = document.getElementById("regEmail").value.trim().toLowerCase();
         const institution = document.getElementById("regInstitution").value.trim();
         const password = document.getElementById("regPassword").value;
-        const bridge = window.KalisAuthBridge;
 
         if (!name || !email || !institution || password.length < 6) {
           showAuthError("Harap lengkapi seluruh data dan pastikan sandi minimal 6 karakter.");
-          return;
-        }
-
-        if (!bridge) {
-          showAuthError("Layanan autentikasi belum siap. Muat ulang halaman dan coba lagi.");
           return;
         }
 
@@ -913,6 +929,7 @@
         }
 
         try {
+          const bridge = await getFirebaseAuthTools();
           await bridge.createUserWithEmailAndPassword(bridge.auth, email, password);
 
           const newUser = {
@@ -932,10 +949,11 @@
 
           startV2LStep(newUser);
         } catch (err) {
+          console.error("Detail Error Daftar:", err && err.code, err && err.message);
           if (err && err.code === "auth/email-already-in-use") {
             showAuthError("Email ini sudah terdaftar. Silakan masuk melalui tab Masuk Akun.");
           } else {
-            showAuthError("Gagal mendaftarkan akun. Pastikan format email benar dan sandi minimal 6 karakter.");
+            showAuthError("Gagal mendaftarkan akun (" + ((err && err.code) || "error") + "). Pastikan format email benar dan sandi minimal 6 karakter.");
           }
         } finally {
           if (registerSubmitBtn) {
@@ -984,9 +1002,10 @@
         pendingAuthUser = null;
         activeOtpCode = "";
         clearInterval(resendCooldownTimer);
-        if (window.KalisAuthBridge) {
-          try { await window.KalisAuthBridge.signOut(window.KalisAuthBridge.auth); } catch (e) {}
-        }
+        try {
+          const bridge = await getFirebaseAuthTools();
+          await bridge.signOut(bridge.auth);
+        } catch (e) {}
         if (v2lSection) v2lSection.classList.add("hidden");
         if (authFormSection) authFormSection.classList.remove("hidden");
       });
