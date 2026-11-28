@@ -1,8 +1,15 @@
 /**
- * Jembatan Sinkronisasi Otomatis Firebase Firestore untuk Portal Publikasi LIMAS
+ * Jembatan Sinkronisasi Otomatis Firebase Firestore & Auth untuk Portal Publikasi LIMAS
  * Project: portal-publikasi-limas
  */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 import {
   getFirestore,
   collection,
@@ -27,7 +34,17 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 const db = getFirestore(app);
+
+window.KalisAuthBridge = {
+  auth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut
+};
+
+const ADMIN_EMAIL = "ukmflimas0@gmail.com";
 
 const SYNC_KEYS = {
   ARTICLES: "kalis_articles_v1",
@@ -45,11 +62,22 @@ const SYNC_KEYS = {
 const USER_LIST_KEYS = ["kalis_users_v1", "kalis_registered_users_v1"];
 let isApplyingFromCloud = false;
 let hasLoadedTicketsFromCloud = false;
+let protectedUnsubscribers = [];
 
 const originalSetItem = localStorage.setItem.bind(localStorage);
 
+function sanitizeUserForCloud(user) {
+  if (!user || typeof user !== "object") return null;
+  const { password, ...safeUser } = user;
+  const emailLower = (safeUser.email || "").toLowerCase().trim();
+  safeUser.email = emailLower;
+  safeUser.role = emailLower === ADMIN_EMAIL ? "admin" : "penulis";
+  return safeUser;
+}
+
 function applyUsersListLocally(usersList) {
-  const serialized = JSON.stringify(usersList);
+  const cleaned = usersList.map(sanitizeUserForCloud).filter(Boolean);
+  const serialized = JSON.stringify(cleaned);
   for (const key of USER_LIST_KEYS) {
     try {
       originalSetItem(key, serialized);
@@ -59,17 +87,23 @@ function applyUsersListLocally(usersList) {
 }
 
 async function pushUsersToFirestore(usersList) {
-  if (!Array.isArray(usersList)) return;
+  if (!auth.currentUser || !Array.isArray(usersList)) return;
+  const activeEmail = (auth.currentUser.email || "").toLowerCase().trim();
+  const isAdminUser = activeEmail === ADMIN_EMAIL;
+
   for (const user of usersList) {
-    if (!user || !user.email) continue;
-    const docId = user.email.toLowerCase().trim().replace(/[^a-z0-9@._-]/g, "_");
+    const safeUser = sanitizeUserForCloud(user);
+    if (!safeUser || !safeUser.email) continue;
+    if (!isAdminUser && safeUser.email !== activeEmail) continue;
+
+    const docId = safeUser.email.replace(/[^a-z0-9@._-]/g, "_");
     try {
-      await setDoc(doc(db, "users", docId), user, { merge: true });
+      await setDoc(doc(db, "users", docId), safeUser, { merge: true });
     } catch (err) {}
   }
 }
 
-// 1. Sinkronkan koleksi "articles"
+// 1. Sinkronkan koleksi publik "articles"
 onSnapshot(collection(db, "articles"), (snapshot) => {
   const cloudArticles = [];
   snapshot.forEach((docSnap) => cloudArticles.push(docSnap.data()));
@@ -84,81 +118,104 @@ onSnapshot(collection(db, "articles"), (snapshot) => {
   window.dispatchEvent(new StorageEvent("storage", { key: SYNC_KEYS.ARTICLES, newValue: serialized }));
 });
 
-// 2. Sinkronkan koleksi "chat_messages"
-const chatQuery = query(collection(db, "chat_messages"), orderBy("timestamp", "asc"), limit(200));
-onSnapshot(chatQuery, (snapshot) => {
-  const cloudChats = [];
-  snapshot.forEach((docSnap) => cloudChats.push(docSnap.data()));
+function stopProtectedListeners() {
+  protectedUnsubscribers.forEach((unsub) => {
+    try { unsub(); } catch (e) {}
+  });
+  protectedUnsubscribers = [];
+  hasLoadedTicketsFromCloud = false;
+}
 
-  if (cloudChats.length === 0) {
-    try {
-      const localChats = JSON.parse(localStorage.getItem(SYNC_KEYS.GENERAL_CHAT) || "[]");
-      if (Array.isArray(localChats) && localChats.length > 0) {
-        localChats.forEach((m) => {
-          const msgId = String(m.id || m.timestamp || Date.now());
-          setDoc(doc(db, "chat_messages", msgId), Object.assign({ timestamp: Date.now() }, m), { merge: true });
-        });
-        return;
+function startProtectedListeners(firebaseUser) {
+  stopProtectedListeners();
+  const activeEmail = (firebaseUser.email || "").toLowerCase().trim();
+  const isAdminUser = activeEmail === ADMIN_EMAIL;
+
+  // 2. Sinkronkan koleksi "chat_messages"
+  const chatQuery = query(collection(db, "chat_messages"), orderBy("timestamp", "asc"), limit(200));
+  protectedUnsubscribers.push(
+    onSnapshot(chatQuery, (snapshot) => {
+      const cloudChats = [];
+      snapshot.forEach((docSnap) => cloudChats.push(docSnap.data()));
+
+      isApplyingFromCloud = true;
+      const serialized = JSON.stringify(cloudChats);
+      originalSetItem(SYNC_KEYS.GENERAL_CHAT, serialized);
+      originalSetItem(SYNC_KEYS.CHAT_MESSAGES, serialized);
+      isApplyingFromCloud = false;
+
+      window.dispatchEvent(new Event("kalis-cloud-updated"));
+    })
+  );
+
+  // 3. Sinkronkan keamanan chat
+  protectedUnsubscribers.push(
+    onSnapshot(doc(db, "chat_security", "state"), (docSnap) => {
+      if (!docSnap.exists()) return;
+      const data = docSnap.data();
+
+      isApplyingFromCloud = true;
+      if (data.blockedUsers) originalSetItem(SYNC_KEYS.BLOCKED_USERS, JSON.stringify(data.blockedUsers));
+      if (data.customBanned) originalSetItem(SYNC_KEYS.CUSTOM_BANNED, JSON.stringify(data.customBanned));
+      if (data.logs) originalSetItem(SYNC_KEYS.SEC_LOGS, JSON.stringify(data.logs));
+      if (data.mutes) originalSetItem(SYNC_KEYS.SEC_MUTES, JSON.stringify(data.mutes));
+      if (data.bans) originalSetItem(SYNC_KEYS.SEC_BANS, JSON.stringify(data.bans));
+      isApplyingFromCloud = false;
+
+      window.dispatchEvent(new Event("kalis-cloud-updated"));
+    })
+  );
+
+  // 4. Sinkronkan koleksi "users" (tanpa kata sandi)
+  protectedUnsubscribers.push(
+    onSnapshot(collection(db, "users"), (snapshot) => {
+      const cloudUsers = [];
+      snapshot.forEach((docSnap) => cloudUsers.push(docSnap.data()));
+      if (cloudUsers.length > 0) {
+        isApplyingFromCloud = true;
+        applyUsersListLocally(cloudUsers);
+        isApplyingFromCloud = false;
+        window.dispatchEvent(new Event("kalis-cloud-updated"));
       }
-    } catch (e) {}
+    })
+  );
+
+  // 5. Sinkronkan koleksi "support_tickets" (Pengguna hanya memuat tiket miliknya sendiri)
+  protectedUnsubscribers.push(
+    onSnapshot(collection(db, "support_tickets"), (snapshot) => {
+      const cloudTickets = [];
+      snapshot.forEach((docSnap) => {
+        const t = docSnap.data();
+        const ticketOwner = (t.userEmail || t.email || "").toLowerCase().trim();
+        if (isAdminUser || !ticketOwner || ticketOwner === activeEmail) {
+          cloudTickets.push(t);
+        }
+      });
+      cloudTickets.sort((a, b) => String(b.id || "").localeCompare(String(a.id || "")));
+
+      hasLoadedTicketsFromCloud = true;
+      isApplyingFromCloud = true;
+      const serialized = JSON.stringify(cloudTickets);
+      originalSetItem(SYNC_KEYS.SUPPORT_TICKETS, serialized);
+      isApplyingFromCloud = false;
+
+      window.dispatchEvent(new StorageEvent("storage", { key: SYNC_KEYS.SUPPORT_TICKETS, newValue: serialized }));
+    })
+  );
+}
+
+onAuthStateChanged(auth, (firebaseUser) => {
+  if (firebaseUser) {
+    startProtectedListeners(firebaseUser);
+  } else {
+    stopProtectedListeners();
   }
-
-  isApplyingFromCloud = true;
-  const serialized = JSON.stringify(cloudChats);
-  originalSetItem(SYNC_KEYS.GENERAL_CHAT, serialized);
-  originalSetItem(SYNC_KEYS.CHAT_MESSAGES, serialized);
-  isApplyingFromCloud = false;
-
-  window.dispatchEvent(new Event("kalis-cloud-updated"));
-});
-
-// 3. Sinkronkan keamanan chat (blokir akun, kata sensor tambahan, mute, ban)
-onSnapshot(doc(db, "chat_security", "state"), (docSnap) => {
-  if (!docSnap.exists()) return;
-  const data = docSnap.data();
-
-  isApplyingFromCloud = true;
-  if (data.blockedUsers) originalSetItem(SYNC_KEYS.BLOCKED_USERS, JSON.stringify(data.blockedUsers));
-  if (data.customBanned) originalSetItem(SYNC_KEYS.CUSTOM_BANNED, JSON.stringify(data.customBanned));
-  if (data.logs) originalSetItem(SYNC_KEYS.SEC_LOGS, JSON.stringify(data.logs));
-  if (data.mutes) originalSetItem(SYNC_KEYS.SEC_MUTES, JSON.stringify(data.mutes));
-  if (data.bans) originalSetItem(SYNC_KEYS.SEC_BANS, JSON.stringify(data.bans));
-  isApplyingFromCloud = false;
-
-  window.dispatchEvent(new Event("kalis-cloud-updated"));
-});
-
-// 4. Sinkronkan koleksi "users"
-onSnapshot(collection(db, "users"), (snapshot) => {
-  const cloudUsers = [];
-  snapshot.forEach((docSnap) => cloudUsers.push(docSnap.data()));
-  if (cloudUsers.length > 0) {
-    isApplyingFromCloud = true;
-    applyUsersListLocally(cloudUsers);
-    isApplyingFromCloud = false;
-    window.dispatchEvent(new Event("kalis-cloud-updated"));
-  }
-});
-
-// 5. Sinkronkan koleksi "support_tickets" (Pusat Bantuan & CS)
-onSnapshot(collection(db, "support_tickets"), (snapshot) => {
-  const cloudTickets = [];
-  snapshot.forEach((docSnap) => cloudTickets.push(docSnap.data()));
-  cloudTickets.sort((a, b) => String(b.id || "").localeCompare(String(a.id || "")));
-
-  hasLoadedTicketsFromCloud = true;
-  isApplyingFromCloud = true;
-  const serialized = JSON.stringify(cloudTickets);
-  originalSetItem(SYNC_KEYS.SUPPORT_TICKETS, serialized);
-  isApplyingFromCloud = false;
-
-  window.dispatchEvent(new StorageEvent("storage", { key: SYNC_KEYS.SUPPORT_TICKETS, newValue: serialized }));
 });
 
 // === INTERSEP PENYIMPANAN KE FIRESTORE ===
 localStorage.setItem = async function (key, value) {
   originalSetItem(key, value);
-  if (isApplyingFromCloud) return;
+  if (isApplyingFromCloud || !auth.currentUser) return;
 
   try {
     if (key === SYNC_KEYS.ARTICLES) {
@@ -202,16 +259,18 @@ localStorage.setItem = async function (key, value) {
       const tickets = JSON.parse(value || "[]");
       if (!Array.isArray(tickets)) return;
 
-      // Cegah sampel awal menimpa data cloud sebelum snapshot pertama selesai dimuat
       if (!hasLoadedTicketsFromCloud && tickets.length === 1 && tickets[0].id === "TKT-2026001") {
         return;
       }
 
-      const snap = await getDocs(collection(db, "support_tickets"));
-      const validIds = new Set(tickets.map((t) => String(t.id)));
-      for (const d of snap.docs) {
-        if (!validIds.has(d.id)) {
-          await deleteDoc(doc(db, "support_tickets", d.id));
+      const isAdminUser = (auth.currentUser.email || "").toLowerCase().trim() === ADMIN_EMAIL;
+      if (isAdminUser) {
+        const snap = await getDocs(collection(db, "support_tickets"));
+        const validIds = new Set(tickets.map((t) => String(t.id)));
+        for (const d of snap.docs) {
+          if (!validIds.has(d.id)) {
+            await deleteDoc(doc(db, "support_tickets", d.id));
+          }
         }
       }
 
@@ -228,6 +287,9 @@ localStorage.setItem = async function (key, value) {
       key === SYNC_KEYS.SEC_MUTES ||
       key === SYNC_KEYS.SEC_BANS
     ) {
+      const isAdminUser = (auth.currentUser.email || "").toLowerCase().trim() === ADMIN_EMAIL;
+      if (!isAdminUser) return;
+
       const blockedUsers = JSON.parse(localStorage.getItem(SYNC_KEYS.BLOCKED_USERS) || "[]");
       const customBanned = JSON.parse(localStorage.getItem(SYNC_KEYS.CUSTOM_BANNED) || "[]");
       const logs = JSON.parse(localStorage.getItem(SYNC_KEYS.SEC_LOGS) || "[]");
@@ -242,9 +304,13 @@ localStorage.setItem = async function (key, value) {
 
     if (USER_LIST_KEYS.includes(key)) {
       await pushUsersToFirestore(JSON.parse(value || "[]"));
-    } else if (key === SYNC_KEYS.CURRENT_USER && value && value !== "null") {
-      const activeUser = JSON.parse(value);
-      if (activeUser && activeUser.email) await pushUsersToFirestore([activeUser]);
+    } else if (key === SYNC_KEYS.CURRENT_USER) {
+      if (!value || value === "null") {
+        await signOut(auth);
+      } else {
+        const activeUser = JSON.parse(value);
+        if (activeUser && activeUser.email) await pushUsersToFirestore([activeUser]);
+      }
     }
   } catch (err) {
     console.error("Gagal menyinkronkan ke Firebase:", err);
@@ -252,9 +318,8 @@ localStorage.setItem = async function (key, value) {
 };
 
 window.KalisCloudDeleteArticle = async function (articleId) {
+  if (!auth.currentUser) return;
   try {
     await deleteDoc(doc(db, "articles", String(articleId)));
   } catch (e) {}
 };
-
-console.log("✅ Kalis Firebase Cloud Sync aktif (Chat, Akun, Publikasi, & Tiket Bantuan)!");
