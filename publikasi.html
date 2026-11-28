@@ -3,7 +3,7 @@
 <head>
   <script type="module" src="firebase-sync.js"></script>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Portal Publikasi Limas</title>
   <link rel="icon" type="image/jpeg" href="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +18,22 @@
       --teal-glow: #14b8a6;
     }
 
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
       background-color: #f4f7fb;
       background-image:
         radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.05) 0px, transparent 50%),
@@ -48,6 +63,10 @@
     }
 
     .side-tab {
+      max-width: min(310px, 86vw);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
       transition: transform 0.42s var(--ease-out-expo);
       border-right: 1px solid rgba(226, 232, 240, 0.85);
       box-shadow: 20px 0 50px rgba(15, 23, 42, 0.22);
@@ -55,16 +74,13 @@
 
     .side-tab .side-nav-item,
     .side-tab .side-cat-item {
+      min-height: 42px;
       transition: all 0.25s var(--ease-out-expo);
-    }
-
-    .side-tab .side-nav-item:hover,
-    .side-tab .side-cat-item:hover {
-      transform: translateX(4px);
     }
 
     /* === Hero Repositori Publikasi Modern === */
     .pub-main-wrap {
+      flex: 1;
       padding: 26px 0 56px;
     }
 
@@ -160,6 +176,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
     }
 
     .pub-hamburger {
@@ -175,6 +192,7 @@
       justify-content: center;
       gap: 5px;
       cursor: pointer;
+      flex-shrink: 0;
       transition: all 0.28s var(--ease-out-expo);
     }
 
@@ -187,16 +205,12 @@
       transition: transform 0.25s ease;
     }
 
-    .pub-hamburger:hover {
-      background: rgba(255, 255, 255, 0.2);
-      transform: translateY(-1px);
-    }
-
     .pub-brand {
       display: flex;
       align-items: center;
       gap: 12px;
       text-decoration: none;
+      min-width: 0;
     }
 
     .pub-brand .brand-icon {
@@ -206,23 +220,21 @@
       background: #ffffff;
       padding: 3px;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
       transition: transform 0.35s var(--ease-spring);
-    }
-
-    .pub-brand:hover .brand-icon {
-      transform: scale(1.07) rotate(-2deg);
     }
 
     .pub-brand .brand-title {
       color: #ffffff;
       font-size: 1.2rem;
       margin: 0;
+      line-height: 1.25;
     }
 
     .pub-brand .brand-subtitle {
       color: rgba(219, 234, 254, 0.85);
       font-size: 0.8rem;
-      margin: 0;
+      margin: 2px 0 0;
     }
 
     .pub-topbar-actions {
@@ -241,12 +253,6 @@
       transition: all 0.25s var(--ease-out-expo);
     }
 
-    .btn-hero-ghost:hover {
-      background: rgba(255, 255, 255, 0.22);
-      border-color: rgba(255, 255, 255, 0.55);
-      transform: translateY(-1px);
-    }
-
     .btn-hero-white {
       background: #ffffff;
       color: var(--primary);
@@ -254,12 +260,6 @@
       text-decoration: none;
       box-shadow: 0 8px 18px rgba(9, 17, 36, 0.22);
       transition: all 0.25s var(--ease-out-expo);
-    }
-
-    .btn-hero-white:hover {
-      background: #f8fafc;
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(9, 17, 36, 0.3);
     }
 
     .pub-hero-grid {
@@ -282,6 +282,7 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #e0f2fe;
       margin-bottom: 10px;
+      max-width: 100%;
     }
 
     .pub-hero-pill::before {
@@ -290,6 +291,7 @@
       height: 7px;
       border-radius: 50%;
       background: #34d399;
+      flex-shrink: 0;
       box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
       animation: pulseGreenDot 2.2s infinite;
     }
@@ -334,12 +336,6 @@
       transition: transform 0.3s var(--ease-out-expo), background 0.3s ease, border-color 0.3s ease;
     }
 
-    .pub-stat-box:hover {
-      transform: translateY(-3px);
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.38);
-    }
-
     .pub-stat-box strong {
       display: block;
       font-size: 1.45rem;
@@ -349,8 +345,10 @@
     }
 
     .pub-stat-box span {
+      display: block;
       font-size: 0.76rem;
       color: rgba(219, 234, 254, 0.88);
+      margin-top: 2px;
     }
 
     /* Bilah Pencarian & Chip Tema */
@@ -366,6 +364,7 @@
 
     .pub-search-input-wrap {
       flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -379,6 +378,7 @@
 
     .pub-search-input-wrap input {
       width: 100%;
+      min-width: 0;
       border: none;
       background: transparent;
       font-size: 0.94rem;
@@ -409,18 +409,13 @@
       border: 1px solid rgba(255, 255, 255, 0.24);
       background: rgba(255, 255, 255, 0.1);
       color: #f8fafc;
-      padding: 5px 13px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 500;
       cursor: pointer;
       backdrop-filter: blur(6px);
       transition: all 0.25s var(--ease-out-expo);
-    }
-
-    .theme-chip:hover {
-      background: rgba(255, 255, 255, 0.22);
-      transform: translateY(-1px);
     }
 
     .theme-chip.active {
@@ -476,6 +471,8 @@
     }
 
     .pub-select {
+      min-width: 0;
+      max-width: 100%;
       padding: 8px 13px;
       border-radius: 10px;
       border: 1.5px solid #cbd5e1;
@@ -488,7 +485,6 @@
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .pub-select:hover,
     .pub-select:focus {
       outline: none;
       border-color: var(--primary);
@@ -508,6 +504,8 @@
       border: 1px solid rgba(226, 232, 240, 0.95);
       border-radius: 16px;
       padding: 24px 26px;
+      word-break: break-word;
+      overflow-wrap: anywhere;
       box-shadow: 0 6px 24px -6px rgba(15, 23, 42, 0.05);
       opacity: 0;
       transform: translateY(16px);
@@ -560,37 +558,12 @@
       pointer-events: none;
     }
 
-    #articlesGrid .article-card:not(.skeleton-card):hover {
-      transform: translateY(-5px);
-      border-color: rgba(147, 197, 253, 0.9);
-      box-shadow: 0 20px 38px -12px rgba(15, 23, 42, 0.11);
-    }
-
-    #articlesGrid .article-card:not(.skeleton-card):hover::before {
-      transform: scaleX(1);
-    }
-
-    #articlesGrid .article-card:not(.skeleton-card):hover::after {
-      opacity: 1;
-    }
-
     #articlesGrid .article-title {
       transition: color 0.2s ease;
     }
 
-    #articlesGrid .article-card:not(.skeleton-card):hover .article-title {
-      color: #1d4ed8;
-    }
-
     #articlesGrid .read-btn {
       transition: all 0.25s var(--ease-out-expo);
-    }
-
-    #articlesGrid .read-btn:hover {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-      transform: translateX(2px);
     }
 
     #articlesGrid .skeleton-card {
@@ -622,15 +595,286 @@
       }
     }
 
+    .footer {
+      padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Efek Hover Khusus Perangkat Pointer (Desktop/Laptop) */
+    @media (hover: hover) and (pointer: fine) {
+      .side-tab .side-nav-item:hover,
+      .side-tab .side-cat-item:hover {
+        transform: translateX(4px);
+      }
+      .pub-hamburger:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-1px);
+      }
+      .pub-brand:hover .brand-icon {
+        transform: scale(1.07) rotate(-2deg);
+      }
+      .btn-hero-ghost:hover {
+        background: rgba(255, 255, 255, 0.22);
+        border-color: rgba(255, 255, 255, 0.55);
+        transform: translateY(-1px);
+      }
+      .btn-hero-white:hover {
+        background: #f8fafc;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(9, 17, 36, 0.3);
+      }
+      .pub-stat-box:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.38);
+      }
+      .theme-chip:hover {
+        background: rgba(255, 255, 255, 0.22);
+        transform: translateY(-1px);
+      }
+      .pub-select:hover {
+        border-color: var(--primary);
+        background: #ffffff;
+      }
+      #articlesGrid .article-card:not(.skeleton-card):hover {
+        transform: translateY(-5px);
+        border-color: rgba(147, 197, 253, 0.9);
+        box-shadow: 0 20px 38px -12px rgba(15, 23, 42, 0.11);
+      }
+      #articlesGrid .article-card:not(.skeleton-card):hover::before {
+        transform: scaleX(1);
+      }
+      #articlesGrid .article-card:not(.skeleton-card):hover::after {
+        opacity: 1;
+      }
+      #articlesGrid .article-card:not(.skeleton-card):hover .article-title {
+        color: #1d4ed8;
+      }
+      #articlesGrid .read-btn:hover {
+        background: var(--primary);
+        color: #ffffff;
+        border-color: var(--primary);
+        transform: translateX(2px);
+      }
+    }
+
+    /* === Penyesuaian Tablet & Mobile Phone (<= 860px) === */
     @media (max-width: 860px) {
       .pub-hero-grid {
         grid-template-columns: 1fr;
+        gap: 18px;
       }
       .hero-card {
         padding: 20px 18px 24px;
+        border-radius: 18px;
       }
       .pub-hero-heading {
         font-size: 1.45rem;
+      }
+    }
+
+    /* === Penyesuaian Mobile Phone (<= 768px) === */
+    @media (max-width: 768px) {
+      .pub-main-wrap {
+        padding: 16px 0 42px;
+      }
+
+      .pub-search-input-wrap input,
+      .pub-select {
+        font-size: 16px; /* Mencegah auto-zoom otomatis di iOS/Safari */
+      }
+
+      /* Chip Tema Geser Horizontal agar Ringkas di Layar Ponsel */
+      .pub-theme-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+        margin-right: -4px;
+      }
+
+      .pub-theme-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .pub-theme-label,
+      .theme-chip {
+        flex-shrink: 0;
+      }
+
+      .theme-chip {
+        min-height: 34px;
+        padding: 6px 13px;
+      }
+
+      /* Bilah Kontrol Filter Responsif */
+      .pub-control-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px;
+        border-radius: 14px;
+      }
+
+      .pub-control-left {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .pub-view-tabs {
+        width: 100%;
+        display: flex;
+      }
+
+      .pub-view-tabs .btn {
+        flex: 1 1 0;
+        min-height: 38px;
+        justify-content: center;
+      }
+
+      .pub-result-text {
+        font-size: 0.84rem;
+      }
+
+      .pub-control-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .pub-select {
+        width: 100%;
+        min-height: 42px;
+        padding: 9px 10px;
+        text-overflow: ellipsis;
+      }
+
+      /* Kartu Artikel di Ponsel */
+      #articlesGrid {
+        gap: 14px;
+      }
+
+      #articlesGrid .article-card:not(.skeleton-card),
+      #articlesGrid .skeleton-card {
+        padding: 18px 16px;
+        border-radius: 14px;
+      }
+
+      #articlesGrid .article-title {
+        font-size: 1.08rem;
+        line-height: 1.4;
+      }
+
+      #articlesGrid .article-footer,
+      #articlesGrid .article-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      #articlesGrid .read-btn {
+        min-height: 40px;
+        justify-content: center;
+      }
+
+      .footer p {
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .pub-topbar {
+        gap: 12px;
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+      }
+
+      .pub-topbar-left {
+        gap: 10px;
+        width: 100%;
+      }
+
+      .pub-brand .brand-icon {
+        width: 38px;
+        height: 38px;
+      }
+
+      .pub-brand .brand-title {
+        font-size: 1.05rem;
+      }
+
+      .pub-brand .brand-subtitle {
+        font-size: 0.74rem;
+      }
+
+      .pub-topbar-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .pub-topbar-actions .btn {
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 10px;
+        font-size: 0.8rem;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .pub-hero-pill {
+        font-size: 0.72rem;
+        padding: 5px 11px;
+        line-height: 1.35;
+      }
+
+      .pub-hero-heading {
+        font-size: 1.32rem;
+      }
+
+      .pub-hero-desc {
+        font-size: 0.86rem;
+      }
+
+      .pub-search-bar {
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+      }
+
+      .pub-search-input-wrap {
+        padding-left: 8px;
+      }
+
+      #resetFilterBtn {
+        width: 100%;
+        min-height: 40px;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .pub-stats-grid {
+        gap: 8px;
+      }
+
+      .pub-stat-box {
+        padding: 11px 6px;
+        border-radius: 12px;
+      }
+
+      .pub-stat-box strong {
+        font-size: 1.18rem;
+      }
+
+      .pub-stat-box span {
+        font-size: 0.68rem;
+      }
+
+      .pub-control-right {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -925,7 +1169,6 @@
 
       // Sinkronkan pilihan dropdown #sortFilter dengan filter tema pada kartu
       const themeSelect = document.getElementById("sortFilter");
-      const searchInput = document.getElementById("searchInput");
       const resetBtn = document.getElementById("resetFilterBtn");
       const themeChips = document.querySelectorAll(".theme-chip");
 
@@ -1109,6 +1352,7 @@
     width: 100%;
     max-width: 960px;
     max-height: 92vh;
+    max-height: 92dvh;
     background: #ffffff;
     border-radius: 18px;
     border: 1px solid #cbd5e1;
@@ -1129,6 +1373,7 @@
   .admin-review-body {
     padding: 20px 24px;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -1143,6 +1388,7 @@
     border-radius: 12px;
     border: 1px solid #e2e8f0;
     font-size: 0.85rem;
+    word-break: break-word;
   }
   .admin-meta-grid div strong {
     display: block;
@@ -1159,6 +1405,7 @@
     font-size: 0.88rem;
     line-height: 1.6;
     color: #1e293b;
+    word-break: break-word;
   }
   .admin-doc-viewer {
     background: #ffffff;
@@ -1176,6 +1423,7 @@
     gap: 10px;
     flex-wrap: wrap;
     font-size: 0.84rem;
+    word-break: break-word;
   }
   .admin-pdf-frame {
     width: 100%;
@@ -1192,6 +1440,57 @@
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
+  }
+
+  /* Penyesuaian Mobile untuk Modal Persetujuan & Tinjau Admin */
+  @media (max-width: 640px) {
+    #adminModal .modal-card {
+      width: 100%;
+      max-height: 90dvh;
+      border-radius: 16px;
+    }
+    #pendingListContainer button {
+      min-height: 36px;
+      margin-bottom: 4px;
+    }
+    .admin-review-overlay {
+      padding: 10px;
+    }
+    .admin-review-box {
+      border-radius: 14px;
+    }
+    .admin-review-head {
+      padding: 14px 16px;
+    }
+    .admin-review-head h3 {
+      font-size: 1.05rem !important;
+    }
+    .admin-review-body {
+      padding: 14px 16px;
+      gap: 12px;
+    }
+    .admin-meta-grid {
+      grid-template-columns: 1fr;
+    }
+    .admin-doc-toolbar > div {
+      width: 100%;
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+    }
+    .admin-doc-toolbar a {
+      justify-content: center;
+      min-height: 36px;
+    }
+    .admin-pdf-frame {
+      height: 320px;
+    }
+    .admin-review-foot {
+      padding: 12px 16px;
+    }
+    .admin-review-foot .btn {
+      width: 100%;
+      min-height: 42px;
+    }
   }
 </style>
 
@@ -1471,6 +1770,27 @@
     color: #7f1d1d;
     font-size: 0.84rem;
     line-height: 1.5;
+    word-break: break-word;
+  }
+
+  @media (max-width: 640px) {
+    .reject-reason-overlay {
+      padding: 12px;
+    }
+    .reject-reason-body {
+      padding: 16px;
+    }
+    .reject-reason-body textarea {
+      font-size: 16px;
+    }
+    .reject-reason-foot {
+      padding: 12px 16px;
+      flex-direction: column-reverse;
+    }
+    .reject-reason-foot .btn {
+      width: 100%;
+      min-height: 42px;
+    }
   }
 </style>
 
