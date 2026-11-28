@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Program Kerja & Pengurus Bidang — UKMF LIMAS</title>
   <link rel="icon" type="image/jpeg" href="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,11 +24,23 @@
       --text-muted: #52525b;
     }
 
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
     body.bidang-page-body {
       background-color: var(--paper-bg);
       background-image: none;
       color: var(--text-ink);
+      margin: 0;
       overflow-x: hidden;
+      width: 100%;
     }
 
     .bidang-shell {
@@ -82,6 +94,7 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
+      min-width: 0;
     }
 
     .bidang-brand .brand-icon {
@@ -92,11 +105,8 @@
       padding: 3px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
       transition: transform 0.35s var(--ease-spring);
-    }
-
-    .bidang-brand:hover .brand-icon {
-      transform: scale(1.06) rotate(-2deg);
     }
 
     .bidang-brand .brand-title {
@@ -121,6 +131,9 @@
     }
 
     .btn-hero-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: rgba(255, 255, 255, 0.07);
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.24);
@@ -128,25 +141,16 @@
       transition: all 0.25s var(--ease-out-expo);
     }
 
-    .btn-hero-ghost:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.5);
-      transform: translateY(-1px);
-    }
-
     .btn-hero-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: #fcfbf8;
       color: var(--ink-navy);
       font-weight: 600;
       text-decoration: none;
       box-shadow: 0 6px 16px rgba(10, 15, 25, 0.22);
       transition: all 0.25s var(--ease-out-expo);
-    }
-
-    .btn-hero-white:hover {
-      background: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(10, 15, 25, 0.3);
     }
 
     .bidang-hero-inner {
@@ -200,18 +204,12 @@
       color: #3f3f46;
       padding: 9px 16px;
       border-radius: 8px;
+      font-family: var(--font-sans);
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 2px 8px -2px rgba(24, 24, 27, 0.05);
       transition: all 0.25s var(--ease-out-expo);
-    }
-
-    .bidang-switch-btn:hover {
-      border-color: var(--ink-navy);
-      color: var(--ink-navy);
-      background: #fcfbf8;
-      transform: translateY(-2px);
     }
 
     .bidang-switch-btn.active {
@@ -344,10 +342,6 @@
       transition: transform 0.6s var(--ease-out-expo);
     }
 
-    .group-photo-frame:hover img {
-      transform: scale(1.02);
-    }
-
     .group-photo-caption {
       position: absolute;
       left: 0;
@@ -377,13 +371,6 @@
       padding: 18px 16px;
       text-align: center;
       transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease, border-color 0.25s ease;
-    }
-
-    .pengurus-member-card:hover {
-      transform: translateY(-4px);
-      background: #ffffff;
-      border-color: #c8bfae;
-      box-shadow: 0 12px 24px -8px rgba(24, 24, 27, 0.1);
     }
 
     .member-photo-box {
@@ -423,6 +410,7 @@
       font-weight: 700;
       color: var(--text-ink);
       margin: 0 0 3px;
+      overflow-wrap: break-word;
     }
 
     .member-prodi {
@@ -457,18 +445,6 @@
       background: var(--ochre-gold);
       transform: scaleY(0.4);
       transition: transform 0.32s var(--ease-out-expo), background 0.25s ease;
-    }
-
-    .proker-item-card:hover {
-      background: #ffffff;
-      border-color: #c8bfae;
-      transform: translateX(4px);
-      box-shadow: 0 10px 24px -10px rgba(24, 24, 27, 0.09);
-    }
-
-    .proker-item-card:hover::before {
-      transform: scaleY(1);
-      background: var(--ink-navy);
     }
 
     .proker-top-row {
@@ -507,6 +483,7 @@
       font-size: 1.12rem;
       color: var(--text-ink);
       margin: 4px 0 8px;
+      line-height: 1.4;
     }
 
     .proker-desc {
@@ -530,20 +507,240 @@
       background: var(--paper-tint);
       border-top: 1px solid var(--stone-border);
       color: var(--text-muted);
+      padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
     }
 
-    @media (max-width: 640px) {
+    /* Efek Hover Khusus Perangkat Pointer (Desktop/Laptop) */
+    @media (hover: hover) and (pointer: fine) {
+      .bidang-brand:hover .brand-icon {
+        transform: scale(1.06) rotate(-2deg);
+      }
+      .btn-hero-ghost:hover {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateY(-1px);
+      }
+      .btn-hero-white:hover {
+        background: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(10, 15, 25, 0.3);
+      }
+      .bidang-switch-btn:hover {
+        border-color: var(--ink-navy);
+        color: var(--ink-navy);
+        background: #fcfbf8;
+        transform: translateY(-2px);
+      }
+      .group-photo-frame:hover img {
+        transform: scale(1.02);
+      }
+      .pengurus-member-card:hover {
+        transform: translateY(-4px);
+        background: #ffffff;
+        border-color: #c8bfae;
+        box-shadow: 0 12px 24px -8px rgba(24, 24, 27, 0.1);
+      }
+      .proker-item-card:hover {
+        background: #ffffff;
+        border-color: #c8bfae;
+        transform: translateX(4px);
+        box-shadow: 0 10px 24px -10px rgba(24, 24, 27, 0.09);
+      }
+      .proker-item-card:hover::before {
+        transform: scaleY(1);
+        background: var(--ink-navy);
+      }
+    }
+
+    /* === Penyesuaian Mobile Phone (<= 768px) === */
+    @media (max-width: 768px) {
+      .bidang-shell {
+        margin: 14px auto 44px;
+        padding: 0 14px;
+      }
+
       .bidang-hero-card {
-        padding: 20px 18px 26px;
+        padding: 18px 16px 22px;
+        border-radius: 16px;
+        margin-bottom: 16px;
       }
+
+      .bidang-hero-topbar {
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+        gap: 12px;
+      }
+
+      .bidang-brand .brand-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .bidang-brand .brand-title {
+        font-size: 1.05rem;
+      }
+
+      .bidang-brand .brand-subtitle {
+        font-size: 0.74rem;
+      }
+
+      .bidang-topbar-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .bidang-topbar-actions .btn {
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 10px;
+        font-size: 0.78rem;
+        text-align: center;
+      }
+
+      .bidang-pill {
+        font-size: 0.74rem;
+        padding: 4px 10px;
+      }
+
       .bidang-title {
-        font-size: 1.5rem;
+        font-size: 1.42rem;
       }
+
+      .bidang-subtitle-desc {
+        font-size: 0.88rem;
+        line-height: 1.65;
+      }
+
+      /* Pemilih Bidang Kisi 2x2 */
+      .bidang-switcher {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .bidang-switch-btn {
+        width: 100%;
+        min-height: 44px;
+        padding: 9px 10px;
+        font-size: 0.79rem;
+        line-height: 1.3;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
       .bidang-section-card {
-        padding: 20px 18px;
+        padding: 18px 16px;
+        border-radius: 14px;
+        margin-bottom: 18px;
       }
+
+      .section-header-inline {
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+      }
+
+      .section-header-inline h2 {
+        font-size: 1.14rem;
+      }
+
+      /* Galeri Foto Kelompok Tanpa Menutupi Gambar */
+      .group-photo-frame {
+        margin-bottom: 16px;
+      }
+
+      .group-photo-frame img {
+        max-height: 220px;
+      }
+
+      .group-photo-caption {
+        position: static;
+        background: var(--ink-navy);
+        padding: 12px 14px;
+        font-size: 0.8rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      /* Kisi Pengurus 2x2 */
+      .pengurus-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .pengurus-member-card {
+        padding: 14px 10px;
+      }
+
+      .member-photo-box {
+        width: 68px;
+        height: 68px;
+        margin-bottom: 10px;
+      }
+
+      .member-role-tag {
+        font-size: 0.69rem;
+        padding: 2px 8px;
+      }
+
+      .member-name {
+        font-size: 0.86rem;
+        line-height: 1.35;
+      }
+
+      .member-prodi {
+        font-size: 0.74rem;
+      }
+
+      /* Kartu Program Kerja */
+      .proker-list {
+        gap: 12px;
+      }
+
+      .proker-item-card {
+        padding: 16px 15px 16px 18px;
+      }
+
+      .proker-number-badge,
+      .proker-timeline-tag {
+        font-size: 0.73rem;
+        padding: 3px 9px;
+      }
+
+      .proker-title {
+        font-size: 1.02rem;
+      }
+
+      .proker-desc {
+        font-size: 0.86rem;
+        line-height: 1.62;
+      }
+
+      .proker-meta-footer {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.78rem;
+      }
+
       .skeleton-group-photo {
         height: 200px;
+      }
+
+      .footer p {
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .bidang-switcher,
+      .pengurus-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -571,10 +768,10 @@
 
         <div class="bidang-topbar-actions">
           <button type="button" id="backToTentangBtn" class="btn btn-hero-ghost btn-sm">
-            &larr; Kembali ke Tentang Limas
+            &larr; Tentang Limas
           </button>
           <a href="publikasi.html" class="btn btn-hero-white btn-sm">
-            Repositori Publikasi &rarr;
+            Repositori &rarr;
           </a>
         </div>
       </header>
