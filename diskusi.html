@@ -3,7 +3,7 @@
 <head>
   <script type="module" src="firebase-sync.js"></script>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Forum Diskusi Umum — Portal Publikasi UKMF LIMAS</title>
   <link rel="icon" type="image/jpeg" href="https://i.pinimg.com/736x/39/47/de/3947decd769912ee3f21291e86370b12.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,14 +25,43 @@
       --text-muted: #52525b;
     }
 
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       background-color: var(--paper-bg);
       color: var(--text-ink);
       margin: 0;
+      overflow-x: hidden;
+      width: 100%;
     }
 
     body a {
       text-decoration: none;
+    }
+
+    /* Drawer Navigasi Responsif */
+    .drawer-backdrop {
+      backdrop-filter: blur(4px);
+      background: rgba(15, 20, 30, 0.55);
+    }
+
+    .nav-drawer {
+      background: #fcfbf8;
+      border-right: 1px solid var(--stone-border);
+      box-shadow: 20px 0 48px rgba(24, 24, 27, 0.16);
+      max-width: 86vw;
+      height: 100dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     }
 
     .chat-page-shell {
@@ -67,6 +96,24 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
+    }
+
+    .chat-header-left .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .chat-header-left .brand-icon {
+      flex-shrink: 0;
+    }
+
+    .chat-header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .chat-hamburger {
@@ -81,11 +128,7 @@
       justify-content: center;
       gap: 5px;
       cursor: pointer;
-    }
-
-    .chat-hamburger:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: var(--ochre-gold);
+      flex-shrink: 0;
     }
 
     .chat-hamburger .hamburger-line {
@@ -98,6 +141,7 @@
     .btn-header-ghost {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       padding: 8px 14px;
       border-radius: 9px;
@@ -106,10 +150,6 @@
       color: #f8fafc;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.26);
-    }
-
-    .btn-header-ghost:hover {
-      background: rgba(255, 255, 255, 0.18);
     }
 
     .chat-room-bar {
@@ -127,6 +167,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .live-dot {
@@ -150,6 +191,7 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       margin: 2px 0 0;
+      line-height: 1.4;
     }
 
     .chat-room-meta {
@@ -177,6 +219,7 @@
     .chat-stream {
       height: 520px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 22px 26px;
       background-color: #f4f1ea;
       background-image: radial-gradient(#dfd7c7 0.75px, transparent 0.75px);
@@ -197,6 +240,7 @@
       border-radius: 999px;
       margin: 2px 0;
       text-align: center;
+      line-height: 1.45;
     }
 
     .chat-date-divider {
@@ -247,6 +291,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
+      word-break: break-word;
       animation: warningPop 0.22s ease;
     }
 
@@ -262,6 +307,7 @@
       font-size: 0.81rem;
       line-height: 1.5;
       color: #7f1d1d;
+      min-width: 0;
     }
 
     .msg-warning-icon {
@@ -318,11 +364,6 @@
       display: block;
     }
 
-    .msg-avatar:hover {
-      transform: scale(1.07);
-      box-shadow: 0 4px 12px rgba(22, 34, 56, 0.25);
-    }
-
     .side-avatar {
       overflow: hidden;
     }
@@ -341,6 +382,7 @@
       box-shadow: 0 2px 8px rgba(24, 24, 27, 0.06);
       position: relative;
       word-break: break-word;
+      min-width: 0;
     }
 
     .msg-row.is-other .msg-bubble {
@@ -394,23 +436,15 @@
       color: var(--ink-navy);
     }
 
-    .msg-row.is-other .msg-sender-btn:hover {
-      color: var(--ochre-deep);
-      text-decoration: underline;
-    }
-
     .msg-row.is-me .msg-sender-btn {
       color: #f3d299;
-    }
-
-    .msg-row.is-me .msg-sender-btn:hover {
-      text-decoration: underline;
     }
 
     .msg-sender-affil {
       display: block;
       font-size: 0.71rem;
       margin-top: 2px;
+      line-height: 1.35;
     }
 
     .msg-row.is-other .msg-sender-affil {
@@ -483,6 +517,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
+      flex-wrap: wrap;
       gap: 8px;
       margin-top: 6px;
       font-size: 0.69rem;
@@ -513,10 +548,6 @@
       color: #f3d299;
     }
 
-    .msg-view-profile-link:hover {
-      text-decoration: underline;
-    }
-
     .msg-del-btn {
       border: none;
       background: none;
@@ -525,6 +556,7 @@
       font-weight: 600;
       cursor: pointer;
       color: #dc2626;
+      flex-shrink: 0;
     }
 
     .msg-row.is-me .msg-del-btn {
@@ -551,6 +583,7 @@
       font-size: 0.81rem;
       font-weight: 600;
       margin-bottom: 10px;
+      line-height: 1.45;
     }
 
     .censor-notice-banner.hidden {
@@ -575,6 +608,7 @@
 
     .chat-textarea {
       flex: 1;
+      width: 100%;
       box-sizing: border-box;
       padding: 10px 14px;
       border: 1px solid #c8bfae;
@@ -609,13 +643,10 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
       flex-shrink: 0;
       transition: background 0.2s ease;
-    }
-
-    .chat-send-btn:hover {
-      background: var(--ink-navy-soft);
     }
 
     .chat-guest-prompt {
@@ -630,6 +661,7 @@
       padding: 11px 16px;
       font-size: 0.86rem;
       color: var(--text-muted);
+      line-height: 1.5;
     }
 
     .profile-modal-overlay {
@@ -651,7 +683,7 @@
     .profile-modal-card {
       width: 100%;
       max-width: 500px;
-      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
       display: flex;
       flex-direction: column;
       background: #ffffff;
@@ -683,6 +715,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
     }
 
     .profile-modal-avatar {
@@ -715,30 +748,29 @@
       font-weight: 700;
       margin: 0 0 5px;
       color: #ffffff;
+      word-break: break-word;
     }
 
     .profile-modal-close {
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
       font-size: 1.1rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .profile-modal-close:hover {
-      background: rgba(255, 255, 255, 0.24);
+      flex-shrink: 0;
     }
 
     .profile-modal-body {
       padding: 18px 24px 22px;
       background: #fcfbf8;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .profile-info-grid {
@@ -770,6 +802,7 @@
       font-weight: 600;
       color: var(--text-ink);
       line-height: 1.45;
+      word-break: break-word;
     }
 
     .profile-stats-row {
@@ -818,6 +851,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--stone-border);
@@ -908,6 +942,7 @@
       border-radius: 9px;
       padding: 10px 12px;
       margin-top: 8px;
+      word-break: break-word;
     }
 
     .btn-block-danger {
@@ -919,10 +954,6 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-    }
-
-    .btn-block-danger:hover {
-      background: #b91c1c;
     }
 
     .btn-unblock-safe {
@@ -937,23 +968,232 @@
       flex-shrink: 0;
     }
 
-    .btn-unblock-safe:hover {
-      background: #166534;
+    .footer {
+      padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
     }
 
-    @media (max-width: 640px) {
-      .chat-card-header,
-      .chat-room-bar,
-      .chat-stream,
-      .chat-composer-bar {
-        padding-left: 16px;
-        padding-right: 16px;
+    /* Efek Hover Khusus Perangkat Pointer (Desktop/Laptop) */
+    @media (hover: hover) and (pointer: fine) {
+      .chat-hamburger:hover {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: var(--ochre-gold);
       }
+      .btn-header-ghost:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .msg-avatar:hover {
+        transform: scale(1.07);
+        box-shadow: 0 4px 12px rgba(22, 34, 56, 0.25);
+      }
+      .msg-row.is-other .msg-sender-btn:hover {
+        color: var(--ochre-deep);
+        text-decoration: underline;
+      }
+      .msg-row.is-me .msg-sender-btn:hover,
+      .msg-view-profile-link:hover {
+        text-decoration: underline;
+      }
+      .chat-send-btn:hover {
+        background: var(--ink-navy-soft);
+      }
+      .profile-modal-close:hover {
+        background: rgba(255, 255, 255, 0.24);
+      }
+      .btn-block-danger:hover {
+        background: #b91c1c;
+      }
+      .btn-unblock-safe:hover {
+        background: #166534;
+      }
+    }
+
+    /* === Penyesuaian Mobile Phone (<= 768px) === */
+    @media (max-width: 768px) {
+      .chat-page-shell {
+        margin: 12px auto 40px;
+        padding: 0 12px;
+      }
+
+      .chat-unified-card {
+        border-radius: 16px;
+      }
+
+      .chat-card-header {
+        padding: 14px 16px;
+        gap: 12px;
+      }
+
+      .chat-header-left {
+        width: 100%;
+        gap: 12px;
+      }
+
+      .chat-header-left .brand-icon {
+        width: 38px;
+        height: 38px;
+      }
+
+      .chat-header-left .brand-title {
+        font-size: 1.02rem;
+      }
+
+      .chat-header-left .brand-subtitle {
+        font-size: 0.74rem;
+      }
+
+      .chat-header-actions {
+        width: 100%;
+      }
+
+      .btn-header-ghost {
+        width: 100%;
+        min-height: 38px;
+        font-size: 0.8rem;
+      }
+
+      .chat-room-bar {
+        padding: 12px 16px;
+        gap: 10px;
+      }
+
+      .chat-room-title {
+        font-size: 0.96rem;
+      }
+
+      .chat-room-sub {
+        font-size: 0.74rem;
+      }
+
+      .chat-room-meta {
+        width: 100%;
+        gap: 6px;
+      }
+
+      .chat-room-meta button {
+        min-height: 32px;
+        font-size: 0.74rem;
+      }
+
+      .chat-stream {
+        height: clamp(360px, 56dvh, 500px);
+        padding: 16px 14px;
+        gap: 14px;
+      }
+
       .msg-row {
         max-width: 92%;
+        gap: 8px;
       }
-      .chat-stream {
-        height: 440px;
+
+      .msg-avatar {
+        width: 34px;
+        height: 34px;
+        font-size: 0.72rem;
+      }
+
+      .msg-bubble {
+        padding: 10px 12px;
+      }
+
+      .msg-text {
+        font-size: 0.88rem;
+      }
+
+      .chat-composer-bar {
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .chat-textarea {
+        font-size: 16px; /* Mencegah auto-zoom di iOS */
+        padding: 10px 12px;
+      }
+
+      .chat-send-btn {
+        height: 44px;
+        padding: 0 15px;
+      }
+
+      .chat-guest-prompt {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .chat-guest-prompt .btn {
+        width: 100%;
+        min-height: 40px;
+      }
+
+      /* Penyesuaian Modal pada Ponsel */
+      .profile-modal-overlay {
+        padding: 12px;
+      }
+
+      .profile-modal-card {
+        max-height: calc(100dvh - 24px);
+        border-radius: 16px;
+      }
+
+      .profile-modal-banner {
+        padding: 16px 16px 14px;
+      }
+
+      .profile-modal-avatar {
+        width: 52px;
+        height: 52px;
+        font-size: 1.05rem;
+      }
+
+      .profile-modal-name {
+        font-size: 1.04rem;
+      }
+
+      .profile-modal-body {
+        padding: 14px 16px 18px;
+      }
+
+      #blockQuickSelect,
+      #blockEmailInput,
+      #blockReasonInput,
+      #newBannedWordInput {
+        font-size: 16px !important;
+        min-height: 42px;
+      }
+
+      #addBannedWordForm {
+        flex-direction: column;
+      }
+
+      #addBannedWordForm button {
+        width: 100%;
+        min-height: 42px;
+      }
+
+      .blocked-user-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-unblock-safe {
+        width: 100%;
+        min-height: 36px;
+        text-align: center;
+      }
+
+      .footer p {
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .profile-modal-actions {
+        flex-direction: column;
+      }
+
+      .profile-modal-actions button {
+        width: 100%;
+        min-height: 40px;
       }
     }
   </style>
@@ -1059,7 +1299,7 @@
           </a>
         </div>
 
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div class="chat-header-actions">
           <a href="publikasi.html" class="btn-header-ghost">&larr; Repositori Publikasi</a>
         </div>
       </div>
@@ -1090,6 +1330,7 @@
           </button>
         </div>
       </div>
+
       <!-- Area Aliran Pesan Chat -->
       <div id="chatStream" class="chat-stream" role="log" aria-live="polite"></div>
 
@@ -1276,7 +1517,7 @@
     </div>
   </footer>
 
- <script>
+  <script>
     // === SISTEM TIER TERPADU ===
     const TIER_LEVELS_BUILTIN = [
       { level: 1, name: "Penulis Pemula", minPoints: 0, badgeIcon: "🌱", color: "#475569", bg: "#f1f5f9", border: "#cbd5e1" },
@@ -1424,7 +1665,7 @@
       });
     }
 
-    // === SISTEM BLOKIR (BAN) YANG DIPERBAIKI ===
+    // === SISTEM BLOKIR (BAN) ===
     function getBlockedList() {
       let list = [];
       try {
@@ -1468,14 +1709,12 @@
         blockedAt: new Date().toLocaleString("id-ID")
       };
 
-      // Selalu simpan langsung ke localStorage agar pasti tersimpan
       const list = getBlockedList().filter((u) => (u.email || "").trim().toLowerCase() !== cleanEmail);
       list.unshift(record);
       try {
         localStorage.setItem(BLOCKED_USERS_KEY, JSON.stringify(list));
       } catch (e) {}
 
-      // Sinkronkan juga dengan KalisAccessGuard jika tersedia
       if (window.KalisAccessGuard && typeof window.KalisAccessGuard.blockUser === "function") {
         try {
           window.KalisAccessGuard.blockUser(cleanEmail, record.name, record.reason, record.blockedBy);
@@ -1561,12 +1800,11 @@
       const logs = loadViolationLogs();
       if (!logs[key]) logs[key] = { profanity: [], messages: [] };
 
-      // Simpan hanya pelanggaran dalam 15 menit terakhir
       logs[key].profanity = (logs[key].profanity || []).filter((ts) => nowTimestamp - ts <= WINDOW_15_MIN);
       logs[key].profanity.push(nowTimestamp);
 
       if (logs[key].profanity.length >= PROFANITY_LIMIT) {
-        logs[key].profanity = []; // Reset hitungan setelah di-mute
+        logs[key].profanity = [];
         saveViolationLogs(logs);
         setUserMute(key, PROFANITY_MUTE_MS, "Berkata kasar sebanyak 3 kali dalam 15 menit (Mute 10 menit).");
         return true;
@@ -1583,14 +1821,12 @@
       const logs = loadViolationLogs();
       if (!logs[key]) logs[key] = { profanity: [], messages: [] };
 
-      // Simpan hanya pesan dalam 15 menit terakhir
       logs[key].messages = (logs[key].messages || []).filter((item) => nowTimestamp - item.time <= WINDOW_15_MIN);
       logs[key].messages.push({ text: normalizedText, time: nowTimestamp });
 
       const sameCount = logs[key].messages.filter((item) => item.text === normalizedText).length;
 
       if (sameCount >= SPAM_LIMIT) {
-        // Hapus riwayat pesan duplikat tersebut setelah di-mute
         logs[key].messages = logs[key].messages.filter((item) => item.text !== normalizedText);
         saveViolationLogs(logs);
         setUserMute(key, SPAM_MUTE_MS, "Mengirim pesan yang sama sebanyak 5 kali dalam 15 menit (Mute 20 menit).");
@@ -1992,14 +2228,19 @@
     // Drawer Navigasi
     const navDrawer = document.getElementById("navDrawer");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
-    document.getElementById("hamburgerBtn").addEventListener("click", () => {
+    function openDrawer() {
       navDrawer.classList.add("open");
       drawerBackdrop.classList.remove("hidden");
-    });
+      navDrawer.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
     function closeDrawer() {
       navDrawer.classList.remove("open");
       drawerBackdrop.classList.add("hidden");
+      navDrawer.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
     }
+    document.getElementById("hamburgerBtn").addEventListener("click", openDrawer);
     document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
     drawerBackdrop.addEventListener("click", closeDrawer);
 
@@ -2386,6 +2627,7 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (navDrawer.classList.contains("open")) closeDrawer();
         if (!memberModal.classList.contains("hidden")) closeMemberProfile();
         if (!filterManageModal.classList.contains("hidden")) filterManageModal.classList.add("hidden");
         if (!blockManageModal.classList.contains("hidden")) blockManageModal.classList.add("hidden");
@@ -2545,7 +2787,6 @@
         return;
       }
 
-      // 1. Cek apakah pengguna diblokir (Ban)
       if (!isAdmin) {
         const blockRecord = getBlockedRecord(currentUser.email);
         if (blockRecord) {
@@ -2558,7 +2799,6 @@
           return;
         }
 
-        // 2. Cek apakah pengguna sedang di-mute
         const muteRecord = getActiveMute(currentUser.email);
         if (muteRecord) {
           const remainingMs = muteRecord.until - Date.now();
@@ -2584,14 +2824,13 @@
         }
       }
 
-      // 3. Tampilkan form chat normal
       area.innerHTML =
         '<div id="censorNoticeBanner" class="censor-notice-banner hidden" role="alert">' +
         '<span id="censorNoticeText">&#9888;&#65039; Peringatan: Pesan Anda mengandung kata tidak pantas dan telah disensor otomatis.</span>' +
         '<button type="button" id="closeCensorNoticeBtn" style="border:none; background:none; color:#991b1b; font-weight:700; cursor:pointer; font-size:1rem;">&times;</button>' +
         '</div>' +
         '<form id="chatInputForm" class="chat-input-form">' +
-        '<textarea id="chatMessageInput" name="chatMessageInput" class="chat-textarea" rows="1" placeholder="Ketik pesan sebagai ' + escapeHtml(currentUser.name) + '... (Tekan Enter untuk kirim)" required></textarea>' +
+        '<textarea id="chatMessageInput" name="chatMessageInput" class="chat-textarea" rows="1" placeholder="Ketik pesan sebagai ' + escapeHtml(currentUser.name) + '..." required></textarea>' +
         '<button type="submit" class="chat-send-btn">' +
         '<span>Kirim</span>' +
         '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
@@ -2609,6 +2848,12 @@
         noticeBanner.classList.add("hidden");
       });
 
+      // Penyesuaian tinggi textarea otomatis saat mengetik
+      input.addEventListener("input", () => {
+        input.style.height = "44px";
+        input.style.height = Math.min(input.scrollHeight, 120) + "px";
+      });
+
       input.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && !e.shiftKey) {
           e.preventDefault();
@@ -2623,7 +2868,6 @@
 
         const latestUser = getCurrentUser() || currentUser;
 
-        // Validasi ulang status Ban & Mute sebelum mengirim
         if (!isAdmin) {
           if (isEmailBlocked(latestUser.email) || getActiveMute(latestUser.email)) {
             renderComposer();
@@ -2637,7 +2881,6 @@
         const nowTimestamp = now.getTime();
         const list = loadMessages();
 
-        // Cek Spam: pesan yang sama 5x dalam 15 menit -> Mute 20 menit
         if (!isAdmin) {
           const triggeredSpamMute = recordMessageAndCheckSpam(latestUser.email, rawText, nowTimestamp);
           if (triggeredSpamMute) {
@@ -2685,7 +2928,6 @@
         let gotMutedForProfanity = false;
 
         if (censoredCount > 0) {
-          // Cek Kata Kasar: 3x dalam 15 menit -> Mute 10 menit
           if (!isAdmin) {
             gotMutedForProfanity = recordProfanityAndCheckMute(latestUser.email, nowTimestamp);
           }
@@ -2747,6 +2989,7 @@
 
         saveMessages(list);
         input.value = "";
+        input.style.height = "44px";
         renderChatStream(true);
         if (gotMutedForProfanity) {
           renderComposer();
@@ -2771,7 +3014,17 @@
       }
     });
 
-    // Sinkronisasi antar-tab (termasuk saat Admin memblokir atau membuka blokir)
+    function refreshAllChatUI() {
+      const refreshed = getCurrentUser();
+      if (refreshed) {
+        const photo = extractPhotoFromObj(refreshed) || findSavedPhotoByEmail(refreshed.email);
+        document.getElementById("drawerAvatar").innerHTML = renderAvatarInner(photo, refreshed.name);
+      }
+      renderComposer();
+      renderChatStream(true);
+    }
+
+    // Sinkronisasi antar-tab & cloud Firestore
     window.addEventListener("storage", (e) => {
       if (
         e.key === CHAT_KEY ||
@@ -2783,16 +3036,13 @@
         e.key === MUTED_USERS_KEY ||
         e.key === "kalis_articles_v1"
       ) {
-        const refreshed = getCurrentUser();
-        if (refreshed) {
-          const photo = extractPhotoFromObj(refreshed) || findSavedPhotoByEmail(refreshed.email);
-          document.getElementById("drawerAvatar").innerHTML = renderAvatarInner(photo, refreshed.name);
-        }
-        renderComposer();
-        renderChatStream(true);
+        refreshAllChatUI();
       }
     });
-// Auto-sync setiap 2 detik (agar pesan & status blokir langsung muncul tanpa reload)
+
+    window.addEventListener("kalis-cloud-updated", refreshAllChatUI);
+
+    // Auto-sync setiap 2 detik
     let lastSyncedChatRaw = localStorage.getItem(CHAT_KEY) || "";
     let lastSyncedBlockRaw = localStorage.getItem(BLOCKED_USERS_KEY) || "";
 
@@ -2811,6 +3061,7 @@
         renderChatStream(false);
       }
     }, 2000);
+
     renderComposer();
     renderChatStream(true);
   </script>
